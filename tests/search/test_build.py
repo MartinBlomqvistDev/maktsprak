@@ -9,31 +9,43 @@ import sys
 import zipfile
 from datetime import date
 from pathlib import Path
-from types import ModuleType
+from types import MappingProxyType, ModuleType
 
+import pyarrow.parquet as pq
 import pytest
 
 from search.config import Settings, load_settings
+from search.corpus import build as build_module
 from search.corpus.build import (
     ANOTHER_PARTY_IN_SPEAKER,
     HARD_WRAPPED,
+    IDENTICAL_TEXT_IN_PROTOCOL,
+    KEPT_FROM_SNABBPROTOKOLL,
     LOST_EMPHASIS_BOUNDARY,
     NO_PARTY_IN_SPEAKER,
     NO_TEXT,
     ONLY_RECORD_TEXT,
     OUTSIDE_THE_EIGHT,
+    PARTY_CONTRADICTS_PERSON,
+    PARTY_FROM_PERSON,
+    SPEAKER_FROM_FINAL_PROTOCOL,
+    STALE_DUPLICATE,
     TEST_RECORD,
     BuildReport,
     Outcome,
+    V2Build,
     build_corpus,
+    build_corpus_v2,
     heading_pairs_in,
     headings_in,
+    isolated_contradictions,
     parties_in_speaker,
     read_record,
 )
 from search.corpus.fetch import MANIFEST_NAME, FetchedFile, Manifest, sha256_of, write_manifest
+from search.corpus.final import FinalProtocol, ProtocolSpeech
 from search.corpus.parse import NO_HEADINGS, Headings, index_headings
-from search.corpus.store import SPEECHES_NAME, iter_speeches
+from search.corpus.store import SPEECH_SCHEMA, SPEECH_SCHEMA_V2, SPEECHES_NAME, iter_speeches
 from search.models import deep_link
 
 FIELD_CODE = "STYLEREF Kantrubrik \\* MERGEFORMAT Svar på interpellationer"
@@ -731,3 +743,261 @@ class TestBuildScript:
         assert report["excluded"] == {HARD_WRAPPED: 1}
         speeches = iter_speeches(settings.data.search / SPEECHES_NAME)
         assert [speech.anf_id for speech in speeches] == ["H209100-2", "H209100-3"]
+
+
+# Corpus v2.
+
+SNABB = "Riksdagens snabbprotokoll 2014/15:100 Tisdagen den 12 maj"
+PRELIMINARY_TEXT = "<p>Fru talman! Det har sagt en hel del.</p><p>Tack för ordet.</p>"
+FINAL_PARAGRAPHS = [
+    "Fru talman! Det har sagts en hel del.",
+    "Tack för ordet.",
+    "Överläggningen var härmed avslutad.",
+]
+
+
+def final_protocol(speeches: dict[int, list[str]], title: str = "Protokoll 2014/15:100"):
+    """Build protocol H209100 as its final protocol gives it, every speech by Anna Andersson."""
+    return FinalProtocol(
+        "H209100",
+        title,
+        "justerat",
+        {
+            number: ProtocolSpeech(number, f"Anf. {number} Anna Andersson (S):", tuple(paragraphs))
+            for number, paragraphs in speeches.items()
+        },
+    )
+
+
+def build_v2(
+    tmp_path: Path, records: list[dict], protocols: dict[str, FinalProtocol] | None = None
+) -> V2Build:
+    """Build corpus v2 from one dataset of 2014/15."""
+    dataset = write_dataset(tmp_path / "anforande-201415.json.zip", records)
+    return build_corpus_v2(
+        manifest_for(dataset),
+        tmp_path,
+        tmp_path / "v2" / "anforanden.parquet",
+        sessions=["2014/15"],
+        first_session="2014/15",
+        protocols=protocols or {},
+        protocol_manifest_sha256="0" * 64,
+    )
+
+
+def speeches_v2(tmp_path: Path) -> list:
+    """Read corpus v2's speeches back."""
+    return list(iter_speeches(tmp_path / "v2" / "anforanden.parquet"))
+
+
+class TestBuildV2:
+    def test_a_speech_from_a_snabbprotokoll_is_read_from_its_final_protocol(self, tmp_path):
+        record = raw(number=1, text=PRELIMINARY_TEXT, dok_titel=SNABB)
+        built = build_v2(tmp_path, [record], {"H209100": final_protocol({1: FINAL_PARAGRAPHS})})
+
+        (speech,) = speeches_v2(tmp_path)
+        assert speech.paragraphs == ("Fru talman! Det har sagts en hel del.", "Tack för ordet.")
+        assert speech.notes == ("Överläggningen var härmed avslutad.",)
+        assert (speech.protocol_version, speech.text_source) == ("final", "protocol")
+        (session,) = built.changes.sessions
+        assert (session.preliminary, session.rebuilt, session.kept_preliminary) == (1, 1, {})
+        ((anf_id, rm, finding, detail),) = built.change_log
+        assert (anf_id, rm, finding) == ("H209100-1", "2014/15", "F06")
+        assert detail.startswith("rebuilt ")
+        assert built.report.flagged == {}
+
+    def test_a_speech_its_final_protocol_cannot_give_is_kept_as_published_and_flagged(
+        self, tmp_path
+    ):
+        record = raw(number=1, text=PRELIMINARY_TEXT, dok_titel=SNABB)
+        built = build_v2(tmp_path, [record])
+
+        (speech,) = speeches_v2(tmp_path)
+        assert speech.paragraphs == ("Fru talman! Det har sagt en hel del.", "Tack för ordet.")
+        assert (speech.protocol_version, speech.text_source) == ("preliminary", "record")
+        assert built.report.flagged == {KEPT_FROM_SNABBPROTOKOLL: ("H209100-1",)}
+        assert built.changes.sessions[0].kept_preliminary == {"protocol_missing": 1}
+
+    def test_a_speech_from_a_final_protocol_is_read_from_its_record(self, tmp_path):
+        built = build_v2(tmp_path, [raw(number=1)])
+
+        (speech,) = speeches_v2(tmp_path)
+        assert (speech.protocol_version, speech.text_source) == ("final", "record")
+        assert built.change_log == []
+
+    def test_an_older_copy_of_a_later_record_is_left_out_as_stale(self, tmp_path):
+        text = "<p>Fru talman! Jag delar helt den övertygelsen.</p>"
+        records = [
+            raw(number=3, text=text, systemdatum="2015-05-13 10:16:38"),
+            raw(number=1, text=text, systemdatum="2015-06-01 09:00:00"),
+        ]
+        built = build_v2(tmp_path, records)
+
+        assert [speech.anf_id for speech in speeches_v2(tmp_path)] == ["H209100-1"]
+        assert built.report.excluded == {STALE_DUPLICATE: 1}
+        (stale,) = built.changes.stale_duplicates
+        assert (stale.kept, stale.left_out) == (("H209100-1",), ("H209100-3",))
+        assert built.change_log == [
+            ("H209100-3", "2014/15", "F38", "left out, a stale copy of H209100-1")
+        ]
+
+    def test_copies_published_together_are_kept_and_flagged(self, tmp_path):
+        text = "<p>Herr talman! Jag avstår.</p>"
+        built = build_v2(tmp_path, [raw(number=1, text=text), raw(number=3, text=text)])
+
+        assert len(speeches_v2(tmp_path)) == 2
+        assert built.report.flagged == {IDENTICAL_TEXT_IN_PROTOCOL: ("H209100-1", "H209100-3")}
+        assert built.changes.identical_text_in_protocol == (("H209100-1", "H209100-3"),)
+
+    @staticmethod
+    def member_records() -> list[dict]:
+        """Three speeches by one member, the middle one under another party."""
+        return [
+            raw(number=1, text="<p>Fru talman! Först.</p>", parti="M", talare="ANNA ANDERSSON (m)"),
+            raw(number=2, text="<p>Fru talman! Sedan.</p>", parti="S", talare="ANNA ANDERSSON (s)"),
+            raw(number=3, text="<p>Fru talman! Sist.</p>", parti="M", talare="ANNA ANDERSSON (m)"),
+        ]
+
+    def test_a_party_the_member_contradicts_is_corrected(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(
+            build_module, "PARTY_CORRECTIONS", MappingProxyType({"H209100-2": ("S", "M")})
+        )
+        built = build_v2(tmp_path, self.member_records())
+
+        assert [speech.party for speech in speeches_v2(tmp_path)] == ["M", "M", "M"]
+        assert built.report.flagged == {PARTY_FROM_PERSON: ("H209100-2",)}
+        (correction,) = built.changes.party_corrections
+        assert (correction.published, correction.corrected, correction.other_speeches) == (
+            "S",
+            "M",
+            2,
+        )
+
+    def test_a_contradiction_left_uncorrected_is_flagged(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(build_module, "PARTY_CORRECTIONS", MappingProxyType({}))
+        built = build_v2(tmp_path, self.member_records())
+
+        assert [speech.party for speech in speeches_v2(tmp_path)] == ["M", "S", "M"]
+        assert built.report.flagged == {PARTY_CONTRADICTS_PERSON: ("H209100-2",)}
+
+    def test_a_correction_the_member_does_not_bear_out_stops_the_build(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(
+            build_module, "PARTY_CORRECTIONS", MappingProxyType({"H209100-1": ("M", "S")})
+        )
+        with pytest.raises(ValueError, match="no longer borne out.*H209100-1"):
+            build_v2(tmp_path, self.member_records())
+        assert not (tmp_path / "v2" / "anforanden.parquet").exists()
+
+    def test_a_correction_of_a_record_that_gives_another_party_stops_the_build(
+        self, tmp_path, monkeypatch
+    ):
+        monkeypatch.setattr(
+            build_module, "PARTY_CORRECTIONS", MappingProxyType({"H209100-2": ("V", "M")})
+        )
+        with pytest.raises(ValueError, match="H209100-2: the record gives the party S"):
+            build_v2(tmp_path, self.member_records())
+
+    def test_a_note_inside_a_paragraph_is_cut_out(self, tmp_path):
+        text = "<p>Vi vann valet. (Applåder) Nu börjar arbetet.</p>"
+        built = build_v2(tmp_path, [raw(number=1, text=text)])
+
+        (speech,) = speeches_v2(tmp_path)
+        assert speech.paragraphs == ("Vi vann valet.", "Nu börjar arbetet.")
+        assert speech.notes == ("(Applåder)",)
+        assert built.report.set_aside == {"inline_note": 1}
+        assert built.changes.notes_cut == ("H209100-1",)
+
+    def test_a_break_inside_a_word_is_joined_by_what_the_clean_text_says(self, tmp_path):
+        records = [
+            raw(number=1, text="\r\nDet står i uppdraget som de nya p\r\nublic service\r\n.\r\n"),
+            raw(number=2, text="<p>Public service är viktig, och public service ska finnas.</p>"),
+        ]
+        built = build_v2(tmp_path, records)
+
+        speech = speeches_v2(tmp_path)[0]
+        assert speech.paragraphs == ("Det står i uppdraget som de nya public service.",)
+        assert built.changes.sessions[0].breaks == {"join": 1}
+        assert ("H209100-1", "2014/15", "F21", "join 1, space 0") in built.change_log
+
+    def test_the_short_note_of_concurrence_is_set_aside_and_logged(self, tmp_path):
+        text = "<p>Fru talman! Tack.</p><p>I anförandet instämde Krister Örnfjäder (S).</p>"
+        built = build_v2(tmp_path, [raw(number=1, text=text)])
+
+        (speech,) = speeches_v2(tmp_path)
+        assert speech.paragraphs == ("Fru talman! Tack.",)
+        assert built.changes.concurrence_notes == ("H209100-1",)
+        assert built.changes.sessions[0].concurrences_set_aside == 1
+        assert [row[2] for row in built.change_log] == ["N01"]
+
+    def test_a_speaker_the_final_protocol_corrects_is_taken_from_it(self, tmp_path, monkeypatch):
+        correction = build_module.SpeakerCorrection(
+            published="Statsrådet ANNA ANDERSSON (KD)",
+            speaker="Statsrådet BO BERG (M)",
+            party="M",
+            person_id="0977860675311",
+        )
+        monkeypatch.setattr(
+            build_module, "SPEAKER_CORRECTIONS", MappingProxyType({"H209100-1": correction})
+        )
+        record = raw(
+            number=1,
+            text=PRELIMINARY_TEXT,
+            dok_titel=SNABB,
+            parti="KD",
+            talare="Statsrådet ANNA ANDERSSON (KD)",
+        )
+        protocol = FinalProtocol(
+            "H209100",
+            "Protokoll 2014/15:100",
+            "justerat",
+            {1: ProtocolSpeech(1, "Anf. 1 Statsrådet BO BERG (M):", tuple(FINAL_PARAGRAPHS))},
+        )
+        built = build_v2(tmp_path, [record], {"H209100": protocol})
+
+        (speech,) = speeches_v2(tmp_path)
+        assert (speech.speaker_raw, speech.party, speech.person_id) == (
+            "Statsrådet BO BERG (M)",
+            "M",
+            "0977860675311",
+        )
+        assert speech.text_source == "protocol"
+        assert built.report.flagged == {SPEAKER_FROM_FINAL_PROTOCOL: ("H209100-1",)}
+        assert built.changes.speaker_corrections == ("H209100-1",)
+
+    def test_a_speaker_correction_the_final_protocol_does_not_bear_out_stops_the_build(
+        self, tmp_path, monkeypatch
+    ):
+        correction = build_module.SpeakerCorrection(
+            published="Anna Andersson (S)", speaker="Bo Berg (M)", party="M", person_id="1"
+        )
+        monkeypatch.setattr(
+            build_module, "SPEAKER_CORRECTIONS", MappingProxyType({"H209100-1": correction})
+        )
+        with pytest.raises(ValueError, match="does not give the speech under the speaker"):
+            build_v2(tmp_path, [raw(number=1, text=PRELIMINARY_TEXT, dok_titel=SNABB)])
+
+    def test_corpus_v1_writes_none_of_the_columns_of_v2(self, tmp_path):
+        dataset = write_dataset(tmp_path / "anforande-201415.json.zip", [raw(number=1)])
+        build(manifest_for(dataset), tmp_path, tmp_path / "v1.parquet")
+        build_v2(tmp_path, [raw(number=1)])
+
+        assert pq.read_schema(tmp_path / "v1.parquet").names == SPEECH_SCHEMA.names
+        assert pq.read_schema(tmp_path / "v2" / "anforanden.parquet").names == (
+            SPEECH_SCHEMA_V2.names
+        )
+
+    def test_the_member_check_finds_only_a_speech_both_neighbours_contradict(self):
+        day = date(2015, 5, 12)
+        members = [
+            ("1", day, 1, 1, "M", "a"),
+            ("1", day, 1, 2, "S", "b"),
+            ("1", day, 1, 3, "M", "c"),
+            ("2", day, 1, 4, "V", "d"),
+            ("2", day, 1, 5, "MP", "e"),
+            ("2", day, 1, 6, "MP", "f"),
+            ("0000000000000", day, 1, 7, "M", "g"),
+            ("0000000000000", day, 1, 8, "S", "h"),
+            ("0000000000000", day, 1, 9, "M", "i"),
+        ]
+
+        assert isolated_contradictions(members) == {"b"}
