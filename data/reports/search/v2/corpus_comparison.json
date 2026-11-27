@@ -1,0 +1,1513 @@
+{
+  "speeches_v1_sha256": "28ed1dd90dfa055148cc89ce5a46958418bb55ff7ca8ae69d6dc7e68be9e9584",
+  "speeches_v2_sha256": "b570b27e0c45bd23b455a138b6c4bbbb3c665cef84f778955cfa9d850a40f4c3",
+  "passages_v1_sha256": "2f4247e5ab822fbe89d8881bb432807b3c47e3d585abf246b4fddbe812a200ae",
+  "passages_v2_sha256": "461e5c563aca9b77e4089e46a2fddfea51a67ce0dc49f10ef01d81feaa05e732",
+  "total": {
+    "speeches_v1": 301358,
+    "speeches_v2": 301355,
+    "speeches_changed": 22739,
+    "speeches_added": 0,
+    "speeches_removed": 3,
+    "text_changes": {
+      "paragraphing": 303,
+      "typography": 9719,
+      "punctuation": 1084,
+      "wording": 11630
+    },
+    "party_changed": 3,
+    "paragraphs_v1": 1934335,
+    "paragraphs_v2": 1933222,
+    "paragraphs_changed": 46893,
+    "paragraphs_added": 364,
+    "paragraphs_removed": 1477,
+    "passages_v1": 563909,
+    "passages_v2": 563892,
+    "passages_changed": 32893,
+    "passages_added": 3578,
+    "passages_removed": 3595
+  },
+  "by_finding": {
+    "F06": {
+      "speeches_v1": 0,
+      "speeches_v2": 0,
+      "speeches_changed": 22486,
+      "speeches_added": 0,
+      "speeches_removed": 0,
+      "text_changes": {
+        "paragraphing": 167,
+        "typography": 9719,
+        "punctuation": 1084,
+        "wording": 11515
+      },
+      "party_changed": 1,
+      "paragraphs_v1": 0,
+      "paragraphs_v2": 0,
+      "paragraphs_changed": 46645,
+      "paragraphs_added": 361,
+      "paragraphs_removed": 1149,
+      "passages_v1": 0,
+      "passages_v2": 0,
+      "passages_changed": 32877,
+      "passages_added": 3028,
+      "passages_removed": 3032
+    },
+    "F21": {
+      "speeches_v1": 0,
+      "speeches_v2": 0,
+      "speeches_changed": 232,
+      "speeches_added": 0,
+      "speeches_removed": 0,
+      "text_changes": {
+        "paragraphing": 136,
+        "wording": 96
+      },
+      "party_changed": 0,
+      "paragraphs_v1": 0,
+      "paragraphs_v2": 0,
+      "paragraphs_changed": 245,
+      "paragraphs_added": 0,
+      "paragraphs_removed": 274,
+      "passages_v1": 0,
+      "passages_v2": 0,
+      "passages_changed": 16,
+      "passages_added": 512,
+      "passages_removed": 513
+    },
+    "F22": {
+      "speeches_v1": 0,
+      "speeches_v2": 0,
+      "speeches_changed": 7,
+      "speeches_added": 0,
+      "speeches_removed": 0,
+      "text_changes": {
+        "wording": 7
+      },
+      "party_changed": 0,
+      "paragraphs_v1": 0,
+      "paragraphs_v2": 0,
+      "paragraphs_changed": 3,
+      "paragraphs_added": 3,
+      "paragraphs_removed": 4,
+      "passages_v1": 0,
+      "passages_v2": 0,
+      "passages_changed": 0,
+      "passages_added": 14,
+      "passages_removed": 14
+    },
+    "F36": {
+      "speeches_v1": 0,
+      "speeches_v2": 0,
+      "speeches_changed": 2,
+      "speeches_added": 0,
+      "speeches_removed": 0,
+      "text_changes": {},
+      "party_changed": 2,
+      "paragraphs_v1": 0,
+      "paragraphs_v2": 0,
+      "paragraphs_changed": 0,
+      "paragraphs_added": 0,
+      "paragraphs_removed": 0,
+      "passages_v1": 0,
+      "passages_v2": 0,
+      "passages_changed": 0,
+      "passages_added": 0,
+      "passages_removed": 0
+    },
+    "F38": {
+      "speeches_v1": 0,
+      "speeches_v2": 0,
+      "speeches_changed": 0,
+      "speeches_added": 0,
+      "speeches_removed": 3,
+      "text_changes": {},
+      "party_changed": 0,
+      "paragraphs_v1": 0,
+      "paragraphs_v2": 0,
+      "paragraphs_changed": 0,
+      "paragraphs_added": 0,
+      "paragraphs_removed": 38,
+      "passages_v1": 0,
+      "passages_v2": 0,
+      "passages_changed": 0,
+      "passages_added": 0,
+      "passages_removed": 11
+    },
+    "N01": {
+      "speeches_v1": 0,
+      "speeches_v2": 0,
+      "speeches_changed": 17,
+      "speeches_added": 0,
+      "speeches_removed": 0,
+      "text_changes": {
+        "wording": 17
+      },
+      "party_changed": 0,
+      "paragraphs_v1": 0,
+      "paragraphs_v2": 0,
+      "paragraphs_changed": 11,
+      "paragraphs_added": 0,
+      "paragraphs_removed": 17,
+      "passages_v1": 0,
+      "passages_v2": 0,
+      "passages_changed": 3,
+      "passages_added": 35,
+      "passages_removed": 37
+    },
+    "N02": {
+      "speeches_v1": 0,
+      "speeches_v2": 0,
+      "speeches_changed": 1,
+      "speeches_added": 0,
+      "speeches_removed": 0,
+      "text_changes": {},
+      "party_changed": 1,
+      "paragraphs_v1": 0,
+      "paragraphs_v2": 0,
+      "paragraphs_changed": 0,
+      "paragraphs_added": 0,
+      "paragraphs_removed": 0,
+      "passages_v1": 0,
+      "passages_v2": 0,
+      "passages_changed": 0,
+      "passages_added": 0,
+      "passages_removed": 0
+    }
+  },
+  "unexplained": [],
+  "sessions": [
+    {
+      "session": "2003/04",
+      "total": {
+        "speeches_v1": 13523,
+        "speeches_v2": 13523,
+        "speeches_changed": 54,
+        "speeches_added": 0,
+        "speeches_removed": 0,
+        "text_changes": {
+          "paragraphing": 33,
+          "wording": 21
+        },
+        "party_changed": 0,
+        "paragraphs_v1": 76338,
+        "paragraphs_v2": 76276,
+        "paragraphs_changed": 58,
+        "paragraphs_added": 0,
+        "paragraphs_removed": 62,
+        "passages_v1": 24239,
+        "passages_v2": 24239,
+        "passages_changed": 6,
+        "passages_added": 115,
+        "passages_removed": 115
+      },
+      "by_finding": {
+        "F21": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 54,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "paragraphing": 33,
+            "wording": 21
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 58,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 62,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 6,
+          "passages_added": 115,
+          "passages_removed": 115
+        }
+      },
+      "protocol_versions": {
+        "final/record": 13523
+      }
+    },
+    {
+      "session": "2004/05",
+      "total": {
+        "speeches_v1": 15832,
+        "speeches_v2": 15832,
+        "speeches_changed": 66,
+        "speeches_added": 0,
+        "speeches_removed": 0,
+        "text_changes": {
+          "paragraphing": 29,
+          "wording": 37
+        },
+        "party_changed": 0,
+        "paragraphs_v1": 90031,
+        "paragraphs_v2": 89958,
+        "paragraphs_changed": 65,
+        "paragraphs_added": 0,
+        "paragraphs_removed": 73,
+        "passages_v1": 28691,
+        "passages_v2": 28690,
+        "passages_changed": 1,
+        "passages_added": 127,
+        "passages_removed": 128
+      },
+      "by_finding": {
+        "F21": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 63,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "paragraphing": 29,
+            "wording": 34
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 65,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 70,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 1,
+          "passages_added": 124,
+          "passages_removed": 125
+        },
+        "F22": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 3,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "wording": 3
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 0,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 3,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 0,
+          "passages_added": 3,
+          "passages_removed": 3
+        }
+      },
+      "protocol_versions": {
+        "final/record": 15660,
+        "preliminary/record": 172
+      }
+    },
+    {
+      "session": "2005/06",
+      "total": {
+        "speeches_v1": 13757,
+        "speeches_v2": 13757,
+        "speeches_changed": 41,
+        "speeches_added": 0,
+        "speeches_removed": 0,
+        "text_changes": {
+          "paragraphing": 18,
+          "wording": 21
+        },
+        "party_changed": 2,
+        "paragraphs_v1": 81616,
+        "paragraphs_v2": 81559,
+        "paragraphs_changed": 43,
+        "paragraphs_added": 0,
+        "paragraphs_removed": 57,
+        "passages_v1": 26120,
+        "passages_v2": 26120,
+        "passages_changed": 2,
+        "passages_added": 90,
+        "passages_removed": 90
+      },
+      "by_finding": {
+        "F21": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 39,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "paragraphing": 18,
+            "wording": 21
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 43,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 57,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 2,
+          "passages_added": 90,
+          "passages_removed": 90
+        },
+        "F36": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 2,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {},
+          "party_changed": 2,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 0,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 0,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 0,
+          "passages_added": 0,
+          "passages_removed": 0
+        }
+      },
+      "protocol_versions": {
+        "final/record": 13757
+      }
+    },
+    {
+      "session": "2006/07",
+      "total": {
+        "speeches_v1": 14008,
+        "speeches_v2": 14008,
+        "speeches_changed": 17,
+        "speeches_added": 0,
+        "speeches_removed": 0,
+        "text_changes": {
+          "paragraphing": 11,
+          "wording": 6
+        },
+        "party_changed": 0,
+        "paragraphs_v1": 81945,
+        "paragraphs_v2": 81927,
+        "paragraphs_changed": 15,
+        "paragraphs_added": 0,
+        "paragraphs_removed": 18,
+        "passages_v1": 25683,
+        "passages_v2": 25683,
+        "passages_changed": 3,
+        "passages_added": 28,
+        "passages_removed": 28
+      },
+      "by_finding": {
+        "F21": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 14,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "paragraphing": 11,
+            "wording": 3
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 15,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 15,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 3,
+          "passages_added": 25,
+          "passages_removed": 25
+        },
+        "F22": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 1,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "wording": 1
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 0,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 1,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 0,
+          "passages_added": 1,
+          "passages_removed": 1
+        },
+        "N01": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 2,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "wording": 2
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 0,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 2,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 0,
+          "passages_added": 2,
+          "passages_removed": 2
+        }
+      },
+      "protocol_versions": {
+        "final/record": 14008
+      }
+    },
+    {
+      "session": "2007/08",
+      "total": {
+        "speeches_v1": 15718,
+        "speeches_v2": 15718,
+        "speeches_changed": 26,
+        "speeches_added": 0,
+        "speeches_removed": 0,
+        "text_changes": {
+          "paragraphing": 13,
+          "wording": 13
+        },
+        "party_changed": 0,
+        "paragraphs_v1": 99031,
+        "paragraphs_v2": 99010,
+        "paragraphs_changed": 26,
+        "paragraphs_added": 3,
+        "paragraphs_removed": 24,
+        "passages_v1": 29575,
+        "passages_v2": 29574,
+        "passages_changed": 1,
+        "passages_added": 71,
+        "passages_removed": 72
+      },
+      "by_finding": {
+        "F21": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 22,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "paragraphing": 13,
+            "wording": 9
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 23,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 23,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 1,
+          "passages_added": 54,
+          "passages_removed": 54
+        },
+        "F22": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 3,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "wording": 3
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 3,
+          "paragraphs_added": 3,
+          "paragraphs_removed": 0,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 0,
+          "passages_added": 10,
+          "passages_removed": 10
+        },
+        "N01": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 1,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "wording": 1
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 0,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 1,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 0,
+          "passages_added": 7,
+          "passages_removed": 8
+        }
+      },
+      "protocol_versions": {
+        "final/record": 15495,
+        "preliminary/record": 223
+      }
+    },
+    {
+      "session": "2008/09",
+      "total": {
+        "speeches_v1": 13523,
+        "speeches_v2": 13523,
+        "speeches_changed": 20,
+        "speeches_added": 0,
+        "speeches_removed": 0,
+        "text_changes": {
+          "paragraphing": 10,
+          "wording": 10
+        },
+        "party_changed": 0,
+        "paragraphs_v1": 90949,
+        "paragraphs_v2": 90928,
+        "paragraphs_changed": 15,
+        "paragraphs_added": 0,
+        "paragraphs_removed": 21,
+        "passages_v1": 26240,
+        "passages_v2": 26240,
+        "passages_changed": 0,
+        "passages_added": 52,
+        "passages_removed": 52
+      },
+      "by_finding": {
+        "F21": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 15,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "paragraphing": 10,
+            "wording": 5
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 15,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 16,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 0,
+          "passages_added": 45,
+          "passages_removed": 45
+        },
+        "N01": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 5,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "wording": 5
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 0,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 5,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 0,
+          "passages_added": 7,
+          "passages_removed": 7
+        }
+      },
+      "protocol_versions": {
+        "final/record": 13523
+      }
+    },
+    {
+      "session": "2009/10",
+      "total": {
+        "speeches_v1": 11171,
+        "speeches_v2": 11171,
+        "speeches_changed": 1458,
+        "speeches_added": 0,
+        "speeches_removed": 0,
+        "text_changes": {
+          "paragraphing": 18,
+          "typography": 578,
+          "punctuation": 67,
+          "wording": 795
+        },
+        "party_changed": 0,
+        "paragraphs_v1": 77127,
+        "paragraphs_v2": 77102,
+        "paragraphs_changed": 3043,
+        "paragraphs_added": 30,
+        "paragraphs_removed": 55,
+        "passages_v1": 22498,
+        "passages_v2": 22497,
+        "passages_changed": 2157,
+        "passages_added": 194,
+        "passages_removed": 195
+      },
+      "by_finding": {
+        "F06": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 1449,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "paragraphing": 11,
+            "typography": 578,
+            "punctuation": 67,
+            "wording": 793
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 3034,
+          "paragraphs_added": 30,
+          "paragraphs_removed": 43,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 2155,
+          "passages_added": 173,
+          "passages_removed": 174
+        },
+        "F21": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 9,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "paragraphing": 7,
+            "wording": 2
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 9,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 12,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 2,
+          "passages_added": 21,
+          "passages_removed": 21
+        }
+      },
+      "protocol_versions": {
+        "final/protocol": 2346,
+        "final/record": 8743,
+        "preliminary/record": 82
+      }
+    },
+    {
+      "session": "2010/11",
+      "total": {
+        "speeches_v1": 11421,
+        "speeches_v2": 11421,
+        "speeches_changed": 5520,
+        "speeches_added": 0,
+        "speeches_removed": 0,
+        "text_changes": {
+          "paragraphing": 42,
+          "typography": 2340,
+          "punctuation": 287,
+          "wording": 2850
+        },
+        "party_changed": 1,
+        "paragraphs_v1": 74414,
+        "paragraphs_v2": 74349,
+        "paragraphs_changed": 11027,
+        "paragraphs_added": 95,
+        "paragraphs_removed": 160,
+        "passages_v1": 22237,
+        "passages_v2": 22240,
+        "passages_changed": 8092,
+        "passages_added": 557,
+        "passages_removed": 554
+      },
+      "by_finding": {
+        "F06": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 5518,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "paragraphing": 40,
+            "typography": 2340,
+            "punctuation": 287,
+            "wording": 2850
+          },
+          "party_changed": 1,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 11025,
+          "paragraphs_added": 95,
+          "paragraphs_removed": 158,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 8092,
+          "passages_added": 545,
+          "passages_removed": 542
+        },
+        "F21": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 2,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "paragraphing": 2
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 2,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 2,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 0,
+          "passages_added": 12,
+          "passages_removed": 12
+        },
+        "N01": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 4,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "wording": 4
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 10,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 4,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 2,
+          "passages_added": 10,
+          "passages_removed": 11
+        },
+        "N02": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 1,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {},
+          "party_changed": 1,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 0,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 0,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 0,
+          "passages_added": 0,
+          "passages_removed": 0
+        }
+      },
+      "protocol_versions": {
+        "final/protocol": 9737,
+        "final/record": 1625,
+        "preliminary/record": 59
+      }
+    },
+    {
+      "session": "2011/12",
+      "total": {
+        "speeches_v1": 11484,
+        "speeches_v2": 11484,
+        "speeches_changed": 341,
+        "speeches_added": 0,
+        "speeches_removed": 0,
+        "text_changes": {
+          "paragraphing": 13,
+          "typography": 166,
+          "punctuation": 19,
+          "wording": 143
+        },
+        "party_changed": 0,
+        "paragraphs_v1": 78234,
+        "paragraphs_v2": 78214,
+        "paragraphs_changed": 585,
+        "paragraphs_added": 2,
+        "paragraphs_removed": 22,
+        "passages_v1": 22660,
+        "passages_v2": 22659,
+        "passages_changed": 432,
+        "passages_added": 46,
+        "passages_removed": 47
+      },
+      "by_finding": {
+        "F06": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 325,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "typography": 166,
+            "punctuation": 19,
+            "wording": 140
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 570,
+          "paragraphs_added": 2,
+          "paragraphs_removed": 3,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 431,
+          "passages_added": 17,
+          "passages_removed": 18
+        },
+        "F21": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 14,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "paragraphing": 13,
+            "wording": 1
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 15,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 17,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 1,
+          "passages_added": 26,
+          "passages_removed": 26
+        },
+        "N01": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 2,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "wording": 2
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 0,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 2,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 0,
+          "passages_added": 3,
+          "passages_removed": 3
+        }
+      },
+      "protocol_versions": {
+        "final/protocol": 609,
+        "final/record": 10875
+      }
+    },
+    {
+      "session": "2012/13",
+      "total": {
+        "speeches_v1": 12057,
+        "speeches_v2": 12057,
+        "speeches_changed": 6762,
+        "speeches_added": 0,
+        "speeches_removed": 0,
+        "text_changes": {
+          "paragraphing": 49,
+          "typography": 2933,
+          "punctuation": 334,
+          "wording": 3446
+        },
+        "party_changed": 0,
+        "paragraphs_v1": 83149,
+        "paragraphs_v2": 82864,
+        "paragraphs_changed": 13890,
+        "paragraphs_added": 110,
+        "paragraphs_removed": 395,
+        "passages_v1": 24098,
+        "passages_v2": 24097,
+        "passages_changed": 9843,
+        "passages_added": 967,
+        "passages_removed": 968
+      },
+      "by_finding": {
+        "F06": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 6762,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "paragraphing": 49,
+            "typography": 2933,
+            "punctuation": 334,
+            "wording": 3446
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 13890,
+          "paragraphs_added": 110,
+          "paragraphs_removed": 395,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 9843,
+          "passages_added": 967,
+          "passages_removed": 968
+        }
+      },
+      "protocol_versions": {
+        "final/protocol": 11610,
+        "final/record": 310,
+        "preliminary/record": 137
+      }
+    },
+    {
+      "session": "2013/14",
+      "total": {
+        "speeches_v1": 14012,
+        "speeches_v2": 14012,
+        "speeches_changed": 8432,
+        "speeches_added": 0,
+        "speeches_removed": 0,
+        "text_changes": {
+          "paragraphing": 67,
+          "typography": 3702,
+          "punctuation": 377,
+          "wording": 4286
+        },
+        "party_changed": 0,
+        "paragraphs_v1": 95628,
+        "paragraphs_v2": 95202,
+        "paragraphs_changed": 18126,
+        "paragraphs_added": 124,
+        "paragraphs_removed": 550,
+        "passages_v1": 27268,
+        "passages_v2": 27264,
+        "passages_changed": 12356,
+        "passages_added": 1326,
+        "passages_removed": 1330
+      },
+      "by_finding": {
+        "F06": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 8432,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "paragraphing": 67,
+            "typography": 3702,
+            "punctuation": 377,
+            "wording": 4286
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 18126,
+          "paragraphs_added": 124,
+          "paragraphs_removed": 550,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 12356,
+          "passages_added": 1326,
+          "passages_removed": 1330
+        },
+        "N01": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 1,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "wording": 1
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 1,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 1,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 1,
+          "passages_added": 1,
+          "passages_removed": 1
+        }
+      },
+      "protocol_versions": {
+        "final/protocol": 13719,
+        "final/record": 282,
+        "preliminary/record": 11
+      }
+    },
+    {
+      "session": "2014/15",
+      "total": {
+        "speeches_v1": 12928,
+        "speeches_v2": 12928,
+        "speeches_changed": 0,
+        "speeches_added": 0,
+        "speeches_removed": 0,
+        "text_changes": {},
+        "party_changed": 0,
+        "paragraphs_v1": 82071,
+        "paragraphs_v2": 82071,
+        "paragraphs_changed": 0,
+        "paragraphs_added": 0,
+        "paragraphs_removed": 0,
+        "passages_v1": 23081,
+        "passages_v2": 23081,
+        "passages_changed": 0,
+        "passages_added": 0,
+        "passages_removed": 0
+      },
+      "by_finding": {},
+      "protocol_versions": {
+        "final/protocol": 1,
+        "final/record": 12927
+      }
+    },
+    {
+      "session": "2015/16",
+      "total": {
+        "speeches_v1": 13702,
+        "speeches_v2": 13702,
+        "speeches_changed": 0,
+        "speeches_added": 0,
+        "speeches_removed": 0,
+        "text_changes": {},
+        "party_changed": 0,
+        "paragraphs_v1": 86139,
+        "paragraphs_v2": 86139,
+        "paragraphs_changed": 0,
+        "paragraphs_added": 0,
+        "paragraphs_removed": 0,
+        "passages_v1": 24467,
+        "passages_v2": 24467,
+        "passages_changed": 0,
+        "passages_added": 0,
+        "passages_removed": 0
+      },
+      "by_finding": {},
+      "protocol_versions": {
+        "final/record": 13702
+      }
+    },
+    {
+      "session": "2016/17",
+      "total": {
+        "speeches_v1": 12637,
+        "speeches_v2": 12637,
+        "speeches_changed": 0,
+        "speeches_added": 0,
+        "speeches_removed": 0,
+        "text_changes": {},
+        "party_changed": 0,
+        "paragraphs_v1": 79504,
+        "paragraphs_v2": 79504,
+        "paragraphs_changed": 0,
+        "paragraphs_added": 0,
+        "paragraphs_removed": 0,
+        "passages_v1": 22707,
+        "passages_v2": 22707,
+        "passages_changed": 0,
+        "passages_added": 0,
+        "passages_removed": 0
+      },
+      "by_finding": {},
+      "protocol_versions": {
+        "final/record": 12637
+      }
+    },
+    {
+      "session": "2017/18",
+      "total": {
+        "speeches_v1": 12343,
+        "speeches_v2": 12342,
+        "speeches_changed": 0,
+        "speeches_added": 0,
+        "speeches_removed": 1,
+        "text_changes": {},
+        "party_changed": 0,
+        "paragraphs_v1": 82472,
+        "paragraphs_v2": 82468,
+        "paragraphs_changed": 0,
+        "paragraphs_added": 0,
+        "paragraphs_removed": 4,
+        "passages_v1": 23622,
+        "passages_v2": 23621,
+        "passages_changed": 0,
+        "passages_added": 0,
+        "passages_removed": 1
+      },
+      "by_finding": {
+        "F38": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 0,
+          "speeches_added": 0,
+          "speeches_removed": 1,
+          "text_changes": {},
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 0,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 4,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 0,
+          "passages_added": 0,
+          "passages_removed": 1
+        }
+      },
+      "protocol_versions": {
+        "final/record": 12342
+      }
+    },
+    {
+      "session": "2018/19",
+      "total": {
+        "speeches_v1": 9288,
+        "speeches_v2": 9288,
+        "speeches_changed": 0,
+        "speeches_added": 0,
+        "speeches_removed": 0,
+        "text_changes": {},
+        "party_changed": 0,
+        "paragraphs_v1": 56466,
+        "paragraphs_v2": 56466,
+        "paragraphs_changed": 0,
+        "paragraphs_added": 0,
+        "paragraphs_removed": 0,
+        "passages_v1": 16676,
+        "passages_v2": 16676,
+        "passages_changed": 0,
+        "passages_added": 0,
+        "passages_removed": 0
+      },
+      "by_finding": {},
+      "protocol_versions": {
+        "final/record": 9288
+      }
+    },
+    {
+      "session": "2019/20",
+      "total": {
+        "speeches_v1": 10321,
+        "speeches_v2": 10321,
+        "speeches_changed": 0,
+        "speeches_added": 0,
+        "speeches_removed": 0,
+        "text_changes": {},
+        "party_changed": 0,
+        "paragraphs_v1": 65308,
+        "paragraphs_v2": 65308,
+        "paragraphs_changed": 0,
+        "paragraphs_added": 0,
+        "paragraphs_removed": 0,
+        "passages_v1": 18868,
+        "passages_v2": 18868,
+        "passages_changed": 0,
+        "passages_added": 0,
+        "passages_removed": 0
+      },
+      "by_finding": {},
+      "protocol_versions": {
+        "final/record": 10321
+      }
+    },
+    {
+      "session": "2020/21",
+      "total": {
+        "speeches_v1": 15009,
+        "speeches_v2": 15009,
+        "speeches_changed": 0,
+        "speeches_added": 0,
+        "speeches_removed": 0,
+        "text_changes": {},
+        "party_changed": 0,
+        "paragraphs_v1": 101001,
+        "paragraphs_v2": 101001,
+        "paragraphs_changed": 0,
+        "paragraphs_added": 0,
+        "paragraphs_removed": 0,
+        "passages_v1": 28984,
+        "passages_v2": 28984,
+        "passages_changed": 0,
+        "passages_added": 0,
+        "passages_removed": 0
+      },
+      "by_finding": {},
+      "protocol_versions": {
+        "final/record": 15009
+      }
+    },
+    {
+      "session": "2021/22",
+      "total": {
+        "speeches_v1": 12062,
+        "speeches_v2": 12062,
+        "speeches_changed": 1,
+        "speeches_added": 0,
+        "speeches_removed": 0,
+        "text_changes": {
+          "wording": 1
+        },
+        "party_changed": 0,
+        "paragraphs_v1": 84955,
+        "paragraphs_v2": 84954,
+        "paragraphs_changed": 0,
+        "paragraphs_added": 0,
+        "paragraphs_removed": 1,
+        "passages_v1": 23946,
+        "passages_v2": 23946,
+        "passages_changed": 0,
+        "passages_added": 3,
+        "passages_removed": 3
+      },
+      "by_finding": {
+        "N01": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 1,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "wording": 1
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 0,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 1,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 0,
+          "passages_added": 3,
+          "passages_removed": 3
+        }
+      },
+      "protocol_versions": {
+        "final/record": 12062
+      }
+    },
+    {
+      "session": "2022/23",
+      "total": {
+        "speeches_v1": 12373,
+        "speeches_v2": 12373,
+        "speeches_changed": 1,
+        "speeches_added": 0,
+        "speeches_removed": 0,
+        "text_changes": {
+          "wording": 1
+        },
+        "party_changed": 0,
+        "paragraphs_v1": 75310,
+        "paragraphs_v2": 75309,
+        "paragraphs_changed": 0,
+        "paragraphs_added": 0,
+        "paragraphs_removed": 1,
+        "passages_v1": 21451,
+        "passages_v2": 21451,
+        "passages_changed": 0,
+        "passages_added": 2,
+        "passages_removed": 2
+      },
+      "by_finding": {
+        "N01": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 1,
+          "speeches_added": 0,
+          "speeches_removed": 0,
+          "text_changes": {
+            "wording": 1
+          },
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 0,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 1,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 0,
+          "passages_added": 2,
+          "passages_removed": 2
+        }
+      },
+      "protocol_versions": {
+        "final/record": 12373
+      }
+    },
+    {
+      "session": "2023/24",
+      "total": {
+        "speeches_v1": 15195,
+        "speeches_v2": 15195,
+        "speeches_changed": 0,
+        "speeches_added": 0,
+        "speeches_removed": 0,
+        "text_changes": {},
+        "party_changed": 0,
+        "paragraphs_v1": 95287,
+        "paragraphs_v2": 95287,
+        "paragraphs_changed": 0,
+        "paragraphs_added": 0,
+        "paragraphs_removed": 0,
+        "passages_v1": 26798,
+        "passages_v2": 26798,
+        "passages_changed": 0,
+        "passages_added": 0,
+        "passages_removed": 0
+      },
+      "by_finding": {},
+      "protocol_versions": {
+        "final/record": 15195
+      }
+    },
+    {
+      "session": "2024/25",
+      "total": {
+        "speeches_v1": 14049,
+        "speeches_v2": 14049,
+        "speeches_changed": 0,
+        "speeches_added": 0,
+        "speeches_removed": 0,
+        "text_changes": {},
+        "party_changed": 0,
+        "paragraphs_v1": 92781,
+        "paragraphs_v2": 92781,
+        "paragraphs_changed": 0,
+        "paragraphs_added": 0,
+        "paragraphs_removed": 0,
+        "passages_v1": 25654,
+        "passages_v2": 25654,
+        "passages_changed": 0,
+        "passages_added": 0,
+        "passages_removed": 0
+      },
+      "by_finding": {},
+      "protocol_versions": {
+        "final/record": 14049
+      }
+    },
+    {
+      "session": "2025/26",
+      "total": {
+        "speeches_v1": 14356,
+        "speeches_v2": 14354,
+        "speeches_changed": 0,
+        "speeches_added": 0,
+        "speeches_removed": 2,
+        "text_changes": {},
+        "party_changed": 0,
+        "paragraphs_v1": 100884,
+        "paragraphs_v2": 100850,
+        "paragraphs_changed": 0,
+        "paragraphs_added": 0,
+        "paragraphs_removed": 34,
+        "passages_v1": 27292,
+        "passages_v2": 27282,
+        "passages_changed": 0,
+        "passages_added": 0,
+        "passages_removed": 10
+      },
+      "by_finding": {
+        "F38": {
+          "speeches_v1": 0,
+          "speeches_v2": 0,
+          "speeches_changed": 0,
+          "speeches_added": 0,
+          "speeches_removed": 2,
+          "text_changes": {},
+          "party_changed": 0,
+          "paragraphs_v1": 0,
+          "paragraphs_v2": 0,
+          "paragraphs_changed": 0,
+          "paragraphs_added": 0,
+          "paragraphs_removed": 34,
+          "passages_v1": 0,
+          "passages_v2": 0,
+          "passages_changed": 0,
+          "passages_added": 0,
+          "passages_removed": 10
+        }
+      },
+      "protocol_versions": {
+        "final/record": 14354
+      }
+    },
+    {
+      "session": "2026/27",
+      "total": {
+        "speeches_v1": 589,
+        "speeches_v2": 589,
+        "speeches_changed": 0,
+        "speeches_added": 0,
+        "speeches_removed": 0,
+        "text_changes": {},
+        "party_changed": 0,
+        "paragraphs_v1": 3695,
+        "paragraphs_v2": 3695,
+        "paragraphs_changed": 0,
+        "paragraphs_added": 0,
+        "paragraphs_removed": 0,
+        "passages_v1": 1054,
+        "passages_v2": 1054,
+        "passages_changed": 0,
+        "passages_added": 0,
+        "passages_removed": 0
+      },
+      "by_finding": {},
+      "protocol_versions": {
+        "final/record": 589
+      }
+    }
+  ],
+  "embedding": {
+    "model": "qwen/qwen3-embedding-8b",
+    "tokenizer": "Qwen/Qwen3-Embedding-8B@1d8ad4ca9b3dd8059ad90a75d4983776a23d44af",
+    "price_per_million_usd": 0.01,
+    "passages": 36471,
+    "tokens": 14498088,
+    "billed_tokens": 14534559,
+    "cost_usd": 0.1453,
+    "all_passages": 563892,
+    "all_billed_tokens": 212630186,
+    "all_cost_usd": 2.1263
+  }
+}
