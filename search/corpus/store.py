@@ -41,6 +41,12 @@ SPEECH_SCHEMA = pa.schema(
     ]
 )
 
+#: Corpus v2 records where each speech's paragraphs come from; corpus v1 keeps
+#: the schema above, so that its file is written exactly as before.
+SPEECH_SCHEMA_V2 = SPEECH_SCHEMA.append(pa.field("protocol_version", pa.string())).append(
+    pa.field("text_source", pa.string())
+)
+
 
 PASSAGE_SCHEMA = pa.schema(
     [
@@ -93,7 +99,9 @@ def _write_parquet(
     return written
 
 
-def write_speeches(path: Path, batches: Iterable[Sequence[Anforande]]) -> int:
+def write_speeches(
+    path: Path, batches: Iterable[Sequence[Anforande]], schema: pa.Schema = SPEECH_SCHEMA
+) -> int:
     """Write speeches to a Parquet file, one row group per batch.
 
     The file is written beside its destination and moved into place only when
@@ -105,11 +113,14 @@ def write_speeches(path: Path, batches: Iterable[Sequence[Anforande]]) -> int:
     Args:
         path: The Parquet file to write.
         batches: The speeches, in the order they should be stored.
+        schema: The columns to write: ``SPEECH_SCHEMA`` for corpus v1,
+            ``SPEECH_SCHEMA_V2`` for corpus v2. A field of the speech that the
+            schema lacks is not written.
 
     Returns:
         The number of speeches written.
     """
-    return _write_parquet(path, SPEECH_SCHEMA, batches, _row)
+    return _write_parquet(path, schema, batches, _row)
 
 
 def iter_speeches(path: Path) -> Iterator[Anforande]:
@@ -169,6 +180,35 @@ def iter_passages(path: Path) -> Iterator[Passage]:
     for batch in pq.ParquetFile(path).iter_batches(batch_size=BATCH_ROWS):
         for row in batch.to_pylist():
             yield Passage.model_validate(row)
+
+
+#: Corpus v2's account of what each correction of the review did to each speech.
+CHANGE_LOG_NAME = "corpus_changes.parquet"
+
+CHANGE_LOG_SCHEMA = pa.schema(
+    [
+        ("anf_id", pa.string()),
+        ("rm", pa.string()),
+        ("finding", pa.string()),
+        ("detail", pa.string()),
+    ]
+)
+
+
+def write_change_log(path: Path, rows: Iterable[tuple[str, str, str, str]]) -> int:
+    """Write corpus v2's change log: one row per speech and finding of the review.
+
+    Args:
+        path: The Parquet file to write.
+        rows: ``(anf_id, rm, finding, detail)``, in the order the build made them.
+
+    Returns:
+        The number of rows written.
+    """
+    names = CHANGE_LOG_SCHEMA.names
+    return _write_parquet(
+        path, CHANGE_LOG_SCHEMA, [list(rows)], lambda row: dict(zip(names, row, strict=True))
+    )
 
 
 def write_report(report: BaseModel, path: Path) -> None:

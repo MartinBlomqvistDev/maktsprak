@@ -113,6 +113,31 @@ class TestInvariants:
             speech(**changes)
 
 
+class TestProtocolVersion:
+    def test_corpus_v1_records_neither_version_nor_source(self):
+        built = speech()
+
+        assert (built.protocol_version, built.text_source) == (None, None)
+
+    @pytest.mark.parametrize(
+        ("version", "source"),
+        [("final", "record"), ("preliminary", "record"), ("final", "protocol")],
+    )
+    def test_corpus_v2_records_both(self, version, source):
+        built = speech(protocol_version=version, text_source=source)
+
+        assert (built.protocol_version, built.text_source) == (version, source)
+
+    @pytest.mark.parametrize("changes", [{"protocol_version": "final"}, {"text_source": "record"}])
+    def test_one_without_the_other_is_refused(self, changes):
+        with pytest.raises(ValidationError, match="together or not at all"):
+            speech(**changes)
+
+    def test_a_text_read_from_its_protocol_comes_from_the_final_one(self):
+        with pytest.raises(ValidationError, match="the final text"):
+            speech(protocol_version="preliminary", text_source="protocol")
+
+
 class TestSpeaker:
     @pytest.mark.parametrize(
         "bad",

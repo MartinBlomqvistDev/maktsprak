@@ -16,6 +16,15 @@ from search.parties import VALID_PARTIES
 #: ``search/corpus/parse.py``.
 Layout = Literal["html", "lines"]
 
+#: The version of the protocol a speech's paragraphs come from: the final
+#: protocol, or the snabbprotokoll, the protocol as first published, before it
+#: is checked.
+ProtocolVersion = Literal["final", "preliminary"]
+
+#: Where a speech's paragraphs were read: from the speech's record in the
+#: Riksdag's datasets, or from the document of its final protocol.
+TextSource = Literal["record", "protocol"]
+
 #: Sverigedemokraterna entered the Riksdag after the election in 2010.
 FIRST_YEAR_WITH_SD = 2010
 
@@ -169,6 +178,11 @@ class Anforande(BaseModel):
             Each follows the same rule as a paragraph.
         text_sha256: The hash of ``paragraphs``, see :func:`text_sha256`.
         url: The address of the page that holds the speech, see :func:`deep_link`.
+        protocol_version: The version of the protocol the paragraphs come
+            from. Corpus v1 does not record it, and leaves it ``None``.
+        text_source: Where the paragraphs were read. Corpus v1 does not record
+            it either. A speech read from its protocol's document comes from
+            the final protocol.
     """
 
     model_config = ConfigDict(frozen=True, extra="forbid")
@@ -191,9 +205,18 @@ class Anforande(BaseModel):
     notes: tuple[str, ...]
     text_sha256: str
     url: str
+    protocol_version: ProtocolVersion | None = None
+    text_source: TextSource | None = None
 
     @model_validator(mode="after")
     def _check_invariants(self) -> Anforande:
+        if (self.protocol_version is None) != (self.text_source is None):
+            raise ValueError(
+                f"{self.anf_id}: the protocol's version and the text's source are recorded "
+                "together or not at all."
+            )
+        if self.text_source == "protocol" and self.protocol_version != "final":
+            raise ValueError(f"{self.anf_id}: a text read from its protocol is the final text.")
         if self.anf_id != f"{self.dok_id}-{self.anf_nummer}":
             raise ValueError(f"{self.anf_id}: the key does not match its protocol and number.")
         if self.party not in VALID_PARTIES:
