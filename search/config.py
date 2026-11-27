@@ -88,6 +88,22 @@ class FinalProtocolSettings(_Frozen):
     sample_size: int = Field(gt=0)
 
 
+class RefreshSettings(_Frozen):
+    """The weekly top-up of the search corpus, step 09.
+
+    Attributes:
+        dir: Where the live corpus goes: its datasets with their manifest, its
+            speeches and passages, its BM25 index, the passages to embed and
+            the reports. It resolves against the data root.
+        min_interval_s: The least time between two requests to the host.
+        cap_usd: The most that one run of vectors for new passages may cost.
+    """
+
+    dir: Path
+    min_interval_s: float = Field(ge=1.0)
+    cap_usd: float = Field(gt=0)
+
+
 class DataPaths(_Frozen):
     """Gitignored bulk data, resolved against the data root.
 
@@ -503,6 +519,7 @@ class Settings(_Frozen):
         service: The search service.
         final_protocols: Where corpus v2 reads the final protocols from. Only
             corpus v2 needs it.
+        refresh: The weekly top-up of the search corpus. Only step 09 needs it.
     """
 
     source: Source
@@ -520,6 +537,7 @@ class Settings(_Frozen):
     vectors: VectorSettings
     service: ServiceSettings
     final_protocols: FinalProtocolSettings | None = None
+    refresh: RefreshSettings | None = None
 
     @property
     def corpus_data(self) -> Path:
@@ -595,4 +613,7 @@ def load_settings(config_file: Path = CONFIG_FILE, data_root: Path | None = None
     resolved["tracked"] = {
         name: REPO_ROOT / value for name, value in raw.get("tracked", {}).items()
     }
+    refresh = raw.get("refresh")
+    if isinstance(refresh, dict) and "dir" in refresh:
+        resolved["refresh"] = {**refresh, "dir": root / refresh["dir"]}
     return Settings.model_validate(resolved)

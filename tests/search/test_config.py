@@ -251,6 +251,29 @@ class TestCorpusVersion:
         assert (final.sample_seed, final.sample_size) == (20261127, 50)
 
 
+class TestRefresh:
+    def test_the_live_corpus_goes_under_the_data_root(self, data_root):
+        refresh = load_settings(data_root=data_root).refresh
+
+        assert refresh is not None
+        assert refresh.dir == data_root / "data" / "search" / "live"
+        assert refresh.min_interval_s >= 1.0
+        assert 0 < refresh.cap_usd <= 1.0
+
+    def test_settings_without_a_refresh_section_have_none(self, data_root):
+        config = data_root / "config.yaml"
+        config.write_text(VALID_YAML, encoding="utf-8")
+
+        assert load_settings(config_file=config, data_root=data_root).refresh is None
+
+    def test_an_unknown_refresh_setting_raises(self, data_root):
+        config = data_root / "config.yaml"
+        extra = "refresh:\n  dir: live\n  min_interval_s: 2.0\n  cap_usd: 0.5\n  push: true\n"
+        config.write_text(VALID_YAML + extra, encoding="utf-8")
+        with pytest.raises(ValidationError):
+            load_settings(config_file=config, data_root=data_root)
+
+
 class TestValidation:
     def test_an_unknown_section_raises(self, data_root):
         config = data_root / "config.yaml"

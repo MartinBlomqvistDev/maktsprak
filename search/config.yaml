@@ -32,6 +32,20 @@ final_protocols:
   sample_seed: 20261127
   sample_size: 50
 
+# The weekly top-up of the search corpus (step 09). The Riksdag updates the
+# current session's dataset every day, and now and then issues an older
+# session's again. Step 09 asks for the size of every session's dataset, at
+# most one request per min_interval_s seconds, and fetches those whose size
+# differs from the live manifest's, and always the newest session's. It builds
+# the whole corpus from them by the rules of corpus.version and sets it against
+# the corpus the service runs. Everything it writes goes under dir, which
+# resolves against the data root, so the measured corpus and its datasets stay
+# as they are. Vectors for the passages a run adds may cost at most cap_usd.
+refresh:
+  dir: data/search/live
+  min_interval_s: 2.0
+  cap_usd: 0.5
+
 # Bulk data, gitignored. These paths resolve against the data root: the
 # repository root, or MAKTSPRAK_DATA_ROOT when it is set. In a git worktree,
 # point it at the main checkout, where the corpus is.
