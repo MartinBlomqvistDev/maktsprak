@@ -11,8 +11,26 @@ source:
 # 2002/03 is fetched and counted, and left out: its text is broken at the width
 # of the printed column, with no mark for where a paragraph ends. The decision
 # is the addendum of 2026-11-20 in docs/search/PREREGISTRATION.md.
+#
+# version picks the rules the corpus is built by. v1 is the corpus every
+# measurement so far was made on, and its files stay where they are. v2
+# corrects the errors the review of 2026-11-26 found, and steps 01 to 04 write
+# it under data/search/v2 and data/reports/search/v2. A step's --corpus-version
+# option overrides the value here.
 corpus:
   first_session: "2003/04"
+  version: v1
+
+# The final protocols, which corpus v2 reads in place of the speeches that the
+# datasets hold as published in a snabbprotokoll. Step 01 fetches the status
+# record of each protocol, at most one request per min_interval_s seconds. The
+# check of the final protocols (check_final_protocols.py) draws sample_size of
+# those speeches with sample_seed and measures how their wording differs.
+final_protocols:
+  status_url: https://data.riksdagen.se/dokumentstatus/{dok_id}.json
+  min_interval_s: 2.0
+  sample_seed: 20261127
+  sample_size: 50
 
 # Bulk data, gitignored. These paths resolve against the data root: the
 # repository root, or MAKTSPRAK_DATA_ROOT when it is set. In a git worktree,

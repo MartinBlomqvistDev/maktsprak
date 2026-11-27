@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
 
+from search.cli import settings_from
 from search.config import DATA_ROOT_ENV, REPO_ROOT, load_settings
 
 VALID_YAML = (
@@ -196,6 +198,57 @@ class TestDataRoot:
     def test_a_missing_data_root_raises(self, data_root):
         with pytest.raises(FileNotFoundError):
             load_settings(data_root=data_root / "absent")
+
+
+class TestCorpusVersion:
+    def test_the_shipped_settings_build_corpus_v1(self):
+        assert load_settings().corpus.version == "v1"
+
+    def test_settings_that_name_no_version_build_corpus_v1(self, data_root):
+        config = data_root / "config.yaml"
+        config.write_text(VALID_YAML, encoding="utf-8")
+        settings = load_settings(config_file=config, data_root=data_root)
+
+        assert settings.corpus.version == "v1"
+        assert settings.final_protocols is None
+
+    def test_corpus_v1_keeps_its_files_where_they_have_always_been(self, data_root):
+        settings = load_settings(data_root=data_root)
+
+        assert settings.corpus_data == settings.data.search
+        assert settings.corpus_reports == settings.tracked.reports
+
+    def test_a_later_version_writes_its_files_beside_v1s(self, data_root):
+        settings = load_settings(data_root=data_root)
+        v2 = settings.model_copy(
+            update={"corpus": settings.corpus.model_copy(update={"version": "v2"})}
+        )
+
+        assert v2.corpus_data == data_root / "data" / "search" / "v2"
+        assert v2.corpus_reports == REPO_ROOT / "data" / "reports" / "search" / "v2"
+
+    def test_an_unknown_version_raises(self, data_root):
+        config = data_root / "config.yaml"
+        text = VALID_YAML.replace(
+            '  first_session: "2003/04"\n', '  first_session: "2003/04"\n  version: v3\n'
+        )
+        config.write_text(text, encoding="utf-8")
+        with pytest.raises(ValidationError):
+            load_settings(config_file=config, data_root=data_root)
+
+    def test_the_command_line_overrides_the_version(self, data_root):
+        args = argparse.Namespace(data_root=data_root, corpus_version="v2")
+
+        assert settings_from(args).corpus.version == "v2"
+        assert settings_from(argparse.Namespace(data_root=data_root)).corpus.version == "v1"
+
+    def test_the_shipped_final_protocols_are_fetched_calmly(self):
+        final = load_settings().final_protocols
+
+        assert final is not None
+        assert final.status_url.startswith("https://data.riksdagen.se/dokumentstatus/")
+        assert final.min_interval_s >= 1.0
+        assert (final.sample_seed, final.sample_size) == (20261127, 50)
 
 
 class TestValidation:
