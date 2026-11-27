@@ -1,0 +1,252 @@
+{
+  "run_on": "2026-11-27",
+  "corpus_version": "v1",
+  "datasets": [
+    {
+      "session": "2002/03",
+      "bytes_before": 19550241,
+      "bytes_now": 19550241,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2003/04",
+      "bytes_before": 21076147,
+      "bytes_now": 21076147,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2004/05",
+      "bytes_before": 24750773,
+      "bytes_now": 24750773,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2005/06",
+      "bytes_before": 22180778,
+      "bytes_now": 22180778,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2006/07",
+      "bytes_before": 22121767,
+      "bytes_now": 22121767,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2007/08",
+      "bytes_before": 25347849,
+      "bytes_now": 25347849,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2008/09",
+      "bytes_before": 22358748,
+      "bytes_now": 22358748,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2009/10",
+      "bytes_before": 18994075,
+      "bytes_now": 18994075,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2010/11",
+      "bytes_before": 18891997,
+      "bytes_now": 18891997,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2011/12",
+      "bytes_before": 19354606,
+      "bytes_now": 19354606,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2012/13",
+      "bytes_before": 20600827,
+      "bytes_now": 20600827,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2013/14",
+      "bytes_before": 23206327,
+      "bytes_now": 23206327,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2014/15",
+      "bytes_before": 20443785,
+      "bytes_now": 20443785,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2015/16",
+      "bytes_before": 21544551,
+      "bytes_now": 21544551,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2016/17",
+      "bytes_before": 19820596,
+      "bytes_now": 19820596,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2017/18",
+      "bytes_before": 20406769,
+      "bytes_now": 20406769,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2018/19",
+      "bytes_before": 14437788,
+      "bytes_now": 14437788,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2019/20",
+      "bytes_before": 16408057,
+      "bytes_now": 16408057,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2020/21",
+      "bytes_before": 24971362,
+      "bytes_now": 24971362,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2021/22",
+      "bytes_before": 20291471,
+      "bytes_now": 20291471,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2022/23",
+      "bytes_before": 19110784,
+      "bytes_now": 19110784,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2023/24",
+      "bytes_before": 24127724,
+      "bytes_now": 24127724,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2024/25",
+      "bytes_before": 22887182,
+      "bytes_now": 22887182,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2025/26",
+      "bytes_before": 23910749,
+      "bytes_now": 23910749,
+      "fetched": false,
+      "changed": false
+    },
+    {
+      "session": "2026/27",
+      "bytes_before": 909935,
+      "bytes_now": 1124392,
+      "fetched": true,
+      "changed": true
+    }
+  ],
+  "deployed": {
+    "speeches_sha256": "28ed1dd90dfa055148cc89ce5a46958418bb55ff7ca8ae69d6dc7e68be9e9584",
+    "passages_sha256": "2f4247e5ab822fbe89d8881bb432807b3c47e3d585abf246b4fddbe812a200ae",
+    "speeches": 301358,
+    "passages": 563909,
+    "first_date": "2003-09-16",
+    "last_date": "2026-11-18"
+  },
+  "live": {
+    "speeches_sha256": "04caf8bb08b42cc451ed6e2f924e364d78c1220644347286b0021738fa3d2bff",
+    "passages_sha256": "94b5c9b2028b480123323247c870119f2f3fc7bc7206bc55a352db142ecf7367",
+    "speeches": 301468,
+    "passages": 564175,
+    "first_date": "2003-09-16",
+    "last_date": "2026-11-25"
+  },
+  "delta": {
+    "speeches": {
+      "added": 110,
+      "changed": 6,
+      "removed": 0
+    },
+    "passages": {
+      "added": 266,
+      "changed": 7,
+      "removed": 0
+    },
+    "new_vectors": 273,
+    "sessions": [
+      {
+        "session": "2026/27",
+        "speeches": {
+          "added": 110,
+          "changed": 6,
+          "removed": 0
+        },
+        "passages": {
+          "added": 266,
+          "changed": 7,
+          "removed": 0
+        },
+        "new_vectors": 273
+      }
+    ]
+  },
+  "vectors": {
+    "model": "qwen/qwen3-embedding-8b",
+    "tokenizer": "Qwen/Qwen3-Embedding-8B@1d8ad4ca9b3dd8059ad90a75d4983776a23d44af",
+    "price_per_million_usd": 0.01,
+    "passages": 273,
+    "tokens": 107935,
+    "billed_tokens": 108208,
+    "cost_usd": 0.0011,
+    "cap_usd": 0.5,
+    "inputs": "new-passages-2026-11-27",
+    "texts_sha256": "25f5a968b24dc52a0fa2c0e8653f4316154e5371ae3a9526ff7bd74857094835"
+  },
+  "lexical": {
+    "analyzer": {
+      "stem": true,
+      "stopwords": false
+    },
+    "passages": 564175,
+    "passage_ids_sha256": "1ca8b64772d9a429796012908df4b3d6fd89495758284a0a47ab9fdc432fe470",
+    "passages_sha256": "94b5c9b2028b480123323247c870119f2f3fc7bc7206bc55a352db142ecf7367",
+    "speeches_sha256": "04caf8bb08b42cc451ed6e2f924e364d78c1220644347286b0021738fa3d2bff",
+    "terms": 291977,
+    "postings": 63186324,
+    "tokens": 107348004,
+    "mean_passage_terms": 190.274
+  }
+}
