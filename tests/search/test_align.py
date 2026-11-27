@@ -904,6 +904,29 @@ class TestReconcile:
         with pytest.raises(ValueError, match="no protocol of the sessions 2003/04 to 2003/04"):
             self.reconcile_rows(tmp_path, new_rows, outside, SETTINGS)
 
+    def test_corpus_v2_lists_an_older_protocol_dated_outside_its_session(self, tmp_path):
+        new_rows, old_rows = self.rows()
+        misdated = old_row("GQ092_bo-berg_m", "GQ092", date(2003, 12, 16), "BO BERG", "M", POLICE)
+        new_path, old_path = tmp_path / "new.parquet", tmp_path / "old.parquet"
+        self.write_corpora(new_path, old_path, new_rows, [*old_rows, misdated])
+
+        v1 = self.script.reconcile(new_path, old_path, SETTINGS, SESSION, SESSION)
+        v2 = self.script.reconcile(new_path, old_path, SETTINGS, SESSION, SESSION, check_dates=True)
+
+        (outside,) = v1.old_corpus.out_of_scope
+        assert (outside.session, outside.last_date) == ("2002/03", date(2003, 12, 16))
+        assert type(v1) is self.script.ReconciliationReport
+        (outside,) = v2.old_corpus.out_of_scope
+        assert (outside.first_date, outside.last_date) == (date(2002, 10, 1), date(2002, 10, 1))
+        (dated,) = v2.protocol_dates_outside_session
+        assert (dated.protocol, dated.session, dated.date, dated.new_date) == (
+            "GQ092",
+            "2002/03",
+            date(2003, 12, 16),
+            None,
+        )
+        assert v2.coverage == v1.coverage
+
     def test_a_first_session_later_than_the_last_raises(self, tmp_path):
         with pytest.raises(ValueError, match="2004/05"):
             self.run(tmp_path, first_session="2004/05", last_session="2003/04")

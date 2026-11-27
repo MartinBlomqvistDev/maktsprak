@@ -17,6 +17,14 @@ The sessions in scope run from ``corpus.first_session`` to
 apart, as out of scope. A session in scope without a speech in the new corpus
 stops the script before anything is written.
 
+For corpus v2 the script also checks every older protocol's date against the
+bounds of its session, and lists each one outside them with both corpora's
+dates. Both sources date protocol 2002/03:37, GQ0937, 2003-12-16, between
+protocols of 2002-12-13 and 2002-12-17, and the report of corpus v1 gives
+2002/03 a last date of 2003-12-16 for that reason (F39 of the review). In
+corpus v2 the first and the last date of a session out of scope leave such
+protocols out, unless all of the session's protocols lie outside it.
+
 Coverage tests one direction. A pair counts when most of the new speech is
 found in the older text: at least ``reconcile.min_sequence_share`` of its pairs
 of adjacent tokens. A new speech that has lost words can therefore pair, and
@@ -30,6 +38,7 @@ checked by reading them when the corpus is built.
 Usage::
 
     python search/pipeline/03_reconcile_legacy.py
+    python search/pipeline/03_reconcile_legacy.py --corpus-version v2
 """
 
 from __future__ import annotations
@@ -51,7 +60,12 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 from pydantic import BaseModel, ConfigDict
 
-from search.cli import add_data_root_argument, configure_logging, settings_from
+from search.cli import (
+    add_corpus_version_argument,
+    add_data_root_argument,
+    configure_logging,
+    settings_from,
+)
 from search.config import ReconcileSettings
 from search.corpus.align import (
     SLUG_LIKENESS,
@@ -72,6 +86,7 @@ from search.corpus.align import (
 )
 from search.corpus.fetch import sessions_between
 from search.corpus.store import SPEECHES_NAME, write_report
+from search.models import session_bounds
 
 logger = logging.getLogger("reconcile_legacy")
 
@@ -427,6 +442,37 @@ class ReconciliationReport(_Frozen):
     params: AlignParams
 
 
+class ProtocolDate(_Frozen):
+    """An older protocol whose date lies outside the bounds of its own session (F39).
+
+    Attributes:
+        protocol: The protocol's id.
+        session: Its session, read from the id.
+        date: The date the older corpus gives it.
+        new_date: The date the new corpus gives it, when the new corpus holds it.
+    """
+
+    protocol: str
+    session: str
+    date: date
+    new_date: date | None
+
+
+class ReconciliationReportV2(ReconciliationReport):
+    """The reconciliation of corpus v2, which also checks every older protocol's date.
+
+    Attributes:
+        protocol_dates_outside_session: The older protocols whose date lies
+            outside the bounds of their session, see
+            :func:`search.models.session_bounds`. The first and the last date
+            of a session out of scope leave them out, unless every protocol of
+            the session lies outside it. That holds for GP0921, the one
+            protocol of 2001/02 that the older corpus holds.
+    """
+
+    protocol_dates_outside_session: tuple[ProtocolDate, ...]
+
+
 def share(numerator: int, denominator: int) -> Share:
     """Build a share, rounded, keeping its counts."""
     value = round(numerator / denominator, DIGITS) if denominator else 0.0
@@ -680,12 +726,47 @@ def old_speeches(table: pa.Table, protocol_id: str) -> tuple[dict[str, list[Spee
     return by_party, disagreements
 
 
+def dates_outside_sessions(
+    old_date_of: dict[str, date],
+    new_date_of: dict[str, date],
+    offset: int,
+) -> tuple[ProtocolDate, ...]:
+    """List the older protocols whose date lies outside the bounds of their session (F39).
+
+    Args:
+        old_date_of: Each older protocol's date, by id.
+        new_date_of: Each new protocol's date, by id.
+        offset: The numbering of the protocol ids, see
+            :func:`search.corpus.align.prefix_offset`.
+
+    Returns:
+        The protocols, ordered by id.
+    """
+    found = []
+    for protocol in sorted(old_date_of):
+        session = session_of(protocol, offset)
+        first_day, last_day = session_bounds(session)
+        day = old_date_of[protocol]
+        if not first_day <= day <= last_day:
+            found.append(
+                ProtocolDate(
+                    protocol=protocol,
+                    session=session,
+                    date=day,
+                    new_date=new_date_of.get(protocol),
+                )
+            )
+    return tuple(found)
+
+
 def reconcile(
     new_path: Path,
     old_path: Path,
     settings: ReconcileSettings,
     first_session: str,
     last_session: str,
+    *,
+    check_dates: bool = False,
 ) -> ReconciliationReport:
     """Reconcile the two corpora and account for every speech on both sides.
 
@@ -699,6 +780,10 @@ def reconcile(
             caps on the lists in the report.
         first_session: The first session in scope, ``corpus.first_session``.
         last_session: The last session in scope, ``source.last_session``.
+        check_dates: Whether to check every older protocol's date against its
+            session, as corpus v2 does, and leave a date outside it out of the
+            first and the last date of a session out of scope. The report is
+            then a :class:`ReconciliationReportV2`.
 
     Returns:
         The report.
@@ -806,6 +891,13 @@ def reconcile(
     }
     sessions_sorted = sorted(new_sessions)
     date_disagreements = sum(old_date_of[protocol] != new_date_of[protocol] for protocol in shared)
+    outside = dates_outside_sessions(old_date_of, new_date_of, offset) if check_dates else ()
+    outside_ids = {item.protocol for item in outside}
+
+    def dates_of(protocols: list[str]) -> list[date]:
+        """The dates of *protocols*, leaving out any outside its session unless all are."""
+        inside = [protocol for protocol in protocols if protocol not in outside_ids]
+        return [old_date_of[protocol] for protocol in inside or protocols]
 
     old_corpus = OldCorpus(
         rows=old_table.num_rows,
@@ -816,8 +908,8 @@ def reconcile(
                 protocols=len(protocols),
                 rows=out_rows[session],
                 speeches=sum(speech_counts[protocol] for protocol in protocols),
-                first_date=min(old_date_of[protocol] for protocol in protocols),
-                last_date=max(old_date_of[protocol] for protocol in protocols),
+                first_date=min(dates_of(protocols)),
+                last_date=max(dates_of(protocols)),
             )
             for session, protocols in sorted(out_of_scope.items())
         ),
@@ -837,7 +929,7 @@ def reconcile(
         protocol_date_disagreements=date_disagreements,
     )
     coverage = share(tally.pairs, old_in_scope)
-    return ReconciliationReport(
+    fields = dict(
         scope=SCOPE_DEFINITION,
         pairing=PAIRING_DEFINITION,
         sessions_in_scope=(first_session, last_session),
@@ -890,30 +982,37 @@ def reconcile(
         largest_missing=tally.largest(settings.listed_missing, by_missing=True),
         params=params,
     )
+    if check_dates:
+        return ReconciliationReportV2(**fields, protocol_dates_outside_session=outside)
+    return ReconciliationReport(**fields)
 
 
 def main() -> None:
     """Parse the command line and reconcile the two corpora."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     add_data_root_argument(parser)
+    add_corpus_version_argument(parser)
     args = parser.parse_args()
 
     configure_logging()
     settings = settings_from(args)
-    new_path = settings.data.search / SPEECHES_NAME
+    new_path = settings.corpus_data / SPEECHES_NAME
     old_path = settings.data.legacy_corpus
     for path in (new_path, old_path):
         if not path.is_file():
             raise SystemExit(f"{path} is missing.")
 
+    # Corpus v1 is reconciled exactly as before; only a later version checks the dates.
+    later = {"check_dates": True} if settings.corpus.version != "v1" else {}
     report = reconcile(
         new_path,
         old_path,
         settings.reconcile,
         settings.corpus.first_session,
         settings.source.last_session,
+        **later,
     )
-    write_report(report, settings.tracked.reports / REPORT_NAME)
+    write_report(report, settings.corpus_reports / REPORT_NAME)
 
     logger.info(
         "Coverage %d of %d = %.4f (threshold %s met: %s)",
@@ -929,7 +1028,7 @@ def main() -> None:
         report.reverse.denominator,
         report.reverse.share,
     )
-    logger.info("Report written to %s", settings.tracked.reports / REPORT_NAME)
+    logger.info("Report written to %s", settings.corpus_reports / REPORT_NAME)
 
 
 if __name__ == "__main__":
