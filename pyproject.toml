@@ -70,6 +70,7 @@ where = ["."]
 [tool.setuptools.package-data]
 "src.maktsprak_pipeline.nlp" = ["resources/*.txt"]
 "search" = ["*.yaml", "index/*.txt", "eval/*.html", "eval/prompts/*.md"]
+"votes" = ["*.yaml"]
 
 # ---------------------------------------------------------------------------
 # Ruff: linter and formatter
@@ -87,11 +88,12 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 # The numbered pipeline scripts put the repository root on sys.path before
-# they import from search/, so those imports cannot be at the top of the file.
+# they import from search/ or votes/, so those imports cannot be at the top.
 "search/pipeline/*.py" = ["E402"]
+"votes/pipeline/*.py" = ["E402"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["src", "search"]
+known-first-party = ["src", "search", "votes"]
 
 # ---------------------------------------------------------------------------
 # Pytest
