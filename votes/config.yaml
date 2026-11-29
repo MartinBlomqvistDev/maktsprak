@@ -1,0 +1,39 @@
+# Settings for the votes package: the Riksdag's roll-call votes, per party.
+
+source:
+  vote_list_url: https://data.riksdagen.se/voteringlista/
+  document_list_url: https://data.riksdagen.se/dokumentlista/
+  vote_document_url: https://data.riksdagen.se/votering/{vote_id}/json
+  published_vote_url: https://data.riksdagen.se/dokument/{doc_id}.html
+  first_session: 2018/19
+  last_session: 2026/27
+  # Every seat has one row per vote, so the two seats of the smallest
+  # constituency give each vote's metadata in two rows instead of 349.
+  metadata_constituency: Gotlands län
+  seats: 349
+  page_size: 200
+  max_rows: 50000
+  pause_seconds: 0.5
+  user_agent: Mozilla/5.0
+
+data:
+  raw: data/raw_voteringar
+  tables: data/votes
+  # The chamber's protocols as cached for the classifier's corpus, and the
+  # corpus that dates them; the reconciliation reads the votes printed there.
+  protocols: data/raw
+  protocol_index: data/parquet/speeches_full.parquet
+
+tracked:
+  reports: data/reports/votes
+
+analysis:
+  # Main votes on the decision itself; votes on the reasoning are left out.
+  vote_kind: huvud
+  subjects: [sakfrågan, frågan]
+  periods:
+    - {label: 2018-2022, first_session: 2018/19, last_session: 2021/22}
+    - {label: 2022-2026, first_session: 2022/23, last_session: 2025/26}
+    - {label: 2026-2030, first_session: 2026/27, last_session: 2029/30}
+  reconcile_per_session: 4
+  seed: 20261129

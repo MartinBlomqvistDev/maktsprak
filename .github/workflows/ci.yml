@@ -30,10 +30,10 @@ jobs:
           pip install -e ".[ci]"
 
       - name: "Ruff: lint"
-        run: ruff check src/ tests/ search/ search_service/
+        run: ruff check src/ tests/ search/ search_service/ votes/
 
       - name: "Ruff: format check"
-        run: ruff format --check src/ tests/ search/ search_service/
+        run: ruff format --check src/ tests/ search/ search_service/ votes/
 
       - name: Pytest
         env:

@@ -94,3 +94,10 @@ data/raw_anforanden/
 data/search/
 data/reports/search/*.part
 # data/reports/search/*.json (results and manifests) stays tracked.
+
+# ----------------------------------------------------
+# 7. VOTES (votes/)
+# ----------------------------------------------------
+data/raw_voteringar/
+data/votes/
+# data/reports/votes/*.json (results and manifests) stays tracked.
