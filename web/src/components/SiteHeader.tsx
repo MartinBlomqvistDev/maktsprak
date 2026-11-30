@@ -13,10 +13,10 @@ const NAV = [
 
 export function SiteHeader() {
   return (
-    <header className="relative z-10 border-b border-line bg-paper-2/80 backdrop-blur-sm">
+    <header className="relative z-10 border-b-4 border-accent bg-paper">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" className="group flex items-baseline gap-2.5">
-          <span className="font-display text-xl tracking-tight">
+          <span className="font-display text-xl text-accent">
             Maktspråk
           </span>
           <span className="label hidden text-ink-3 sm:inline">

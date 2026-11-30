@@ -59,11 +59,6 @@ function firstExample(): Example {
 export default function FragaPage() {
   return (
     <main className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
-      <p className="anf-marker mb-4">
-        <span className="tabular">Prot. 2026/27:7</span>
-        <span className="text-line-2">·</span>
-        <span>Sökning i anförandena</span>
-      </p>
       <h1 className="font-display text-4xl leading-tight tracking-tight sm:text-5xl">
         Fråga protokollet
       </h1>

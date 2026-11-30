@@ -17,12 +17,6 @@ export default function Home() {
       {/* ---------------------------------------------------------------- HERO */}
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-6 pb-20 pt-16 sm:pt-24">
-          <p className="anf-marker mb-6 !text-ink-3">
-            <span className="tabular">Prot. 2026/27:1</span>
-            <span className="text-line-2">·</span>
-            <span>Språkanalys av riksdagens protokoll</span>
-          </p>
-
           <h1 className="font-display max-w-4xl text-[2.4rem] leading-[1.08] tracking-tight sm:text-[3.4rem]">
             <RedactReveal
               segments={[
@@ -51,9 +45,6 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-6 py-10">
           <div className="grid gap-10 sm:grid-cols-[1fr_auto] sm:items-end">
             <div>
-              <p className="label mb-3 text-ink-3">
-                Åtta partier, ett protokoll
-              </p>
               <PartySpectrum />
             </div>
             <dl className="flex gap-8">

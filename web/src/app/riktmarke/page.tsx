@@ -38,11 +38,6 @@ function pct(v: number): string {
 export default function RiktmarkePage() {
   return (
     <main className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
-      <p className="anf-marker mb-4">
-        <span className="tabular">Prot. 2026/27:5</span>
-        <span className="text-line-2">·</span>
-        <span>Modelljämförelse</span>
-      </p>
       <h1 className="font-display text-4xl leading-tight tracking-tight sm:text-5xl">
         Behövs en egen modell när GPT finns?
       </h1>
