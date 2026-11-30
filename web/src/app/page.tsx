@@ -34,7 +34,7 @@ export default function Home() {
             ser du vilket parti modellen tror att den kommer från.
           </p>
 
-          <div className="mt-10 max-w-xl">
+          <div className="mx-auto mt-10 max-w-xl">
             <PredictDemo />
           </div>
         </div>
@@ -43,7 +43,7 @@ export default function Home() {
       {/* -------------------------------------------------------- SPECTRUM / STATS */}
       <section className="border-b border-line bg-paper-2">
         <div className="mx-auto max-w-6xl px-6 py-10">
-          <div className="grid gap-10 sm:grid-cols-[1fr_auto] sm:items-end">
+          <div className="mx-auto grid max-w-4xl gap-10 sm:grid-cols-[1fr_auto] sm:items-end">
             <div>
               <PartySpectrum />
             </div>
@@ -68,7 +68,7 @@ export default function Home() {
       {/* --------------------------------------------------------------- METHOD */}
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-6 py-20">
-          <div className="max-w-2xl">
+          <div className="mx-auto max-w-2xl">
             <ProtokollMarker n={1} name="Extraherar" />
             <p className="mt-4 mb-10 text-ink-2">
               Varje vecka hämtas nya protokoll från Riksdagens öppna API.

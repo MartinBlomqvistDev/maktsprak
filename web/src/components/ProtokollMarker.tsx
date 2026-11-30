@@ -9,12 +9,13 @@ interface ProtokollMarkerProps {
   party?: string;
 }
 
-/** A section heading with a rule running out to the right. */
+/** A centred section heading between two rules, as in a newspaper. */
 export function ProtokollMarker({ name, party }: ProtokollMarkerProps) {
   const p = party ? partyByCode(party) : undefined;
   return (
-    <div className="flex items-center gap-3">
-      <h2 className="font-display text-xl leading-tight text-ink sm:text-2xl">
+    <div className="flex items-center gap-4">
+      <span className="h-px flex-1 bg-line" aria-hidden="true" />
+      <h2 className="font-display text-center text-xl leading-tight text-ink sm:text-2xl">
         {name}
       </h2>
       {p && (

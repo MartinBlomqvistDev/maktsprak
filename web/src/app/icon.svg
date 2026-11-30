@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Maktspråk">
   <!--
-    Near-black grotesque M on the turquoise accent from globals.css (#2fd3c2,
-    its dark-mode value). The M is drawn as paths rather than <text>: an SVG
-    favicon cannot rely on a webfont.
+    Black grotesque M on the amber from globals.css (#f5b000, --accent-fill).
+    The M is drawn as paths rather than <text>: an SVG favicon cannot rely on
+    a webfont.
   -->
-  <rect width="64" height="64" fill="#2fd3c2" />
+  <rect width="64" height="64" fill="#f5b000" />
 
-  <g fill="#121212">
+  <g fill="#111111">
     <!-- stems -->
     <rect x="13" y="14" width="8" height="36" />
     <rect x="43" y="14" width="8" height="36" />

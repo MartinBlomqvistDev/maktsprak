@@ -1,30 +1,32 @@
 @import "tailwindcss";
 
 /* =============================================================================
-   Maktspråk design system: white ground, near-black ink, square corners and
-   one turquoise accent. The accent sits at OKLCH hue 181 to 184, between C
-   (147) and M (230) and at least 34 degrees from every party hue, so no piece
-   of chrome reads as a party colour. Party colours exist only as data; their lightness
-   is tuned so that every pair stays apart under simulated protan, deutan and
-   tritan vision, with each party's hue kept.
+   Maktspråk design system: a newspaper page. White ground, black ink and
+   rules, square corners, a centred masthead and one amber accent. The amber
+   sits at OKLCH hue 73 to 80, at least 20 degrees from every party hue, so no
+   piece of chrome reads as a party colour. Party colours exist only as data;
+   their lightness is tuned so that every pair stays apart under simulated
+   protan, deutan and tritan vision, with each party's hue kept.
    ============================================================================= */
 
 :root {
   /* --- Ground --- */
   --paper: #ffffff;
-  --paper-2: #f3f3f3;
+  --paper-2: #f4f4f4;
   --card: #ffffff;
-  --ink: #141414;
-  --ink-2: #3d3d3d;
-  --ink-3: #636363;
-  --line: #d4d4d4;
-  --line-2: #9a9a9a;
+  --ink: #111111;
+  --ink-2: #333333;
+  --ink-3: #5a5a5a;
+  --line: #111111;
+  --line-2: #999999;
 
-  /* --- Accent: turquoise --- */
-  --accent: #00796b;
+  /* --- Accent: amber. --accent carries text and buttons; --accent-fill is the
+     bright amber for surfaces only (masthead rule, redaction bar). --- */
+  --accent: #8a5a00;
   --accent-ink: #ffffff;
-  --accent-soft: #e0f2ef;
-  --accent-soft-ink: #00574d;
+  --accent-soft: #fff1c2;
+  --accent-soft-ink: #5c3d00;
+  --accent-fill: #f5b000;
 
   /* --- Semantic (separate from accent/brand) --- */
   --good: #2f6b45;
@@ -34,10 +36,10 @@
   --crit: #93372a;
   --crit-soft: #eeddd6;
 
-  /* Diverging pair for the LLM-study heatmap: turquoise = above baseline,
-     amber = below. Cells are tints of these mixed into --card. */
-  --hm-pos: #00796b;
-  --hm-neg: #cc7a00;
+  /* Diverging pair for the LLM-study heatmap: amber = above baseline, violet =
+     below. Cells are tints of these mixed into --card. */
+  --hm-pos: #b06f00;
+  --hm-neg: #5e3c99;
 
   /* --- Party data colours (official hues, lightness tuned; DATA ONLY) --- */
   --party-v: #9c1c2e;
@@ -62,16 +64,17 @@
     --paper: #121212;
     --paper-2: #0b0b0b;
     --card: #1a1a1a;
-    --ink: #f0f0f0;
-    --ink-2: #c6c6c6;
-    --ink-3: #969696;
-    --line: #2e2e2e;
-    --line-2: #555555;
+    --ink: #f2f2f2;
+    --ink-2: #c8c8c8;
+    --ink-3: #a0a0a0;
+    --line: #5a5a5a;
+    --line-2: #6e6e6e;
 
-    --accent: #2fd3c2;
+    --accent: #f5b000;
     --accent-ink: #121212;
-    --accent-soft: #133a36;
-    --accent-soft-ink: #b5efe7;
+    --accent-soft: #3a2c06;
+    --accent-soft-ink: #ffd970;
+    --accent-fill: #f5b000;
 
     --good: #7cb88f;
     --good-soft: #1c2b20;
@@ -80,8 +83,8 @@
     --crit: #d68f7f;
     --crit-soft: #331e19;
 
-    --hm-pos: #2fd3c2;
-    --hm-neg: #e07b39;
+    --hm-pos: #f5b000;
+    --hm-neg: #b2abd2;
 
     --party-v: #d3495e;
     --party-mp: #8bcf50;
@@ -95,27 +98,29 @@
 }
 
 :root[data-theme="light"] {
-  --paper: #ffffff; --paper-2: #f3f3f3; --card: #ffffff;
-  --ink: #141414; --ink-2: #3d3d3d; --ink-3: #636363;
-  --line: #d4d4d4; --line-2: #9a9a9a;
-  --accent: #00796b; --accent-ink: #ffffff; --accent-soft: #e0f2ef; --accent-soft-ink: #00574d;
+  --paper: #ffffff; --paper-2: #f4f4f4; --card: #ffffff;
+  --ink: #111111; --ink-2: #333333; --ink-3: #5a5a5a;
+  --line: #111111; --line-2: #999999;
+  --accent: #8a5a00; --accent-ink: #ffffff; --accent-soft: #fff1c2; --accent-soft-ink: #5c3d00;
+  --accent-fill: #f5b000;
   --good: #2f6b45; --good-soft: #dde8de;
   --warn: #8a5a12; --warn-soft: #efe3c8;
   --crit: #93372a; --crit-soft: #eeddd6;
-  --hm-pos: #00796b; --hm-neg: #cc7a00;
+  --hm-pos: #b06f00; --hm-neg: #5e3c99;
   --party-v: #9c1c2e; --party-mp: #74bf23; --party-s: #ec1930; --party-c: #058a32;
   --party-l: #035fa1; --party-kd: #1b3e7f; --party-m: #52bdec; --party-sd: #e6cd21;
 }
 
 :root[data-theme="dark"] {
   --paper: #121212; --paper-2: #0b0b0b; --card: #1a1a1a;
-  --ink: #f0f0f0; --ink-2: #c6c6c6; --ink-3: #969696;
-  --line: #2e2e2e; --line-2: #555555;
-  --accent: #2fd3c2; --accent-ink: #121212; --accent-soft: #133a36; --accent-soft-ink: #b5efe7;
+  --ink: #f2f2f2; --ink-2: #c8c8c8; --ink-3: #a0a0a0;
+  --line: #5a5a5a; --line-2: #6e6e6e;
+  --accent: #f5b000; --accent-ink: #121212; --accent-soft: #3a2c06; --accent-soft-ink: #ffd970;
+  --accent-fill: #f5b000;
   --good: #7cb88f; --good-soft: #1c2b20;
   --warn: #d1a24c; --warn-soft: #2e2513;
   --crit: #d68f7f; --crit-soft: #331e19;
-  --hm-pos: #2fd3c2; --hm-neg: #e07b39;
+  --hm-pos: #f5b000; --hm-neg: #b2abd2;
   --party-v: #d3495e; --party-mp: #8bcf50; --party-s: #fd6776; --party-c: #008741;
   --party-l: #5aafec; --party-kd: #6e8fd6; --party-m: #7fcdef; --party-sd: #f0dd5a;
 }
@@ -134,6 +139,7 @@
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
   --color-accent-soft-ink: var(--accent-soft-ink);
+  --color-accent-fill: var(--accent-fill);
 
   --color-good: var(--good);
   --color-good-soft: var(--good-soft);
@@ -185,8 +191,8 @@ body {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--accent-fill);
+  color: #111111;
 }
 
 :focus-visible {
@@ -204,13 +210,13 @@ body {
 }
 
 /* -----------------------------------------------------------------------
-   Type
+   Type and layout
    ----------------------------------------------------------------------- */
 
 .font-display {
   font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .font-data {
@@ -218,7 +224,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Small labels: column heads, kickers, nav. */
+/* Small labels: column heads, nav. */
 .label {
   font-family: var(--font-body), system-ui, sans-serif;
   font-size: 0.8125rem;
@@ -227,6 +233,17 @@ body {
 
 .tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* Newspaper layout: every page title and the lede under it sit centred under
+   the masthead. Body text keeps a left edge inside a centred column. */
+main h1 {
+  text-align: center;
+  margin-inline: auto;
+}
+main h1 + p {
+  text-align: center;
+  margin-inline: auto;
 }
 
 /* Speech metadata on /fraga ("Prot. 2025/26:45 · NAMN (PARTI)") and the small
@@ -244,7 +261,7 @@ body {
 
 /* Redaction bar, used while the hero copy is still "classified". */
 .redacted {
-  background-color: var(--accent);
+  background-color: var(--accent-fill);
   color: transparent;
   user-select: none;
 }
