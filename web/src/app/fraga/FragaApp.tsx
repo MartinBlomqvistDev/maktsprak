@@ -336,12 +336,6 @@ export function FragaApp({
   return (
     <div>
       <div className="rounded-card border border-line bg-card p-5 sm:p-6">
-        <div className="anf-marker mb-4">
-          <span className="tabular">Anf. live</span>
-          <span className="text-line-2">·</span>
-          <b>Fråga protokollet</b>
-          <span className="h-px flex-1 bg-line" aria-hidden="true" />
-        </div>
 
         <form onSubmit={submit}>
           <label htmlFor="fraga-question" className="sr-only">
@@ -551,7 +545,7 @@ export function FragaApp({
             {answerState !== "on" && <p className="text-sm text-ink-2">{stopNote(answerState)}</p>}
             {answerStep && (
               <section>
-                <h2 className="anf-marker mb-3">
+                <h2 className="font-display mb-3 text-xl text-ink">
                   <b>Citaten</b>
                 </h2>
                 {shown.answer ? (
@@ -564,7 +558,7 @@ export function FragaApp({
               </section>
             )}
             <section>
-              <h2 className="anf-marker mb-3">
+              <h2 className="font-display mb-3 text-xl text-ink">
                 <b>
                   {shown.search.hits.length > 1
                     ? `De ${words(shown.search.hits.length)} bästa träffarna`

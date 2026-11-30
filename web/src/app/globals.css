@@ -1,30 +1,30 @@
 @import "tailwindcss";
 
 /* =============================================================================
-   Maktspråk, "Protokollet" design system
-   The parliamentary record as a forensic instrument. Bone paper, warm ink,
-   one "blue pencil" accent (the actual editorial term for redaction/markup,
-   deliberately not the terracotta-on-cream AI-default). The eight party
-   colours exist only as data (spectrum bars, live predictions), never as UI
-   chrome; semantic colour stays separate from brand.
+   Maktspråk design system: white ground, near-black ink, square corners and
+   one turquoise accent. The accent sits at OKLCH hue 181 to 184, between C
+   (147) and M (230) and at least 34 degrees from every party hue, so no piece
+   of chrome reads as a party colour. Party colours exist only as data; their lightness
+   is tuned so that every pair stays apart under simulated protan, deutan and
+   tritan vision, with each party's hue kept.
    ============================================================================= */
 
 :root {
   /* --- Ground --- */
-  --paper: #e9e6db;
-  --paper-2: #dfdccf;
-  --card: #f3f1e7;
-  --ink: #211d18;
-  --ink-2: #4a453c;
-  --ink-3: #7a7468;
-  --line: #cac5b4;
-  --line-2: #b6b09c;
+  --paper: #ffffff;
+  --paper-2: #f3f3f3;
+  --card: #ffffff;
+  --ink: #141414;
+  --ink-2: #3d3d3d;
+  --ink-3: #636363;
+  --line: #d4d4d4;
+  --line-2: #9a9a9a;
 
-  /* --- Accent: blue pencil (editorial redaction mark) --- */
-  --accent: #2451a4;
-  --accent-ink: #f4f1e7;
-  --accent-soft: #dde5f2;
-  --accent-soft-ink: #1c3d80;
+  /* --- Accent: turquoise --- */
+  --accent: #00796b;
+  --accent-ink: #ffffff;
+  --accent-soft: #e0f2ef;
+  --accent-soft-ink: #00574d;
 
   /* --- Semantic (separate from accent/brand) --- */
   --good: #2f6b45;
@@ -34,41 +34,44 @@
   --crit: #93372a;
   --crit-soft: #eeddd6;
 
-  /* Diverging pair for the LLM-study heatmap: blue pencil = above baseline,
-     sienna = below. Validated for CVD separation and surface contrast in both
-     modes; cells are tints of these mixed into --card. */
-  --hm-pos: #2451a4;
-  --hm-neg: #a06a2e;
+  /* Diverging pair for the LLM-study heatmap: turquoise = above baseline,
+     amber = below. Cells are tints of these mixed into --card. */
+  --hm-pos: #00796b;
+  --hm-neg: #cc7a00;
 
-  /* --- Party data colours (approximate official identities; DATA ONLY) --- */
+  /* --- Party data colours (official hues, lightness tuned; DATA ONLY) --- */
   --party-v: #9c1c2e;
-  --party-mp: #83cf39;
-  --party-s: #e8112d;
-  --party-c: #049235;
-  --party-l: #006ab3;
+  --party-mp: #74bf23;
+  --party-s: #ec1930;
+  --party-c: #058a32;
+  --party-l: #035fa1;
   --party-kd: #1b3e7f;
   --party-m: #52bdec;
-  --party-sd: #ddc300;
+  --party-sd: #e6cd21;
 
-  --radius: 3px;
-  --radius-lg: 8px;
+  /* One face for headings, text and figures; see layout.tsx. */
+  --font-display: var(--font-body);
+  --font-data: var(--font-body);
+
+  --radius: 0px;
+  --radius-lg: 0px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #17140f;
-    --paper-2: #100e0a;
-    --card: #1e1b15;
-    --ink: #ece7da;
-    --ink-2: #bcb4a2;
-    --ink-3: #857d6c;
-    --line: #34302683;
-    --line-2: #423c2f;
+    --paper: #121212;
+    --paper-2: #0b0b0b;
+    --card: #1a1a1a;
+    --ink: #f0f0f0;
+    --ink-2: #c6c6c6;
+    --ink-3: #969696;
+    --line: #2e2e2e;
+    --line-2: #555555;
 
-    --accent: #7fa8e0;
-    --accent-ink: #0d1b33;
-    --accent-soft: #202d47;
-    --accent-soft-ink: #b7cdef;
+    --accent: #2fd3c2;
+    --accent-ink: #121212;
+    --accent-soft: #133a36;
+    --accent-soft-ink: #b5efe7;
 
     --good: #7cb88f;
     --good-soft: #1c2b20;
@@ -77,40 +80,44 @@
     --crit: #d68f7f;
     --crit-soft: #331e19;
 
-    --hm-pos: #5b8bd8;
-    --hm-neg: #bd7f38;
+    --hm-pos: #2fd3c2;
+    --hm-neg: #e07b39;
 
     --party-v: #d3495e;
-    --party-mp: #94d95a;
-    --party-s: #f0475f;
-    --party-c: #3db466;
-    --party-l: #4a9fdb;
+    --party-mp: #8bcf50;
+    --party-s: #fd6776;
+    --party-c: #008741;
+    --party-l: #5aafec;
     --party-kd: #6e8fd6;
     --party-m: #7fcdef;
-    --party-sd: #e6d34f;
+    --party-sd: #f0dd5a;
   }
 }
 
 :root[data-theme="light"] {
-  --paper: #e9e6db; --paper-2: #dfdccf; --card: #f3f1e7;
-  --ink: #211d18; --ink-2: #4a453c; --ink-3: #7a7468;
-  --line: #cac5b4; --line-2: #b6b09c;
-  --accent: #2451a4; --accent-ink: #f4f1e7; --accent-soft: #dde5f2; --accent-soft-ink: #1c3d80;
+  --paper: #ffffff; --paper-2: #f3f3f3; --card: #ffffff;
+  --ink: #141414; --ink-2: #3d3d3d; --ink-3: #636363;
+  --line: #d4d4d4; --line-2: #9a9a9a;
+  --accent: #00796b; --accent-ink: #ffffff; --accent-soft: #e0f2ef; --accent-soft-ink: #00574d;
   --good: #2f6b45; --good-soft: #dde8de;
   --warn: #8a5a12; --warn-soft: #efe3c8;
   --crit: #93372a; --crit-soft: #eeddd6;
-  --hm-pos: #2451a4; --hm-neg: #a06a2e;
+  --hm-pos: #00796b; --hm-neg: #cc7a00;
+  --party-v: #9c1c2e; --party-mp: #74bf23; --party-s: #ec1930; --party-c: #058a32;
+  --party-l: #035fa1; --party-kd: #1b3e7f; --party-m: #52bdec; --party-sd: #e6cd21;
 }
 
 :root[data-theme="dark"] {
-  --paper: #17140f; --paper-2: #100e0a; --card: #1e1b15;
-  --ink: #ece7da; --ink-2: #bcb4a2; --ink-3: #857d6c;
-  --line: #34302683; --line-2: #423c2f;
-  --accent: #7fa8e0; --accent-ink: #0d1b33; --accent-soft: #202d47; --accent-soft-ink: #b7cdef;
+  --paper: #121212; --paper-2: #0b0b0b; --card: #1a1a1a;
+  --ink: #f0f0f0; --ink-2: #c6c6c6; --ink-3: #969696;
+  --line: #2e2e2e; --line-2: #555555;
+  --accent: #2fd3c2; --accent-ink: #121212; --accent-soft: #133a36; --accent-soft-ink: #b5efe7;
   --good: #7cb88f; --good-soft: #1c2b20;
   --warn: #d1a24c; --warn-soft: #2e2513;
   --crit: #d68f7f; --crit-soft: #331e19;
-  --hm-pos: #5b8bd8; --hm-neg: #bd7f38;
+  --hm-pos: #2fd3c2; --hm-neg: #e07b39;
+  --party-v: #d3495e; --party-mp: #8bcf50; --party-s: #fd6776; --party-c: #008741;
+  --party-l: #5aafec; --party-kd: #6e8fd6; --party-m: #7fcdef; --party-sd: #f0dd5a;
 }
 
 @theme inline {
@@ -155,26 +162,26 @@
    Base
    ----------------------------------------------------------------------- */
 
-* {
-  border-color: var(--line);
+/* In the base layer, so that utilities such as border-accent still win. */
+@layer base {
+  *, ::before, ::after {
+    border-color: var(--line);
+  }
+}
+
+/* Square corners everywhere. Unlayered, so it overrides every rounded-*
+   utility; only full rounding (dots, pills) is kept. */
+*, ::before, ::after {
+  border-radius: 0;
+}
+.rounded-full {
+  border-radius: 9999px;
 }
 
 body {
   background-color: var(--paper);
   color: var(--ink);
   font-feature-settings: "case" 1;
-}
-
-/* Faint fibrous paper grain, pure CSS, no image request. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.035;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 ::selection {
@@ -185,7 +192,6 @@ body::before {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -198,20 +204,21 @@ body::before {
 }
 
 /* -----------------------------------------------------------------------
-   Transcript / "protokoll" motifs
+   Type
    ----------------------------------------------------------------------- */
 
 .font-display {
-  font-family: var(--font-display), Georgia, serif;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 .font-data {
-  font-family: var(--font-data), ui-monospace, "SF Mono", monospace;
+  font-family: var(--font-data), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Small labels: column heads, kickers, nav. Set in the body face at a readable
-   size in sentence case; the mono face is kept for data and speech markers. */
+/* Small labels: column heads, kickers, nav. */
 .label {
   font-family: var(--font-body), system-ui, sans-serif;
   font-size: 0.8125rem;
@@ -222,30 +229,25 @@ body::before {
   font-variant-numeric: tabular-nums;
 }
 
-/* A single anf.-style transcript marker: "ANF. 42 · NAMN (PARTI):" */
+/* Speech metadata on /fraga ("Prot. 2025/26:45 · NAMN (PARTI)") and the small
+   result headings there. Quiet on purpose: it is data, not a heading. */
 .anf-marker {
-  font-family: var(--font-data), monospace;
+  font-family: var(--font-body), system-ui, sans-serif;
   font-size: 0.8125rem;
+  font-weight: 500;
   color: var(--ink-3);
 }
 .anf-marker b {
   color: var(--ink-2);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* Redaction bar, used while the hero copy is still "classified". */
 .redacted {
-  background-color: var(--ink);
+  background-color: var(--accent);
   color: transparent;
-  border-radius: 2px;
   user-select: none;
 }
-
-@media (prefers-color-scheme: dark) {
-  .redacted { background-color: var(--ink-3); }
-}
-:root[data-theme="dark"] .redacted { background-color: var(--ink-3); }
-:root[data-theme="light"] .redacted { background-color: var(--ink); }
 
 /* Every page's <main> is `mx-auto max-w-3xl`, and `body` is a flex column. Auto
    margins on the cross axis suppress flex stretching, so <main> was sized to its
