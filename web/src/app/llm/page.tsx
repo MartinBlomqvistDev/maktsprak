@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     siteName: "Maktspråk",
     locale: "sv_SE",
     type: "article",
-    images: [{ url: "/og.png?v=2", width: 2400, height: 1260, alt: "Maktspråk" }],
+    images: [{ url: "/og.png?v=3", width: 2400, height: 1260, alt: "Maktspråk" }],
   },
   twitter: {
     card: "summary_large_image",
     title: LLM_TITLE,
     description: LLM_DESCRIPTION,
-    images: ["/og.png?v=2"],
+    images: ["/og.png?v=3"],
   },
 };
 

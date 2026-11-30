@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Familjen_Grotesk } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
-// One face for headings, text and figures: Familjen Grotesk, drawn by the
-// Stockholm agency Familjen (SIL OFL). globals.css points --font-display and
-// --font-data at it, with weight 700 for headings and tabular figures for data.
-const familjen = Familjen_Grotesk({
+// One face for headings, text and figures: Schibsted Grotesk, a news face drawn
+// for the Schibsted media group (SIL OFL). globals.css points --font-display and
+// --font-data at it, with weight 800 for headings and tabular figures for data.
+const schibsted = Schibsted_Grotesk({
   subsets: ["latin", "latin-ext"],
   variable: "--font-body",
   display: "swap",
@@ -29,13 +29,13 @@ export const metadata: Metadata = {
     siteName: "Maktspråk",
     locale: "sv_SE",
     type: "website",
-    images: [{ url: "/og.png?v=2", width: 2400, height: 1260, alt: "Maktspråk" }],
+    images: [{ url: "/og.png?v=3", width: 2400, height: 1260, alt: "Maktspråk" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Maktspråk / Protokollet",
     description: DESCRIPTION,
-    images: ["/og.png?v=2"],
+    images: ["/og.png?v=3"],
   },
 };
 
@@ -47,7 +47,7 @@ export default function RootLayout({
   return (
     <html
       lang="sv"
-      className={`${familjen.variable} h-full antialiased`}
+      className={`${schibsted.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-paper text-ink font-body">
