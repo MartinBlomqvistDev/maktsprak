@@ -1,0 +1,121 @@
+{
+  "name": "full-200-qwen3-8b",
+  "created": "2026-12-02T23:54:47.720589Z",
+  "passages": 564265,
+  "speeches": 301512,
+  "first_date": "2003-09-16",
+  "last_date": "2026-12-01",
+  "retrieval": {
+    "analyzer": "stem-nostop",
+    "k1": 1.2,
+    "b": 0.9,
+    "target_words": 200,
+    "rrf_k": 10,
+    "depth": 1000,
+    "hits": 10,
+    "gather_below": 0.2,
+    "chunk_rows": 16384,
+    "vector_wait_s": 30.0
+  },
+  "embedding": {
+    "name": "qwen3-8b",
+    "model": "qwen/qwen3-embedding-8b",
+    "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af",
+    "provider": "nebius",
+    "quantization": "bf16",
+    "dimension": 1024,
+    "query_prompt": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+  },
+  "answer": {
+    "model": "claude-opus-5-5",
+    "effort": "low",
+    "max_tokens": 8000,
+    "prompt_sha256": "2d6a0dc174ba03ddbf19c86b1537a351ae2d8c366cc0ab04fff194d40d82af27",
+    "threshold": 0.21485483586282447,
+    "monthly_budget_usd": 2.0,
+    "input_price": 4.0,
+    "output_price": 20.0
+  },
+  "sources": {
+    "speeches_sha256": "676989baf46fdf47a62a6bc313791766c59f33f29bdb78c3c360e8c5ece63070",
+    "passages_sha256": "4fa82a4e3f62b41e6d1aafbeb8f318176bf86768e2a2d3a2c9176c03b6f4c67b",
+    "vectors_sha256": "b124b1319f9125bd599038d52404ac90f80c1b04141e4791d14349294361a343",
+    "bm25_tuning_sha256": "775bc8189516a0e213f93ea33d6e0836b9c69209ab6baf3fa88f9749da048670",
+    "hybrid_tuning_sha256": "2c0f2962dbd8388f52a631a77c76ac0abd1bb73d7e1bb01fda908c1a790251f1",
+    "answer_run_sha256": "3affdc9e9f44e3882fb806cd0b95857a4878f6ec850eb76543d983d417b086ee"
+  },
+  "files": {
+    "speech_rows.npy": {
+      "bytes": 2257188,
+      "sha256": "e2d43412ce80e49ac0981144f8f1f9ee464f0adeb729060f0fd2f40f00387fca"
+    },
+    "speeches.parquet": {
+      "bytes": 12985219,
+      "sha256": "e0197ba3a4b6a9f3551f54ac65d4b5035197337d511247e5a371773119fb6c9e"
+    },
+    "store/day.npy": {
+      "bytes": 2257188,
+      "sha256": "fbd75bcb14146d7951e5b6cd86e78672db2fe0cb95a33ba54e18a9222befa266"
+    },
+    "store/lexical/doc_ids.npy": {
+      "bytes": 252784748,
+      "sha256": "54099ced90b24f6f15dbdb734b029fcaa93473be522abcdb4b721ea28040a6cf"
+    },
+    "store/lexical/doc_lengths.npy": {
+      "bytes": 2257188,
+      "sha256": "d69d19f5f6ad2324d9f9af16f5747d4ada7af8e9195936b295427e38d0fc9a1e"
+    },
+    "store/lexical/manifest.json": {
+      "bytes": 456,
+      "sha256": "a7153a6d7f66d8364244dba5d1c75002637ed6b2e5886083422bb5c714946568"
+    },
+    "store/lexical/term_ptr.npy": {
+      "bytes": 2336096,
+      "sha256": "551f8ecddbbe197999429a002c650020d4bb695956ba767e461e3a0c8f75fcdd"
+    },
+    "store/lexical/terms.json": {
+      "bytes": 4960027,
+      "sha256": "e1b246d4df2f0458863868f54f30a9196bb3540e03e8c107335b95748335ae8d"
+    },
+    "store/lexical/tfs.npy": {
+      "bytes": 126392438,
+      "sha256": "3e802da4bd175b0c2b08eea507b995354b811b627061ec71c25e54e6798ee6cc"
+    },
+    "store/party.npy": {
+      "bytes": 564393,
+      "sha256": "152b98a81d506f7e6eab7b21ae4a2fed8c6951727d239ea03bf5979ed53e313e"
+    },
+    "store/passage_ids.bin": {
+      "bytes": 7750822,
+      "sha256": "55d7f58aa0ac51783b8db606588ab8e408102929a8c2d6dd6acb6b3f313ae069"
+    },
+    "store/passage_ids.offsets.npy": {
+      "bytes": 4514256,
+      "sha256": "2a9045e5b48085d0ae5be3728ee55a4021fd9a1c5b55bde77b6df29839173125"
+    },
+    "store/person.npy": {
+      "bytes": 2257188,
+      "sha256": "cf76011b3e35242b06d126c271cdb18c9450711fc0a223a1e723456976e3540c"
+    },
+    "store/persons.json": {
+      "bytes": 23492,
+      "sha256": "baa4f5ce179643563e5ece13226e603978040d6836902074bdd40fa0ea933328"
+    },
+    "store/store.json": {
+      "bytes": 890,
+      "sha256": "43a1940bbada61d080b750ef615167603b71bfae626874f9652f04b1e94bcd57"
+    },
+    "store/text.bin": {
+      "bytes": 692380737,
+      "sha256": "460afb15353d17b909953b26a2790826ae8413da35a41abdeb2fbfef68d99950"
+    },
+    "store/text.offsets.npy": {
+      "bytes": 4514256,
+      "sha256": "2020f853522be8c27c8af9eba9bc1f7bfe55dc73f7da3680bd05eaf6e1bcb8e1"
+    },
+    "store/vectors-1024-float32.npy": {
+      "bytes": 2311229568,
+      "sha256": "b124b1319f9125bd599038d52404ac90f80c1b04141e4791d14349294361a343"
+    }
+  }
+}
