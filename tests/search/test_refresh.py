@@ -4,27 +4,37 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import json
 import os
 from datetime import date
 from pathlib import Path
 
 import httpx
+import numpy as np
 import pytest
 
 from search.corpus.fetch import FetchedFile, Manifest
 from search.corpus.links import HostThrottle
 from search.corpus.passages import pack
 from search.corpus.refresh import (
+    BASE_DIR,
     CorpusPaths,
+    assemble_vector_index,
     changed_sessions,
     compare_corpora,
     dataset_sizes,
+    load_base,
+    promote_base,
     seed_datasets,
     session_of,
     sessions_to_fetch,
     summarize,
 )
 from search.corpus.store import PASSAGES_NAME, SPEECHES_NAME, write_passages, write_speeches
+from search.index.embed import HashEmbedder, embed_inputs, read_inputs, save_array, write_inputs
+from search.index.lexical import passage_texts
+from search.index.vector import INDEX_MANIFEST, VECTORS_NAME, build_vector_index
+from search_service.spike.numpy_store import real_vectors
 from tests.search.corpus_kit import speech
 
 TEMPLATE = "https://example.org/anforande-{session}.json.zip"
@@ -235,3 +245,127 @@ class TestComparison:
 
         assert (summary.speeches, summary.passages) == (4, 4)
         assert (summary.first_date, summary.last_date) == (self.autumn, self.now)
+
+
+def embedded(directory: Path, name: str, passages: list, embedder: HashEmbedder) -> Path:
+    """Embed ``(position, passage_id, text)`` and write the run as step 07's index."""
+    inputs = directory / "inputs" / name
+    write_inputs(inputs, name, 200, passages, [], {})
+    run = directory / "runs" / name
+    embed_inputs(read_inputs(inputs), embedder, run, shard_rows=2)
+    return run
+
+
+class TestAssembly:
+    autumn = date(2025, 11, 12)
+    now = date(2026, 11, 25)
+
+    def setup(self, tmp_path: Path, embedder: HashEmbedder | None = None):
+        kept = speech("H30920", 1, ["Fru talman! Vi står fast."], day=self.autumn)
+        base = write_corpus(
+            tmp_path / "base",
+            [kept, speech("H30920", 2, ["Det gäller skolan."], day=self.autumn)],
+        )
+        every = [
+            (position, passage, text)
+            for position, (passage, text) in enumerate(passage_texts(base.speeches, base.passages))
+        ]
+        base_run = embedded(tmp_path, "full-200", every, HashEmbedder(16))
+        base_index = tmp_path / "index" / "base"
+        build_vector_index(base_run, tmp_path / "inputs" / "full-200", base_index)
+        live = write_corpus(
+            tmp_path / "live",
+            [
+                kept,
+                speech("H30920", 2, ["Det gäller skolan och vården."], day=self.autumn),
+                speech("HE0912", 4, ["Herr talman! Ny debatt."], day=self.now),
+            ],
+        )
+        _, needed = compare_corpora(base, live)
+        run = embedded(tmp_path, "new", needed, embedder or HashEmbedder(16))
+        return base, base_index, live, (run, tmp_path / "inputs" / "new")
+
+    def test_every_live_passage_gets_the_vector_of_its_text(self, tmp_path):
+        base, base_index, live, run = self.setup(tmp_path)
+        out = tmp_path / "index" / "live"
+
+        manifest = assemble_vector_index(base, base_index, live, run, out, target_words=200)
+
+        vectors = np.load(out / VECTORS_NAME)
+        texts = [text for _, text in passage_texts(live.speeches, live.passages)]
+        assert manifest.rows == len(texts) == 3
+        np.testing.assert_allclose(vectors, HashEmbedder(16).embed(texts, "document"), atol=1e-6)
+
+    def test_a_passage_that_keeps_its_text_keeps_its_own_vector(self, tmp_path):
+        same = ["Herr talman! Jag avstår."]
+        base = write_corpus(
+            tmp_path / "base",
+            [
+                speech("H30920", 1, same, day=self.autumn),
+                speech("H30920", 2, same, day=self.autumn),
+            ],
+        )
+        every = [
+            (position, passage, text)
+            for position, (passage, text) in enumerate(passage_texts(base.speeches, base.passages))
+        ]
+        run = embedded(tmp_path, "full-200", every, HashEmbedder(16))
+        base_index = tmp_path / "index" / "base"
+        build_vector_index(run, tmp_path / "inputs" / "full-200", base_index)
+        # The API gives a repeated text a vector that differs in its last digits.
+        vectors = np.load(base_index / VECTORS_NAME)
+        vectors[1] = vectors[1] + 0.001
+        vectors[1] /= np.linalg.norm(vectors[1])
+        record = json.loads((base_index / INDEX_MANIFEST).read_text(encoding="utf-8"))
+        record["vectors_sha256"] = save_array(base_index / VECTORS_NAME, vectors)
+        (base_index / INDEX_MANIFEST).write_text(json.dumps(record), encoding="utf-8")
+        out = tmp_path / "index" / "live"
+
+        assemble_vector_index(base, base_index, base, None, out, target_words=200)
+
+        np.testing.assert_array_equal(np.load(out / VECTORS_NAME), vectors)
+
+    def test_the_service_store_accepts_the_index(self, tmp_path):
+        base, base_index, live, run = self.setup(tmp_path)
+        out = tmp_path / "index" / "live"
+        assemble_vector_index(base, base_index, live, run, out, target_words=200)
+        ids = [passage for passage, _ in passage_texts(live.speeches, live.passages)]
+
+        matrix, _ = real_vectors(out, ids)
+
+        assert matrix.shape == (3, 16)
+
+    def test_a_passage_without_a_vector_stops_the_assembly(self, tmp_path):
+        base, base_index, live, _ = self.setup(tmp_path)
+
+        with pytest.raises(ValueError, match="no vector"):
+            assemble_vector_index(base, base_index, live, None, tmp_path / "out", target_words=200)
+
+    def test_vectors_of_another_model_stop_the_assembly(self, tmp_path):
+        base, base_index, live, run = self.setup(tmp_path, HashEmbedder(16, name="other"))
+
+        with pytest.raises(ValueError, match="another model"):
+            assemble_vector_index(base, base_index, live, run, tmp_path / "out", target_words=200)
+
+    def test_the_live_corpus_becomes_the_base(self, tmp_path):
+        base, base_index, live, run = self.setup(tmp_path)
+        out = tmp_path / "live" / "index"
+        assemble_vector_index(base, base_index, live, run, out, target_words=200)
+        assert load_base(tmp_path / "live") is None
+
+        record = promote_base(tmp_path / "live", live, out, "f" * 64)
+
+        paths, index = load_base(tmp_path / "live")
+        assert record.passages_sha256 == summarize(live).passages_sha256
+        assert summarize(paths).passages_sha256 == record.passages_sha256
+        assert (index / VECTORS_NAME).is_file() and not out.exists()
+
+    def test_a_changed_base_is_refused(self, tmp_path):
+        base, base_index, live, run = self.setup(tmp_path)
+        out = tmp_path / "live" / "index"
+        assemble_vector_index(base, base_index, live, run, out, target_words=200)
+        promote_base(tmp_path / "live", live, out, "f" * 64)
+        (tmp_path / "live" / BASE_DIR / PASSAGES_NAME).write_bytes(b"changed")
+
+        with pytest.raises(ValueError, match="does not match"):
+            load_base(tmp_path / "live")

@@ -7,8 +7,12 @@ size of every session's dataset, fetches those whose size differs from the live
 manifest's and always the newest session's, and builds the whole corpus again
 from the result. Telling a heading from a paragraph of speech needs every
 session, so a corpus is never patched in place. The live corpus is then set
-against the corpus the service runs, speech by speech and passage by passage,
-and the passages whose text no passage there holds are listed for new vectors.
+against the base, speech by speech and passage by passage, and the passages
+whose text the base does not hold are listed for new vectors. The base is the
+corpus of the last package built, with its vector index; before the first
+package it is the corpus the service runs. A package gives every live passage
+the base's vector for its text, or the new one, and its corpus becomes the
+next base.
 
 Everything is written under the live directory. Its datasets start as links to
 the measured corpus's files. A dataset fetched again is moved into place over
@@ -26,23 +30,44 @@ import shutil
 from collections import Counter, defaultdict
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 import httpx
+import numpy as np
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 from pydantic import BaseModel, ConfigDict
 
 from search.corpus.fetch import Manifest, dataset_url, sha256_of, verify_raw_files
 from search.corpus.links import HostThrottle
+from search.corpus.store import PASSAGES_NAME, SPEECHES_NAME
 from search.index.analyzer import Analyzer
+from search.index.embed import (
+    RUN_MANIFEST,
+    InputsManifest,
+    _texts_sha256,
+    ids_sha256,
+    now,
+    read_inputs,
+    read_run_manifest,
+    read_shards,
+    save_array,
+    write_json,
+)
 from search.index.lexical import (
     IndexManifest,
     build_index,
     passage_ids_sha256,
     passage_texts,
     tokenize_corpus,
+)
+from search.index.vector import (
+    INDEX_MANIFEST,
+    POSITIONS_NAME,
+    VECTORS_NAME,
+    VectorIndexManifest,
+    load_vector_index,
 )
 from search.models import session_label, session_start_year
 
@@ -58,6 +83,12 @@ REPORTS_DIR = "reports"
 REPORT_NAME = "refresh.json"
 #: The input set of the passages that need a vector.
 INPUTS_NAME = "new-passages"
+#: The corpus and vector index of the last package, under the live directory.
+BASE_DIR = "base"
+#: The record of the base, in its directory.
+BASE_MANIFEST_NAME = "base.json"
+#: The base's vector index, in its directory.
+BASE_INDEX_DIR = "index"
 _BATCH_ROWS = 2000
 
 
@@ -473,9 +504,10 @@ class RefreshReport(_Frozen):
         run_on: The day of the run.
         corpus_version: The rules the live corpus was built by.
         datasets: Every session's dataset, as the run found it.
-        deployed: The corpus the service runs.
+        deployed: The corpus the live one was set against: the base, see
+            :func:`load_base`, or at the first run the corpus the service runs.
         live: The corpus built from the datasets as they stand.
-        delta: What the live corpus changes beside the deployed one.
+        delta: What the live corpus changes beside that one.
         vectors: What the vectors for the new passages would cost.
         lexical: The BM25 index built over the live passages.
     """
@@ -488,3 +520,219 @@ class RefreshReport(_Frozen):
     delta: CorpusDelta
     vectors: VectorCost
     lexical: IndexManifest
+
+
+def _passage_ids(path: Path) -> list[str]:
+    """Read each passage's id, in the order of the passages file."""
+    return pq.read_table(path, columns=["passage_id"]).column("passage_id").to_pylist()
+
+
+def assemble_vector_index(
+    base: CorpusPaths,
+    base_index: Path,
+    live: CorpusPaths,
+    run: tuple[Path, Path] | None,
+    out_dir: Path,
+    *,
+    target_words: int,
+    chunk_rows: int = 16384,
+) -> VectorIndexManifest:
+    """Give every passage of the live corpus a vector, in the order of its passages file.
+
+    A passage that keeps its id and its text keeps its own vector, so the part
+    of the index that did not change stays as it was, byte for byte. The API
+    gives one text slightly different vectors from one call to another, which
+    the passages of a repeated text show. Any other passage gets the base's
+    vector for its text where the base holds the text, and otherwise its vector
+    from the run over the passages the top-up listed. The result is an index
+    as step 07 writes one, with a vector for every passage at its own position,
+    which is what the service's store is built from.
+
+    Args:
+        base: The corpus the base index holds the vectors of.
+        base_index: The base index, as step 07 writes one.
+        live: The live corpus.
+        run: The run over the listed passages and its input set, or ``None``
+            when no passage needed a vector.
+        out_dir: Where to write the index; created if missing.
+        target_words: The size the passages were packed towards.
+        chunk_rows: How many rows to copy at a time.
+
+    Returns:
+        The index's manifest, as written beside it.
+
+    Raises:
+        ValueError: If the base index does not hold the base corpus's passages,
+            the run is not whole or not of its input set, the run's model
+            differs from the base index's, or a live passage has no vector.
+    """
+    held, base_manifest = load_vector_index(base_index, _passage_ids(base.passages))
+    row_of_position = {int(position): row for row, position in enumerate(held.positions)}
+    own_rows: dict[str, tuple[bytes, int]] = {}
+    base_rows: dict[bytes, int] = {}
+    for position, (passage_id, text) in enumerate(passage_texts(base.speeches, base.passages)):
+        row = row_of_position.get(position)
+        if row is not None:
+            digest = _digest(text)
+            own_rows[passage_id] = (digest, row)
+            base_rows.setdefault(digest, row)
+
+    dimension = base_manifest.dimension
+    new_vectors = np.zeros((0, dimension), dtype=np.float32)
+    new_rows: dict[bytes, int] = {}
+    run_sha256 = base_manifest.run_manifest_sha256
+    if run is not None:
+        run_dir, inputs_dir = run
+        run_manifest = read_run_manifest(run_dir)
+        inputs = read_inputs(inputs_dir)
+        if (
+            not run_manifest.complete
+            or run_manifest.inputs.passage_ids_sha256 != inputs.manifest.passage_ids_sha256
+        ):
+            raise ValueError(f"{run_dir} is not a whole run over {inputs_dir}.")
+        if run_manifest.embedder != base_manifest.embedder:
+            raise ValueError(f"{run_dir} was embedded with another model than {base_index}.")
+        new_vectors = read_shards(run_dir, run_manifest)
+        for row, text in enumerate(inputs.texts):
+            new_rows.setdefault(_digest(text), row)
+        run_sha256 = sha256_of(run_dir / RUN_MANIFEST)
+
+    ids = _passage_ids(live.passages)
+    # The base's row for each passage, or -1 less the run's row.
+    sources = np.empty(len(ids), dtype=np.int64)
+    for position, (passage_id, text) in enumerate(passage_texts(live.speeches, live.passages)):
+        digest = _digest(text)
+        own = own_rows.get(passage_id)
+        if own is not None and own[0] == digest:
+            sources[position] = own[1]
+        elif digest in base_rows:
+            sources[position] = base_rows[digest]
+        elif digest in new_rows:
+            sources[position] = -1 - new_rows[digest]
+        else:
+            raise ValueError(f"Passage {passage_id} has no vector in {base_index} or the run.")
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    vectors_path = out_dir / VECTORS_NAME
+    matrix = np.lib.format.open_memmap(
+        vectors_path, mode="w+", dtype=np.float32, shape=(len(ids), dimension)
+    )
+    for start in range(0, len(ids), chunk_rows):
+        rows = sources[start : start + chunk_rows]
+        block = np.empty((len(rows), dimension), dtype=np.float32)
+        from_base = rows >= 0
+        block[from_base] = held.vectors[rows[from_base]]
+        block[~from_base] = new_vectors[-1 - rows[~from_base]]
+        matrix[start : start + len(rows)] = block
+    matrix.flush()
+    del matrix
+    positions_sha256 = save_array(out_dir / POSITIONS_NAME, np.arange(len(ids), dtype=np.int64))
+    inputs_manifest = InputsManifest(
+        name=f"full-{target_words}",
+        target_words=target_words,
+        passages=len(ids),
+        passage_ids_sha256=ids_sha256(ids),
+        positions_sha256=ids_sha256([str(position) for position in range(len(ids))]),
+        texts_sha256=_texts_sha256(text for _, text in passage_texts(live.speeches, live.passages)),
+        queries=0,
+        query_ids_sha256=ids_sha256([]),
+        source={
+            "base_index_vectors": base_manifest.vectors_sha256,
+            SPEECHES_NAME: sha256_of(live.speeches),
+            PASSAGES_NAME: sha256_of(live.passages),
+        },
+        created=now(),
+    )
+    manifest = VectorIndexManifest(
+        embedder=base_manifest.embedder,
+        inputs=inputs_manifest,
+        run_manifest_sha256=run_sha256,
+        rows=len(ids),
+        dimension=dimension,
+        vectors_sha256=sha256_of(vectors_path),
+        positions_sha256=positions_sha256,
+        built=now(),
+    )
+    write_json(out_dir / INDEX_MANIFEST, manifest)
+    return manifest
+
+
+class BaseCorpus(_Frozen):
+    """The corpus of the last package built, which the next run sets the live one against.
+
+    Attributes:
+        speeches_sha256: The hash of its speeches file.
+        passages_sha256: The hash of its passages file.
+        index_vectors_sha256: The hash of its vector index's matrix.
+        package_manifest_sha256: The hash of the manifest of the package built from it.
+        built: When the package was built.
+    """
+
+    speeches_sha256: str
+    passages_sha256: str
+    index_vectors_sha256: str
+    package_manifest_sha256: str
+    built: datetime
+
+
+def load_base(live_dir: Path) -> tuple[CorpusPaths, Path] | None:
+    """Return the base corpus and its vector index, or ``None`` before the first package.
+
+    Raises:
+        ValueError: If a file of the base does not match its record.
+    """
+    directory = live_dir / BASE_DIR
+    record_path = directory / BASE_MANIFEST_NAME
+    if not record_path.is_file():
+        return None
+    record = BaseCorpus.model_validate_json(record_path.read_text(encoding="utf-8"))
+    paths = CorpusPaths(speeches=directory / SPEECHES_NAME, passages=directory / PASSAGES_NAME)
+    index = directory / BASE_INDEX_DIR
+    for path, recorded in (
+        (paths.speeches, record.speeches_sha256),
+        (paths.passages, record.passages_sha256),
+        (index / VECTORS_NAME, record.index_vectors_sha256),
+    ):
+        if sha256_of(path) != recorded:
+            raise ValueError(f"{path} does not match the record of the base.")
+    return paths, index
+
+
+def promote_base(
+    live_dir: Path, paths: CorpusPaths, index_dir: Path, package_manifest_sha256: str
+) -> BaseCorpus:
+    """Make the corpus a package was just built from the base of the next run.
+
+    The corpus files are copied and the index is moved into a new directory,
+    which then takes the old base's place, so a run that stops leaves one base
+    or the other whole.
+
+    Returns:
+        The record of the new base.
+    """
+    staging = live_dir / f"{BASE_DIR}.new"
+    if staging.exists():
+        shutil.rmtree(staging)
+    staging.mkdir(parents=True)
+    shutil.copyfile(paths.speeches, staging / SPEECHES_NAME)
+    shutil.copyfile(paths.passages, staging / PASSAGES_NAME)
+    shutil.move(str(index_dir), str(staging / BASE_INDEX_DIR))
+    record = BaseCorpus(
+        speeches_sha256=sha256_of(staging / SPEECHES_NAME),
+        passages_sha256=sha256_of(staging / PASSAGES_NAME),
+        index_vectors_sha256=sha256_of(staging / BASE_INDEX_DIR / VECTORS_NAME),
+        package_manifest_sha256=package_manifest_sha256,
+        built=now(),
+    )
+    (staging / BASE_MANIFEST_NAME).write_text(
+        record.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
+    current, old = live_dir / BASE_DIR, live_dir / f"{BASE_DIR}.old"
+    if old.exists():
+        shutil.rmtree(old)
+    if current.exists():
+        current.rename(old)
+    staging.rename(current)
+    if old.exists():
+        shutil.rmtree(old)
+    return record

@@ -1,19 +1,24 @@
 """Step 09: top up the search corpus with what the Riksdag has published since.
 
-Three commands:
+Four commands:
 
 - ``run`` asks data.riksdagen.se for the size of every session's dataset, and
   fetches those whose size differs from the live manifest's, and always the
   newest session's. It builds the whole corpus from them by the rules of
-  corpus v1 and packs it. It sets the corpus against the one the service runs,
-  writes the passages whose text has no vector there as an input set, and
-  prices their vectors with the model's own tokenizer. Last, it builds the BM25
-  index the service searches. Nothing is sent anywhere but data.riksdagen.se.
+  corpus v1 and packs it. It sets the corpus against the base: the corpus of
+  the last package built, or before the first package the one the service
+  runs. It writes the passages whose text the base does not hold as an input
+  set, and prices their vectors with the model's own tokenizer. Last, it builds
+  the BM25 index the service searches. Nothing is sent anywhere but
+  data.riksdagen.se.
 - ``balance`` asks OpenRouter what the key has left. The request costs
   nothing, and the key is never printed.
 - ``embed`` embeds the input set that ``run`` wrote, with the service's model.
   It is a paid call: it needs ``--paid``, it refuses a set that would cost more
   than ``refresh.cap_usd``, and it stops before it spends more than that.
+- ``package`` gives every live passage the base's vector for its text, or the
+  new one, and builds the service's package from the live corpus with step
+  08's settings and checks. The live corpus then becomes the base.
 
 Everything goes under ``refresh.dir``. A run that fails ends the step with a
 non-zero exit code, so that a scheduler shows it as failed.
@@ -23,18 +28,22 @@ Usage::
     python search/pipeline/09_refresh_corpus.py run
     python search/pipeline/09_refresh_corpus.py balance
     python search/pipeline/09_refresh_corpus.py embed --paid
+    python search/pipeline/09_refresh_corpus.py package
 """
 
 from __future__ import annotations
 
 import argparse
 import asyncio
+import importlib.util
 import json
 import logging
 import shutil
 import sys
+from collections.abc import Callable
 from datetime import date
 from pathlib import Path
+from types import ModuleType
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
@@ -65,16 +74,20 @@ from search.corpus.refresh import (
     DatasetCheck,
     RefreshReport,
     VectorCost,
+    assemble_vector_index,
     build_lexical,
     changed_sessions,
     compare_corpora,
     dataset_sizes,
+    load_base,
+    promote_base,
     seed_datasets,
     session_of,
     sessions_to_fetch,
     summarize,
 )
 from search.corpus.store import PASSAGES_NAME, SPEECHES_NAME, write_report
+from search.eval.hybrid import text_sha256
 from search.index.analyzer import ANALYZERS
 from search.index.embed import (
     build_embedder,
@@ -91,7 +104,10 @@ from search.index.price import (
     openrouter_balance,
     package_candidate,
 )
-from search.index.vector import inputs_path, run_path
+from search.index.vector import index_path, inputs_path, run_path
+from search_service.package import MANIFEST_NAME as PACKAGE_MANIFEST_NAME
+from search_service.package import build_package, read_manifest
+from search_service.spike.inputs import TUNING_NAME, CorpusFiles
 
 logger = logging.getLogger("refresh_corpus")
 
@@ -131,6 +147,25 @@ def deployed_corpus(settings: Settings) -> tuple[CorpusPaths, CorpusSummary]:
             f"{settings.data.search} does not hold the corpus the package was built from."
         )
     return paths, summary
+
+
+def base_corpus(settings: Settings, live: Path) -> tuple[CorpusPaths, CorpusSummary, Path]:
+    """Return the base: the corpus of the last package built, its summary and its vector index.
+
+    Before the first package, the base is the corpus the service runs, with the
+    vector index its package was built from.
+    """
+    found = load_base(live)
+    if found is not None:
+        paths, index = found
+        return paths, summarize(paths), index
+    paths, summary = deployed_corpus(settings)
+    target_words = settings.passages.target_words
+    return (
+        paths,
+        summary,
+        index_path(settings.data.search, f"full-{target_words}", package_candidate(settings).name),
+    )
 
 
 async def fetch(
@@ -183,7 +218,7 @@ def run(settings: Settings) -> RefreshReport:
     raw = live / RAW_DIR
     reports = live / REPORTS_DIR
     manifest_path = live / LIVE_MANIFEST_NAME
-    deployed, deployed_summary = deployed_corpus(settings)
+    deployed, deployed_summary, _ = base_corpus(settings, live)
     if not manifest_path.is_file():
         base = load_manifest(settings.tracked.reports / MANIFEST_NAME)
         write_manifest(seed_datasets(base, settings.data.raw_anforanden, raw), manifest_path)
@@ -332,6 +367,112 @@ def embed(settings: Settings, env_file: Path | None, paid: bool) -> None:
     )
 
 
+def load_step(name: str) -> ModuleType:
+    """Import a pipeline step, whose file name is not a module name."""
+    spec = importlib.util.spec_from_file_location(name, Path(__file__).with_name(f"{name}.py"))
+    if spec is None or spec.loader is None:
+        raise SystemExit(f"Step {name} cannot be imported.")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def as_packaged(settings: Settings, step: ModuleType) -> Callable[[Path], None]:
+    """A check that a report is the one the service's package was built from.
+
+    Step 08 asks that every report its settings come from is committed as it
+    stands, which needs a checkout with git. A top-up builds a package of the
+    same system, so it asks instead that each report hashes to the value the
+    service's package recorded. That holds in a container without git too.
+    """
+    sources = json.loads(
+        (settings.tracked.reports / PACKAGE_REPORT_NAME).read_text(encoding="utf-8")
+    )["sources"]
+    recorded = {
+        TUNING_NAME: sources["bm25_tuning_sha256"],
+        step.HYBRID_TUNING: sources["hybrid_tuning_sha256"],
+        step.ANSWER_RUN: sources["answer_run_sha256"],
+    }
+
+    def check(path: Path) -> None:
+        if not path.is_file():
+            raise SystemExit(f"{path} does not exist.")
+        expected = recorded.get(path.name)
+        if expected is not None and text_sha256(path) != expected:
+            raise SystemExit(f"{path.name} is not the report the service's package was built from.")
+
+    return check
+
+
+def package(settings: Settings) -> Path:
+    """Build the service's package from the live corpus, and make that corpus the base.
+
+    Returns:
+        The package's directory.
+    """
+    refresh = refresh_settings(settings)
+    live = refresh.dir
+    report = RefreshReport.model_validate_json(
+        (live / REPORTS_DIR / REPORT_NAME).read_text(encoding="utf-8")
+    )
+    paths = CorpusPaths(speeches=live / SPEECHES_NAME, passages=live / PASSAGES_NAME)
+    live_summary = summarize(paths)
+    if (live_summary.speeches_sha256, live_summary.passages_sha256) != (
+        report.live.speeches_sha256,
+        report.live.passages_sha256,
+    ):
+        raise SystemExit("The live corpus is not the one the last run compared and priced.")
+    base, base_summary, base_index = base_corpus(settings, live)
+    if base_summary.passages_sha256 != report.deployed.passages_sha256:
+        raise SystemExit("The base has changed since the last run; run it again.")
+    candidate = package_candidate(settings)
+    run = None
+    if report.vectors.inputs is not None:
+        run = (
+            run_path(live, report.vectors.inputs, candidate.name),
+            inputs_path(live, report.vectors.inputs),
+        )
+    step = load_step("08_package_index")
+    step.require_committed = as_packaged(settings, step)
+    retrieval, embedding, answer, hashes, _, chunks, _ = step.configuration(settings)
+    index_dir = index_path(live, f"full-{retrieval.target_words}", candidate.name)
+    if index_dir.exists():
+        shutil.rmtree(index_dir)
+    assembled = assemble_vector_index(
+        base, base_index, paths, run, index_dir, target_words=retrieval.target_words
+    )
+    logger.info("%d vectors set in the order of the live passages", assembled.rows)
+    out = live / step.PACKAGES_DIR / settings.service.package
+    if out.exists():
+        shutil.rmtree(out)
+    manifest = build_package(
+        out,
+        name=settings.service.package,
+        files=CorpusFiles.under(live, settings.tracked.reports / TUNING_NAME),
+        vectors_from=index_dir,
+        vectors=chunks,
+        retrieval=retrieval,
+        embedding=embedding,
+        answer=answer,
+        report_hashes=hashes,
+    )
+    _, digest = read_manifest(out)
+    shutil.copyfile(out / PACKAGE_MANIFEST_NAME, live / REPORTS_DIR / PACKAGE_MANIFEST_NAME)
+    promote_base(live, paths, index_dir, digest)
+    size = sum(entry.bytes for entry in manifest.files.values())
+    logger.info(
+        "%d passages of %d speeches, %s to %s, %.2f GB; manifest %s, in %s",
+        manifest.passages,
+        manifest.speeches,
+        manifest.first_date,
+        manifest.last_date,
+        size / 1e9,
+        digest,
+        out,
+    )
+    return out
+
+
 def main() -> None:
     """Parse the command line and run one command."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -341,6 +482,7 @@ def main() -> None:
     asking = commands.add_parser("balance", help="Ask OpenRouter what the key has left.")
     embedding = commands.add_parser("embed", help="Embed the passages the last run listed.")
     embedding.add_argument("--paid", action="store_true", help="Make the paid call.")
+    commands.add_parser("package", help="Build the service's package from the live corpus.")
     for command in (asking, embedding):
         command.add_argument("--env-file", type=Path, default=None)
     args = parser.parse_args()
@@ -352,6 +494,9 @@ def main() -> None:
         return
     if args.command == "embed":
         embed(settings, args.env_file, args.paid)
+        return
+    if args.command == "package":
+        package(settings)
         return
     report = run(settings)
     delta = report.delta
