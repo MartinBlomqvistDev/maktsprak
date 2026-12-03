@@ -297,8 +297,9 @@ export function Method({ answerState }: { answerState: AnswerStepState }) {
         <p>
           Korpusen är riksdagens egna öppna data, där varje anförande publiceras för sig. Ett
           anförande är det någon säger varje gång den får ordet i kammaren. Också en replik är ett
-          anförande. Korpusen rymmer <strong>{int(corpus.speeches)}</strong> anföranden från{" "}
-          {longDate(corpus.first_date)} till {longDate(corpus.last_date)}, av ledamöter och
+          anförande. Mätningarna för den här sidan gjorde jag på korpusens första version. Den
+          rymmer <strong>{int(corpus.speeches)}</strong> anföranden från den{" "}
+          {longDate(corpus.first_date)} till den {longDate(corpus.last_date)}, av ledamöter och
           statsråd från de {words(PARTY_ORDER.length)} partierna. Talmannen och ledamöter utan
           parti är inte med. Folkpartiet bytte namn till Liberalerna i november 2015. Partiets
           anföranden från åren innan står också under L.
@@ -367,6 +368,12 @@ export function Method({ answerState }: { answerState: AnswerStepState }) {
               : `. De ${words(unexplained)} som återstod öppnade anförandet i öppna data`
             : ""}
           . Ett citat ur de åren kan alltså skilja sig från riksdagens sida i just det tecknet.
+        </p>
+        <p>
+          Indexet bakom sökningen fylls på med anföranden som hållits efter den{" "}
+          {longDate(corpus.last_date)}. Ett anförande ur snabbprotokollet kan också få ny
+          ordalydelse när det slutliga protokollet publiceras. Varje sökning visar hur långt indexet
+          går.
         </p>
       </Section>
 

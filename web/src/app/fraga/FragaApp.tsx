@@ -114,7 +114,8 @@ function FailureNotice({ failure }: { failure: Failure }) {
   );
 }
 
-function RetrievalNote({ line }: { line: SearchLine | PartiesLine }) {
+/** How the search ran and how far its index went; an example keeps the index it was made with. */
+function RetrievalNote({ line, example }: { line: SearchLine | PartiesLine; example: boolean }) {
   return (
     <p className="text-sm text-ink-3">
       {line.retrieval === "hybrid" ? (
@@ -129,7 +130,8 @@ function RetrievalNote({ line }: { line: SearchLine | PartiesLine }) {
           Frågans vektor kom inte fram, så sökningen gjordes med nyckelord enbart (BM25).
         </>
       )}{" "}
-      Indexet går till och med {longDate(line.index.last_date)}.
+      {example ? "Indexet gick då till och med" : "Indexet går till och med"}{" "}
+      {longDate(line.index.last_date)}.
     </p>
   );
 }
@@ -536,7 +538,7 @@ export function FragaApp({
                   : `Exempel, framtaget ${longDate(generated)} med samma sökning som sidan kör.`}
               </p>
             )}
-            <RetrievalNote line={line} />
+            <RetrievalNote line={line} example={example} />
           </>
         )}
 
