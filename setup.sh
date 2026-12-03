@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Maktspråk — first-time project setup
+# Maktspråk: first-time project setup
 # Run from the repository root: bash setup.sh
 
 set -euo pipefail
@@ -13,11 +13,11 @@ if [ ! -f .env ]; then
     echo "    Copied .env.example → .env"
     echo "    Edit .env and fill in your Supabase and Twitter credentials before running the ETL."
 else
-    echo "    .env already exists — skipping."
+    echo "    .env already exists, skipping."
 fi
 
 echo "==> Installing Python package (editable mode)..."
-pip install -e ".[dev,app]"
+pip install -e ".[ci]"
 
 echo ""
 echo "Setup complete."
