@@ -12,14 +12,15 @@ export function SiteFooter() {
             className="text-ink-2 underline underline-offset-2 hover:text-accent"
           >
             Martin Blomqvist
-          </a>{" "}
-          · källkod på{" "}
+          </a>
+          . Källkoden finns på{" "}
           <a
             href="https://github.com/MartinBlomqvistDev/maktsprak"
             className="text-ink-2 underline underline-offset-2 hover:text-accent"
           >
             GitHub
           </a>
+          .
         </p>
       </div>
       <p className="mx-auto max-w-6xl px-6 pb-8 text-center text-xs text-ink-3">
