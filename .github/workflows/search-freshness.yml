@@ -1,0 +1,33 @@
+name: Search freshness check
+
+# The weekly top-up of the search corpus runs as a job in the cloud, and a run
+# that fails there, or never starts, shows only in that job's history. This
+# check compares outcomes instead: it reads how far the index behind
+# maktsprak.se/fraga goes and fails when the Riksdag published a speech by a
+# party member after that day more than nine days ago. During the Riksdag's
+# breaks nothing is published, so it passes. A failed scheduled run is mailed
+# to whoever last changed the cron line below. It asks the search through the
+# site's own proxy for a search alone, so no key is needed and no language
+# model is called. In a public repository GitHub turns scheduled workflows off
+# after 60 days without repository activity.
+
+on:
+  schedule:
+    # 10:17 UTC every day: after the daily check of the search at 06:17 and the
+    # ETL's gap check at 09:43, so the three never ask at once.
+    - cron: "17 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compare the index's last day with the Riksdag's speeches
+        # Standard library only, so nothing is installed.
+        run: python3 scripts/check_search_freshness.py
