@@ -1,0 +1,22 @@
+# The weekly top-up's job image (search/refresh_job/Dockerfile): step 09, the
+# package builder of step 08 that it calls, and the upload of a package. The
+# libraries the store is built with are pinned to the search service's
+# (search_service/requirements.txt), so that a package built in the job is
+# built as the service's own build would build it.
+#
+# The image installs from requirements.lock, which pins every library these
+# need, with the hash of each file. After a change here, lock it again:
+#
+#   uv pip compile search/refresh_job/requirements.txt --python-version 3.11 --python-platform x86_64-unknown-linux-gnu --generate-hashes -o search/refresh_job/requirements.lock
+numpy==2.4.6
+pyarrow==26.0.1
+pydantic==2.14.4
+PyYAML==6.0.4
+snowballstemmer==3.1.1
+PyStemmer==3.1.0
+httpx==0.28.1
+anthropic==2.12.0
+
+# Counting the tokens of the new passages before they are sent, and the upload.
+tokenizers==0.23.3
+huggingface_hub==2.4.0

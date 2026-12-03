@@ -1,0 +1,34 @@
+# Builds the search service's image with a package of the top-up, in place of
+# the one search_service/Dockerfile pins, from the repository root:
+#
+#   gcloud builds submit --project maktsprak-inference --region us-central1 \
+#     --config search/refresh_job/cloudbuild-search.yaml \
+#     --substitutions "_TAG=TAG,_INDEX_REVISION=REVISION,_INDEX_MANIFEST_SHA256=SHA256" .
+#
+# The root's .gcloudignore decides the upload, as for the service's own build.
+# The image bakes the package at that revision of the dataset and fails if the
+# package's manifest does not hash to the value given; both values are empty
+# by default, so a build without them fails.
+steps:
+  - name: gcr.io/cloud-builders/docker
+    env: ["DOCKER_BUILDKIT=1"]
+    args:
+      - build
+      - -f
+      - search_service/Dockerfile
+      - --target
+      - service
+      - --build-arg
+      - INDEX_REVISION=${_INDEX_REVISION}
+      - --build-arg
+      - INDEX_MANIFEST_SHA256=${_INDEX_MANIFEST_SHA256}
+      - -t
+      - us-central1-docker.pkg.dev/$PROJECT_ID/cloud-run-source-deploy/maktsprak-search:${_TAG}
+      - .
+images:
+  - us-central1-docker.pkg.dev/$PROJECT_ID/cloud-run-source-deploy/maktsprak-search:${_TAG}
+substitutions:
+  _TAG: latest
+  _INDEX_REVISION: ""
+  _INDEX_MANIFEST_SHA256: ""
+timeout: 1800s
