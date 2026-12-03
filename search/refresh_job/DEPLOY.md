@@ -54,9 +54,14 @@ BM25 index and the package are built again by every run and stay behind.
 # 1. The APIs.
 gcloud services enable run.googleapis.com cloudbuild.googleapis.com cloudscheduler.googleapis.com monitoring.googleapis.com --project $project
 
-# 2. The bucket, and the state of the last local run.
+# 2. The bucket, and the state of the last local run: the datasets with their
+#    manifest, the reports and the base. Each folder is copied on its own,
+#    since an --exclude pattern did not hold in PowerShell on Windows.
 gcloud storage buckets create "gs://$bucket" --project $project --location $region --uniform-bucket-level-access --enable-hierarchical-namespace
-gcloud storage rsync --recursive "$dataRoot\data\search\live" "gs://$bucket/data/search/live" --exclude "^(package|lexical|vectors)/|^anforanden\.parquet$|^passages\.parquet$" --project $project
+foreach ($dir in "raw", "reports", "base") {
+  gcloud storage rsync --recursive "$dataRoot\data\search\live\$dir" "gs://$bucket/data/search/live/$dir" --project $project
+}
+gcloud storage cp "$dataRoot\data\search\live\anforanden_manifest.json" "gs://$bucket/data/search/live/anforanden_manifest.json" --project $project
 $revision = "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
 $tokenizer = "data/search/candidate_check/tokenizers/Qwen/Qwen3-Embedding-8B/$revision/tokenizer.json"
 gcloud storage cp "$dataRoot\$tokenizer" "gs://$bucket/$tokenizer" --project $project
@@ -144,11 +149,14 @@ an old one can be deleted by hand.
 On a laptop, the run of 2026-12-03 took 13 minutes, most of it the build of
 the corpus, and its package about two minutes; the first run used at most
 4.75 GB of memory. The job has 4 vCPU and 16 GiB, since files written to a
-mounted bucket are staged in memory. At Cloud Run's listed price for jobs in
-us-central1, 0.000018 USD a vCPU-second and 0.000002 USD a GiB-second, a run
-of 45 minutes, which allows for a slower processor and the bucket, comes to
-about 0.28 USD, and four runs a month to about 1.2 USD, before any free tier.
-The vectors of a week's new passages cost 0.003 USD at the median since 2022
-and at most 0.008 USD. The scheduler's job is the second of the three free on
-a billing account. The bucket holds about 3 GB. The image of the service and
-its build cost the same as any deploy (`search_service/DEPLOY.md`).
+mounted bucket are staged in memory. Its first run in the cloud, on
+2026-12-03, found nothing new to embed and still built the package; it took
+26 minutes. At Cloud Run's listed price for jobs in us-central1, 0.000018 USD
+a vCPU-second and 0.000002 USD a GiB-second, that comes to about 0.16 USD, and
+four runs a month to about 0.64 USD, before any free tier. A run of 45 minutes
+would cost about 0.28 USD. The vectors of a week's new passages cost 0.003 USD
+at the median since 2022 and at most 0.008 USD. The scheduler's job is the
+second of the three free on a billing account. After a run the bucket holds
+about 7.2 GB: the 3.1 GB the next run needs, and the live corpus, its BM25
+index and the package the run built. The image of the service and its build
+cost the same as any deploy (`search_service/DEPLOY.md`).
