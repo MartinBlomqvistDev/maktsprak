@@ -5,15 +5,20 @@ from __future__ import annotations
 import pytest
 
 from search.corpus.parse import (
+    LineBreak,
+    WordEvidence,
     detect_layout,
     html_paragraphs,
     index_headings,
+    line_breaks,
     line_paragraphs,
     lost_emphasis_boundaries,
     margin_heading,
     normalise,
+    read_lines,
     read_paragraphs,
     split_speech_from_record,
+    word_piece,
 )
 
 
@@ -782,3 +787,241 @@ class TestHelpers:
 
     def test_ordinary_text_carries_no_margin_heading(self):
         assert margin_heading("Svar på interpellationer") is None
+
+
+# Corpus v2: breaks inside a word or a sentence (F21) and the record's notes
+# inside a paragraph (F22). The texts follow the four records the review named:
+# GR0918-9, GT0979-4, GR0916-1 and GR0921-2.
+
+#: "...som de nya p", "ublic service", "-utredarna ..." (GR0918-9).
+WORD_SPLIT = "\r\nDet står i det uppdrag som de nya p\r\nublic service\r\n-utredarna har fått.\r\n"
+#: "...och i Public servic", "e-utredningen. ..." (GT0979-4).
+COMPOUND_TAIL = (
+    "\r\nJag har suttit med i DAB-utredningen och i \r\nPublic servic\r\n"
+    "e-utredningen. Där har frågor om minoriteterna varit uppe.\r\n"
+)
+#: "...pensionsreformen.", " Statens finanser", "uppvisar ..." (GR0916-1).
+SPACE_LOST = (
+    "\r\nVi har genomfört pensionsreformen\r\n.\r\n Statens finanser\r\n"
+    "uppvisar för närvarande ett underskott.\r\n"
+)
+#: "...Kretslopps-Sveriges ", "sharia-", "lag kräver sina ", "sharia-", "poliser." (GR0921-2).
+HYPHENATED = "\r\nI Kretslopps-Sveriges \r\nsharia-\r\nlag kräver sina \r\nsharia-\r\npoliser.\r\n"
+
+#: What the clean text of the html layout says about the pieces above.
+EVIDENCE = WordEvidence(
+    words={
+        "p": 3,
+        "public": 40,
+        "service": 60,
+        "e": 5,
+        "finanser": 12,
+        "uppvisar": 7,
+        "att": 900,
+        "det": 950,
+        "är": 990,
+        "en": 980,
+        "ären": 2,
+    },
+    pairs={("att", "det"): 120, ("är", "en"): 400},
+)
+
+
+class TestBreaksV2:
+    def test_the_break_inside_a_word_is_listed(self):
+        assert line_breaks(WORD_SPLIT) == [LineBreak("p", "ublic", False, False)]
+
+    def test_corpus_v1_keeps_every_such_break(self):
+        assert line_paragraphs(WORD_SPLIT) == [
+            "Det står i det uppdrag som de nya p",
+            "ublic service-utredarna har fått.",
+        ]
+        assert line_paragraphs(SPACE_LOST)[-1] == "uppvisar för närvarande ett underskott."
+
+    def test_a_word_the_break_split_is_joined_as_it_stands(self):
+        read = read_lines(WORD_SPLIT, EVIDENCE.decide)
+
+        assert read.paragraphs == [
+            "Det står i det uppdrag som de nya public service-utredarna har fått."
+        ]
+        assert read.decisions == {"join": 1}
+
+    def test_the_tail_of_an_emphasised_compound_is_joined_to_its_head(self):
+        read = read_lines(COMPOUND_TAIL, EVIDENCE.decide)
+
+        assert read.paragraphs == [
+            "Jag har suttit med i DAB-utredningen och i Public service-utredningen. "
+            "Där har frågor om minoriteterna varit uppe."
+        ]
+
+    def test_a_space_lost_after_an_emphasised_run_is_put_back(self):
+        read = read_lines(SPACE_LOST, EVIDENCE.decide)
+
+        assert read.paragraphs == [
+            "Vi har genomfört pensionsreformen. Statens finanser uppvisar för närvarande "
+            "ett underskott."
+        ]
+        assert read.decisions == {"space": 1}
+
+    def test_the_same_break_without_an_emphasised_run_is_kept(self):
+        text = "\r\nVi har en majoritet som uttalar att\r\ndet behövs mer.\r\n"
+        read = read_lines(text, EVIDENCE.decide)
+
+        assert read.paragraphs == ["Vi har en majoritet som uttalar att", "det behövs mer."]
+        assert read.decisions == {"keep": 1}
+
+    def test_a_hyphen_that_ends_a_line_joins_the_compound(self):
+        read = read_lines(HYPHENATED, EVIDENCE.decide)
+
+        assert read.paragraphs == ["I Kretslopps-Sveriges sharia-lag kräver sina sharia-poliser."]
+        assert read.decisions == {"join": 2}
+
+    def test_a_suspended_compound_keeps_its_break(self):
+        text = "\r\nVi bygger både kärnkrafts- \r\nvind-\r\noch vattenkraftverk.\r\n"
+        read = read_lines(text, EVIDENCE.decide)
+
+        assert read.paragraphs == ["Vi bygger både kärnkrafts- vind-", "och vattenkraftverk."]
+        assert read.decisions == {"keep": 1}
+
+    def test_two_words_seen_side_by_side_more_often_than_run_together_are_no_split_word(self):
+        item = LineBreak("är", "en", hyphen=False, after_emphasis=False)
+
+        assert EVIDENCE.decide(item) == "keep"
+        assert EVIDENCE.decide(item._replace(after_emphasis=True)) == "space"
+
+    def test_a_break_that_neither_piece_explains_is_kept(self):
+        assert EVIDENCE.decide(LineBreak("w", "ider", False, True)) == "keep"
+
+    def test_a_lost_boundary_counts_only_while_it_is_kept(self):
+        text = "\r\nMan talar om w\r\nider Europe\r\n och allt det där.\r\n"
+        knows_wider = WordEvidence({"w": 1, "wider": 2}, {})
+
+        assert read_lines(text, EVIDENCE.decide).lost == 1
+        joined = read_lines(text, knows_wider.decide)
+        assert joined.lost == 0
+        assert joined.paragraphs == ["Man talar om wider Europe och allt det där."]
+
+    def test_no_other_layout_has_such_breaks(self):
+        assert line_breaks("<p>som de nya p</p><p>ublic service</p>") == []
+
+    def test_the_evidence_counts_words_their_parts_and_neighbours(self):
+        words, pairs = WordEvidence.needed(
+            [LineBreak("finanser", "uppvisar", False, True), LineBreak("sharia", "lag", True, True)]
+        )
+        evidence = WordEvidence.count(
+            ["Statens finanser uppvisar ett underskott.", "Public service-utredningen, finanser."],
+            words,
+            pairs,
+        )
+
+        assert words == {"finanser", "uppvisar", "finanseruppvisar"}
+        assert pairs == {("finanser", "uppvisar")}
+        assert evidence.words == {"finanser": 2, "uppvisar": 1}
+        assert evidence.pairs == {("finanser", "uppvisar"): 1}
+
+    @pytest.mark.parametrize(
+        ("word", "last", "piece"),
+        [
+            ("Public", True, "public"),
+            ("e-utredningen.", False, "e"),
+            ("sharia-", True, "sharia"),
+            ("(servic", True, "servic"),
+            ("-", True, ""),
+        ],
+    )
+    def test_a_word_is_reduced_to_the_piece_a_break_can_split(self, word, last, piece):
+        assert word_piece(word, last=last) == piece
+
+
+class TestInlineNotesV2:
+    def test_a_note_between_two_sentences_is_cut_out(self):
+        split = split_speech_from_record(
+            ["Länge leve kärnfamiljen! (Applåder) Samtidigt sänker ni ersättningen."],
+            "lines",
+            v2=True,
+        )
+
+        assert split.paragraphs == ("Länge leve kärnfamiljen!", "Samtidigt sänker ni ersättningen.")
+        assert split.notes == ("(Applåder)",)
+        assert rules(split) == ["inline_note"]
+
+    def test_a_note_that_ends_the_paragraph_is_cut_out(self):
+        split = split_speech_from_record(
+            ["Det här är min första budgetdebatt. (Applåder)", "Jag vet inte."],
+            "lines",
+            v2=True,
+        )
+
+        assert split.paragraphs == ("Det här är min första budgetdebatt.", "Jag vet inte.")
+        assert split.notes == ("(Applåder)",)
+
+    def test_a_paragraph_with_a_note_inside_a_sentence_is_set_aside_whole(self):
+        inaudible = "Man kan utmäta böter för de företag (ohörbart)köper sin kvot."
+        split = split_speech_from_record(["Fru talman! Tack.", inaudible], "lines", v2=True)
+
+        assert split.paragraphs == ("Fru talman! Tack.",)
+        assert split.notes == (inaudible,)
+        assert rules(split) == ["note_inside_sentence"]
+
+    def test_the_description_of_a_gesture_that_ends_a_sentence_sets_its_paragraph_aside(self):
+        gesture = "Herr talman! Jag vill (talaren gör tecken liknande teckenspråk)."
+        split = split_speech_from_record([gesture, "Det var allt."], "lines", v2=True)
+
+        assert split.paragraphs == ("Det var allt.",)
+        assert rules(split) == ["note_inside_sentence"]
+
+    def test_every_note_between_sentences_is_cut_out(self):
+        split = split_speech_from_record(
+            ["Vi vann. (Applåder) Vi tackar. (Applåd) Nu börjar arbetet."],
+            "lines",
+            v2=True,
+        )
+
+        assert split.paragraphs == ("Vi vann.", "Vi tackar.", "Nu börjar arbetet.")
+        assert split.notes == ("(Applåder)", "(Applåd)")
+
+    def test_one_note_inside_a_sentence_sets_the_whole_paragraph_aside(self):
+        paragraph = "Vi vann. (Applåder) Det är just koldioxiden (ohörbart) för framtiden."
+        split = split_speech_from_record(["Tack.", paragraph], "lines", v2=True)
+
+        assert split.paragraphs == ("Tack.",)
+        assert rules(split) == ["note_inside_sentence"]
+
+    def test_a_speakers_own_parenthesis_stays(self):
+        paragraph = 'Hon skriver: "Efter att ha jobbat med LSS (med några avbrott) ser jag det."'
+        split = split_speech_from_record([paragraph], "lines", v2=True)
+
+        assert split.paragraphs == (paragraph,)
+
+    def test_a_paragraph_that_is_wholly_a_note_is_still_an_insertion(self):
+        split = split_speech_from_record(["Tack.", "(Applåder)"], "lines", v2=True)
+
+        assert rules(split) == ["insertion"]
+
+    def test_the_short_note_of_concurrence_closes_the_speech_in_corpus_v2(self):
+        paragraphs = ["Fru talman! Tack.", "I anförandet instämde Krister Örnfjäder (s)."]
+
+        assert split_speech_from_record(paragraphs, "lines").paragraphs == tuple(paragraphs)
+        split = split_speech_from_record(paragraphs, "lines", v2=True)
+        assert split.paragraphs == ("Fru talman! Tack.",)
+        assert rules(split) == ["concurrence"]
+
+    def test_a_speaker_who_says_i_anforandet_keeps_the_sentence(self):
+        paragraph = "I anförandet sade du att rollen kommer att bli nydanande."
+
+        assert split_speech_from_record([paragraph], "lines", v2=True).paragraphs == (paragraph,)
+
+    def test_corpus_v1_leaves_the_note_where_it_stands(self):
+        paragraph = "Länge leve kärnfamiljen! (Applåder) Samtidigt sänker ni ersättningen."
+
+        assert split_speech_from_record([paragraph], "lines").paragraphs == (paragraph,)
+
+    def test_after_the_closing_note_the_cut_parts_are_the_records_own(self):
+        split = split_speech_from_record(
+            ["Tack.", "Överläggningen var härmed avslutad.", "Vi går vidare. (Applåder) Nu."],
+            "lines",
+            v2=True,
+        )
+
+        assert split.paragraphs == ("Tack.",)
+        assert rules(split) == ["closing_note", "after_closing", "after_closing", "after_closing"]

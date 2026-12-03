@@ -1049,8 +1049,14 @@ def embed_inputs(
         if progress is not None:
             progress(manifest)
     if manifest.queries is None:
-        vectors = _check_vectors(
-            embedder.embed(inputs.query_texts, "query"), len(inputs.query_texts), dimension
+        # A set without questions, such as the passages a top-up adds, gets an
+        # empty matrix: the API embedder cannot be asked for no texts.
+        vectors = (
+            _check_vectors(
+                embedder.embed(inputs.query_texts, "query"), len(inputs.query_texts), dimension
+            )
+            if inputs.query_texts
+            else np.zeros((0, dimension), dtype=np.float32)
         )
         sha256 = save_array(run_dir / QUERY_VECTORS, vectors)
         record = QueriesRecord(

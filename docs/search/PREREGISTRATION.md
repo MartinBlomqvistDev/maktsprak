@@ -1151,3 +1151,81 @@ answerable questions, exactly 15 percent, which floating-point arithmetic stored
 as 0.15000000000000002. The shares are now compared to the limits at nine
 decimals. The flag decided nothing: the launch rule is applied to the test
 split, and the test run uses round 3.
+
+### 2026-12-03: a weekly top-up of the corpus the page searches
+
+Every figure so far was measured on one snapshot of the corpus, v1. Its
+datasets were fetched on 2026-11-20 and are listed with their hashes in
+`data/reports/search/anforanden_manifest.json`. Its last speech is from
+2026-11-18, and the package the service runs was built from it
+(`data/reports/search/index_package.json`). The Riksdag goes on publishing.
+The dataset of the current session grows with every sitting, and the final
+wording of a protocol arrives some weeks after the debate.
+
+**What the top-up does.** Once a week, step 09 asks data.riksdagen.se for the
+size of every session's dataset. It fetches those whose size has changed, and
+always the newest session's. It builds the whole corpus again from every
+session's dataset, by the rules of v1, and packs it into passages as before.
+It sets the result against the corpus of the last package, speech by speech
+and passage by passage. Only the passages whose text that package lacks are
+embedded, with the model and settings the service runs. A passage that keeps
+its id and its text keeps its own vector, so the part of the index that did
+not change stays as it was measured, byte for byte. BM25 is built again over
+every passage, and the package is built by step 08's rules, which stop the
+build if a setting differs from the system the test split measured. A speech
+whose record the Riksdag issues again is read again, so a quotation from the
+last weeks can change once its protocol is final. The top-up keeps its
+datasets, its corpus and its reports apart from v1's files, and never writes
+to them.
+
+**What stays fixed.** The rules of the corpus, the size of a passage, the
+analyzer with its k1 and b, the model of the vectors and its settings, the
+fusion of the hybrid, and the answer step with its threshold: everything the
+test split measured. A top-up changes only what the index holds. No figure is
+measured again after a top-up, and no figure measured on v1 is said to hold
+for a later corpus. In the test split, the questions about the years after
+the index ask about 2028 to 2035, so no top-up before 2028 can answer them. If
+another version of the corpus replaces v1, the top-up follows that version's
+rules from then on, and an addendum says so first.
+
+**The runs so far.** The top-up was run on 2026-11-27 and on 2026-12-03,
+both times before this addendum was pushed. The first time, the dataset of
+2026/27 was the only one whose size had changed since 2026-11-20, and the
+second time it had grown again.
+The corpus built on 2026-12-03 reaches 2026-12-01. It holds 301 512 speeches
+and 564 265 passages, where v1 holds 301 358 and 563 909. Every change falls
+in 2026/27. Beside v1, 154 speeches were added, among them the eight on the
+Speaker's proposal for prime minister of 2026-11-30. Of the speeches already
+there, 105 changed: 101 in their wording and 4 only in the record's notes. A
+vector was needed for 479 passages. The API billed 181 625 tokens for them,
+the number counted beforehand, which comes to 0.0018 USD. The run of
+2026-11-27 had cost 0.0011 USD. The package built from the corpus has the
+settings, the model and the answer step of the one the service runs; only its
+corpus and its vectors differ. Each of the 563 782 passages that kept its id
+and its text holds the very vector it has in v1's package. Since the autumn
+of 2022, a week with sittings has added about 690 passages at the median and
+1 898 at the most. At 396 billed tokens a passage, that comes to 0.0027 and
+0.0075 USD. The reports of both runs and of the package are in
+`data/reports/search/refresh/`.
+
+**How it is to run.** The top-up is to run as a job in the cloud every
+Saturday morning (`search/refresh_job/`). A run that fails ends with a
+non-zero code, and an alert sends an email. Every day, a check reads how far
+the index behind the page goes and asks the Riksdag for the speeches
+published since. It fails, again with an email, when a speech by a party
+member published more than nine days ago is not in the index. During the
+Riksdag's breaks nothing is published, and the check passes.
+
+**What the page says.** Every answer already names the last date of the
+index it came from; the service reads that date from the package. Before a
+topped-up package is deployed, the method will say that its figures were
+measured on v1, which ends on 2026-11-18. The page will also say, before any
+search, how far the index goes.
+
+**What is decided.** I have decided to publish the package of 2026-12-03 as a
+new revision of `MartinBlomqvist/fraga-protokollet-index` on Hugging Face, and
+to deploy it. The job is to run every Saturday with its publishing turned
+off, so each later package waits for a decision of mine. This addendum is
+pushed before any of it is carried out. It is still open whether the job may
+publish and deploy each week's package by itself. If I decide that it may, an
+addendum says so before the first such package is published.

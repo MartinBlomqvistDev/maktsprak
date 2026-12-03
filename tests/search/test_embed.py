@@ -117,6 +117,22 @@ class TestInputs:
 
 
 class TestRuns:
+    def test_a_set_without_questions_asks_the_embedder_for_none(self, tmp_path, monkeypatch):
+        write_inputs(tmp_path / "in", "new", 200, PASSAGES, [], {})
+        embedder = HashEmbedder(16)
+        embed = embedder.embed
+
+        def no_empty_requests(texts, role):
+            assert texts, "the embedder was asked for no texts"
+            return embed(texts, role)
+
+        monkeypatch.setattr(embedder, "embed", no_empty_requests)
+        run = tmp_path / "run"
+        manifest = embed_inputs(read_inputs(tmp_path / "in"), embedder, run, shard_rows=2)
+        assert manifest.complete and manifest.queries is not None
+        assert manifest.queries.rows == 0
+        assert read_query_vectors(run, manifest).shape == (0, 16)
+
     def test_a_run_writes_its_shards_and_questions(self, inputs_dir, tmp_path):
         run = tmp_path / "run"
         manifest = embed_inputs(read_inputs(inputs_dir), HashEmbedder(16), run, shard_rows=2)

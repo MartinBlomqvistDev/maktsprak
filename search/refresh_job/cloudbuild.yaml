@@ -1,0 +1,19 @@
+# Builds the top-up's job image on Cloud Build, from the repository root:
+#
+#   gcloud builds submit --project maktsprak-inference --region us-central1 \
+#     --config search/refresh_job/cloudbuild.yaml \
+#     --ignore-file search/refresh_job/gcloudignore --substitutions _TAG=TAG .
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -f
+      - search/refresh_job/Dockerfile
+      - -t
+      - us-central1-docker.pkg.dev/$PROJECT_ID/cloud-run-source-deploy/maktsprak-refresh:${_TAG}
+      - .
+images:
+  - us-central1-docker.pkg.dev/$PROJECT_ID/cloud-run-source-deploy/maktsprak-refresh:${_TAG}
+substitutions:
+  _TAG: latest
+timeout: 1200s

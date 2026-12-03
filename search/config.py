@@ -45,16 +45,63 @@ class Source(_Frozen):
     last_session: str
 
 
+#: The versions of the corpus. v1 is the corpus every measurement up to the
+#: launch of the search was made on. v2 corrects the errors that the review of
+#: 2026-11-26 found in it, see ``search/corpus/build.py``.
+CorpusVersion = Literal["v1", "v2"]
+
+#: The version the settings name when they name none.
+DEFAULT_CORPUS_VERSION: CorpusVersion = "v1"
+
+
 class CorpusSettings(_Frozen):
-    """Which of the fetched sessions the speech corpus covers.
+    """Which of the fetched sessions the speech corpus covers, and by which version's rules.
 
     Attributes:
         first_session: The earliest session the corpus keeps, for example
             ``2003/04``. A session fetched before it is read and counted, and
             left out. The corpus runs to ``source.last_session``.
+        version: The rules the corpus is built by. v1 writes its files where
+            they have always been. A later version writes its own beside them,
+            under a directory named after it, see :attr:`Settings.corpus_data`
+            and :attr:`Settings.corpus_reports`.
     """
 
     first_session: str
+    version: CorpusVersion = DEFAULT_CORPUS_VERSION
+
+
+class FinalProtocolSettings(_Frozen):
+    """Where corpus v2 reads the final protocols from, and the sample that measures them.
+
+    Attributes:
+        status_url: The address of a protocol's status record, which holds its
+            title, its status and its text, with a ``{dok_id}`` placeholder.
+        min_interval_s: The least time between two requests to the host.
+        sample_seed: Decides the speeches the sample draws.
+        sample_size: How many speeches the sample draws.
+    """
+
+    status_url: str
+    min_interval_s: float = Field(ge=1.0)
+    sample_seed: int
+    sample_size: int = Field(gt=0)
+
+
+class RefreshSettings(_Frozen):
+    """The weekly top-up of the search corpus, step 09.
+
+    Attributes:
+        dir: Where the live corpus goes: its datasets with their manifest, its
+            speeches and passages, its BM25 index, the passages to embed and
+            the reports. It resolves against the data root.
+        min_interval_s: The least time between two requests to the host.
+        cap_usd: The most that one run of vectors for new passages may cost.
+    """
+
+    dir: Path
+    min_interval_s: float = Field(ge=1.0)
+    cap_usd: float = Field(gt=0)
 
 
 class DataPaths(_Frozen):
@@ -470,6 +517,9 @@ class Settings(_Frozen):
         answer: The answer step.
         vectors: The vector leg and the hybrid.
         service: The search service.
+        final_protocols: Where corpus v2 reads the final protocols from. Only
+            corpus v2 needs it.
+        refresh: The weekly top-up of the search corpus. Only step 09 needs it.
     """
 
     source: Source
@@ -486,6 +536,26 @@ class Settings(_Frozen):
     answer: AnswerSettings
     vectors: VectorSettings
     service: ServiceSettings
+    final_protocols: FinalProtocolSettings | None = None
+    refresh: RefreshSettings | None = None
+
+    @property
+    def corpus_data(self) -> Path:
+        """The directory of the corpus version's bulk files.
+
+        ``data.search`` for v1, so that its files stay where every later step
+        reads them. ``data.search`` with the version's name after it for a
+        later version, so that building it never touches v1.
+        """
+        version = self.corpus.version
+        return self.data.search if version == DEFAULT_CORPUS_VERSION else self.data.search / version
+
+    @property
+    def corpus_reports(self) -> Path:
+        """The directory of the corpus version's tracked reports, by the same rule as the data."""
+        version = self.corpus.version
+        reports = self.tracked.reports
+        return reports if version == DEFAULT_CORPUS_VERSION else reports / version
 
     @model_validator(mode="after")
     def _judge_is_priced(self) -> Settings:
@@ -543,4 +613,7 @@ def load_settings(config_file: Path = CONFIG_FILE, data_root: Path | None = None
     resolved["tracked"] = {
         name: REPO_ROOT / value for name, value in raw.get("tracked", {}).items()
     }
+    refresh = raw.get("refresh")
+    if isinstance(refresh, dict) and "dir" in refresh:
+        resolved["refresh"] = {**refresh, "dir": root / refresh["dir"]}
     return Settings.model_validate(resolved)

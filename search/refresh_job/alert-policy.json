@@ -1,0 +1,32 @@
+{
+  "displayName": "The top-up of the search corpus failed",
+  "documentation": {
+    "content": "An execution of the Cloud Run job maktsprak-refresh ended with a non-zero code. Its log in Cloud Run says which step failed; search/refresh_job/DEPLOY.md says how to run it again.",
+    "mimeType": "text/markdown"
+  },
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "An execution of maktsprak-refresh failed",
+      "conditionThreshold": {
+        "filter": "resource.type = \"cloud_run_job\" AND resource.labels.job_name = \"maktsprak-refresh\" AND metric.type = \"run.googleapis.com/job/completed_execution_count\" AND metric.labels.result = \"failed\"",
+        "aggregations": [
+          {
+            "alignmentPeriod": "3600s",
+            "perSeriesAligner": "ALIGN_SUM"
+          }
+        ],
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 0,
+        "duration": "0s",
+        "trigger": {
+          "count": 1
+        }
+      }
+    }
+  ],
+  "alertStrategy": {
+    "autoClose": "604800s"
+  },
+  "notificationChannels": []
+}

@@ -1,0 +1,507 @@
+{
+  "version": "v2",
+  "protocols": 372,
+  "protocol_manifest_sha256": "24c2226ec93c12be299e11f54ff7ff5f6fb6acac9e2a8da18aff89b5a5066ab8",
+  "min_likeness": 0.6,
+  "likeness": {
+    "minimum": 0.64,
+    "p01": 0.9754,
+    "median": 1.0
+  },
+  "notes_cut": [
+    "GS0914-133",
+    "GS0914-135",
+    "GS0914-137",
+    "GU09131-115",
+    "GV09122-222",
+    "GV09126-31",
+    "GV093-6"
+  ],
+  "party_corrections": [
+    {
+      "anf_id": "GT0921-34",
+      "published": "S",
+      "corrected": "M",
+      "person_id": "0879055385113",
+      "other_speeches": 162
+    },
+    {
+      "anf_id": "GT0932-91",
+      "published": "M",
+      "corrected": "C",
+      "person_id": "0352254228107",
+      "other_speeches": 734
+    }
+  ],
+  "party_contradictions": [],
+  "stale_duplicates": [
+    {
+      "kept": [
+        "H50938-84"
+      ],
+      "left_out": [
+        "H50938-86"
+      ],
+      "system_dates": {
+        "H50938-84": "2017-12-19 10:10:19",
+        "H50938-86": "2017-11-28 22:02:30"
+      }
+    },
+    {
+      "kept": [
+        "HD09106-171"
+      ],
+      "left_out": [
+        "HD09106-173"
+      ],
+      "system_dates": {
+        "HD09106-171": "2026-09-04 14:18:24",
+        "HD09106-173": "2026-04-17 02:29:09"
+      }
+    },
+    {
+      "kept": [
+        "HD09106-172"
+      ],
+      "left_out": [
+        "HD09106-174"
+      ],
+      "system_dates": {
+        "HD09106-172": "2026-09-04 14:18:24",
+        "HD09106-174": "2026-04-17 02:29:09"
+      }
+    }
+  ],
+  "identical_text_in_protocol": [
+    [
+      "H109123-100",
+      "H109123-102"
+    ]
+  ],
+  "concurrence_notes": [
+    "GU0918-133",
+    "GU0929-50",
+    "GV09130-95",
+    "GW09109-64",
+    "GW0931-196",
+    "GW0952-141",
+    "GW0953-29",
+    "GW0972-74",
+    "GY0910-97",
+    "GY0960-131",
+    "GY0983-80",
+    "GY0987-27",
+    "GZ0949-112",
+    "GZ0986-4",
+    "H10918-19",
+    "H909136-43",
+    "HA099-5"
+  ],
+  "speaker_corrections": [
+    "GY0919-25"
+  ],
+  "sessions": [
+    {
+      "session": "2002/03",
+      "speeches": 0,
+      "preliminary": 0,
+      "rebuilt": 0,
+      "kept_preliminary": {},
+      "breaks": {},
+      "speeches_with_breaks_joined": 0,
+      "notes_cut": 0,
+      "party_corrected": 0,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 0,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2003/04",
+      "speeches": 13523,
+      "preliminary": 0,
+      "rebuilt": 0,
+      "kept_preliminary": {},
+      "breaks": {
+        "join": 26,
+        "keep": 73,
+        "space": 37
+      },
+      "speeches_with_breaks_joined": 55,
+      "notes_cut": 0,
+      "party_corrected": 0,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 0,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2004/05",
+      "speeches": 15832,
+      "preliminary": 172,
+      "rebuilt": 0,
+      "kept_preliminary": {
+        "protocol_not_final": 172
+      },
+      "breaks": {
+        "join": 37,
+        "keep": 124,
+        "space": 33
+      },
+      "speeches_with_breaks_joined": 63,
+      "notes_cut": 3,
+      "party_corrected": 0,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 0,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2005/06",
+      "speeches": 13757,
+      "preliminary": 0,
+      "rebuilt": 0,
+      "kept_preliminary": {},
+      "breaks": {
+        "join": 26,
+        "keep": 93,
+        "space": 31
+      },
+      "speeches_with_breaks_joined": 39,
+      "notes_cut": 0,
+      "party_corrected": 2,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 0,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2006/07",
+      "speeches": 14008,
+      "preliminary": 0,
+      "rebuilt": 0,
+      "kept_preliminary": {},
+      "breaks": {
+        "join": 4,
+        "keep": 36,
+        "space": 12
+      },
+      "speeches_with_breaks_joined": 15,
+      "notes_cut": 1,
+      "party_corrected": 0,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 2,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2007/08",
+      "speeches": 15718,
+      "preliminary": 223,
+      "rebuilt": 0,
+      "kept_preliminary": {
+        "protocol_not_final": 223
+      },
+      "breaks": {
+        "join": 10,
+        "keep": 33,
+        "space": 13
+      },
+      "speeches_with_breaks_joined": 22,
+      "notes_cut": 3,
+      "party_corrected": 0,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 1,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2008/09",
+      "speeches": 13523,
+      "preliminary": 0,
+      "rebuilt": 0,
+      "kept_preliminary": {},
+      "breaks": {
+        "join": 5,
+        "keep": 35,
+        "space": 11
+      },
+      "speeches_with_breaks_joined": 15,
+      "notes_cut": 0,
+      "party_corrected": 0,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 5,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2009/10",
+      "speeches": 11171,
+      "preliminary": 2428,
+      "rebuilt": 2346,
+      "kept_preliminary": {
+        "other_speaker": 81,
+        "other_text": 1
+      },
+      "breaks": {
+        "join": 2,
+        "keep": 35,
+        "space": 10
+      },
+      "speeches_with_breaks_joined": 9,
+      "notes_cut": 0,
+      "party_corrected": 0,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 0,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2010/11",
+      "speeches": 11421,
+      "preliminary": 9796,
+      "rebuilt": 9737,
+      "kept_preliminary": {
+        "protocol_not_final": 59
+      },
+      "breaks": {
+        "keep": 2,
+        "space": 3
+      },
+      "speeches_with_breaks_joined": 3,
+      "notes_cut": 0,
+      "party_corrected": 0,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 4,
+      "speaker_corrected": 1
+    },
+    {
+      "session": "2011/12",
+      "speeches": 11484,
+      "preliminary": 609,
+      "rebuilt": 609,
+      "kept_preliminary": {},
+      "breaks": {
+        "join": 1,
+        "keep": 65,
+        "space": 18
+      },
+      "speeches_with_breaks_joined": 15,
+      "notes_cut": 0,
+      "party_corrected": 0,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 2,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2012/13",
+      "speeches": 12057,
+      "preliminary": 11747,
+      "rebuilt": 11610,
+      "kept_preliminary": {
+        "protocol_not_final": 69,
+        "speech_missing": 68
+      },
+      "breaks": {},
+      "speeches_with_breaks_joined": 0,
+      "notes_cut": 0,
+      "party_corrected": 0,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 0,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2013/14",
+      "speeches": 14012,
+      "preliminary": 13730,
+      "rebuilt": 13719,
+      "kept_preliminary": {
+        "other_speaker": 10,
+        "other_text": 1
+      },
+      "breaks": {
+        "keep": 1
+      },
+      "speeches_with_breaks_joined": 0,
+      "notes_cut": 0,
+      "party_corrected": 0,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 1,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2014/15",
+      "speeches": 12928,
+      "preliminary": 1,
+      "rebuilt": 1,
+      "kept_preliminary": {},
+      "breaks": {},
+      "speeches_with_breaks_joined": 0,
+      "notes_cut": 0,
+      "party_corrected": 0,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 0,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2015/16",
+      "speeches": 13702,
+      "preliminary": 0,
+      "rebuilt": 0,
+      "kept_preliminary": {},
+      "breaks": {},
+      "speeches_with_breaks_joined": 0,
+      "notes_cut": 0,
+      "party_corrected": 0,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 0,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2016/17",
+      "speeches": 12637,
+      "preliminary": 0,
+      "rebuilt": 0,
+      "kept_preliminary": {},
+      "breaks": {},
+      "speeches_with_breaks_joined": 0,
+      "notes_cut": 0,
+      "party_corrected": 0,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 0,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2017/18",
+      "speeches": 12342,
+      "preliminary": 0,
+      "rebuilt": 0,
+      "kept_preliminary": {},
+      "breaks": {},
+      "speeches_with_breaks_joined": 0,
+      "notes_cut": 0,
+      "party_corrected": 0,
+      "stale_duplicates": 1,
+      "concurrences_set_aside": 0,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2018/19",
+      "speeches": 9288,
+      "preliminary": 0,
+      "rebuilt": 0,
+      "kept_preliminary": {},
+      "breaks": {},
+      "speeches_with_breaks_joined": 0,
+      "notes_cut": 0,
+      "party_corrected": 0,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 0,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2019/20",
+      "speeches": 10321,
+      "preliminary": 0,
+      "rebuilt": 0,
+      "kept_preliminary": {},
+      "breaks": {},
+      "speeches_with_breaks_joined": 0,
+      "notes_cut": 0,
+      "party_corrected": 0,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 0,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2020/21",
+      "speeches": 15009,
+      "preliminary": 0,
+      "rebuilt": 0,
+      "kept_preliminary": {},
+      "breaks": {},
+      "speeches_with_breaks_joined": 0,
+      "notes_cut": 0,
+      "party_corrected": 0,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 0,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2021/22",
+      "speeches": 12062,
+      "preliminary": 0,
+      "rebuilt": 0,
+      "kept_preliminary": {},
+      "breaks": {},
+      "speeches_with_breaks_joined": 0,
+      "notes_cut": 0,
+      "party_corrected": 0,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 1,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2022/23",
+      "speeches": 12373,
+      "preliminary": 0,
+      "rebuilt": 0,
+      "kept_preliminary": {},
+      "breaks": {},
+      "speeches_with_breaks_joined": 0,
+      "notes_cut": 0,
+      "party_corrected": 0,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 1,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2023/24",
+      "speeches": 15195,
+      "preliminary": 0,
+      "rebuilt": 0,
+      "kept_preliminary": {},
+      "breaks": {},
+      "speeches_with_breaks_joined": 0,
+      "notes_cut": 0,
+      "party_corrected": 0,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 0,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2024/25",
+      "speeches": 14049,
+      "preliminary": 0,
+      "rebuilt": 0,
+      "kept_preliminary": {},
+      "breaks": {},
+      "speeches_with_breaks_joined": 0,
+      "notes_cut": 0,
+      "party_corrected": 0,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 0,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2025/26",
+      "speeches": 14354,
+      "preliminary": 0,
+      "rebuilt": 0,
+      "kept_preliminary": {},
+      "breaks": {},
+      "speeches_with_breaks_joined": 0,
+      "notes_cut": 0,
+      "party_corrected": 0,
+      "stale_duplicates": 2,
+      "concurrences_set_aside": 0,
+      "speaker_corrected": 0
+    },
+    {
+      "session": "2026/27",
+      "speeches": 589,
+      "preliminary": 0,
+      "rebuilt": 0,
+      "kept_preliminary": {},
+      "breaks": {},
+      "speeches_with_breaks_joined": 0,
+      "notes_cut": 0,
+      "party_corrected": 0,
+      "stale_duplicates": 0,
+      "concurrences_set_aside": 0,
+      "speaker_corrected": 0
+    }
+  ]
+}

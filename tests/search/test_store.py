@@ -12,11 +12,14 @@ import pytest
 from pydantic import BaseModel, ValidationError
 
 from search.corpus.store import (
+    CHANGE_LOG_NAME,
     PASSAGE_SCHEMA,
     SPEECH_SCHEMA,
+    SPEECH_SCHEMA_V2,
     _row,
     iter_passages,
     iter_speeches,
+    write_change_log,
     write_passages,
     write_report,
     write_speeches,
@@ -107,6 +110,31 @@ class TestSpeeches:
         path = tmp_path / "speeches.parquet"
         assert write_speeches(path, []) == 0
         assert list(iter_speeches(path)) == []
+
+    def test_corpus_v2_keeps_where_each_speechs_paragraphs_come_from(self, tmp_path):
+        path = tmp_path / "speeches.parquet"
+        rebuilt = speech(1, protocol_version="final", text_source="protocol")
+        write_speeches(path, [[rebuilt]], SPEECH_SCHEMA_V2)
+
+        assert list(iter_speeches(path)) == [rebuilt]
+
+    def test_corpus_v1s_schema_leaves_the_fields_of_v2_out(self, tmp_path):
+        path = tmp_path / "speeches.parquet"
+        write_speeches(path, [[speech(1, protocol_version="final", text_source="record")]])
+
+        assert pq.read_schema(path).names == SPEECH_SCHEMA.names
+        (read,) = iter_speeches(path)
+        assert (read.protocol_version, read.text_source) == (None, None)
+
+    def test_the_change_log_holds_one_row_per_speech_and_finding(self, tmp_path):
+        path = tmp_path / CHANGE_LOG_NAME
+        rows = [
+            ("H209100-1", "2014/15", "F06", "rebuilt 0.9990"),
+            ("H209100-3", "2014/15", "F38", "x"),
+        ]
+
+        assert write_change_log(path, rows) == 2
+        assert [tuple(row.values()) for row in pq.read_table(path).to_pylist()] == rows
 
     def test_the_same_speeches_give_the_same_bytes(self, tmp_path):
         first, second = tmp_path / "first.parquet", tmp_path / "second.parquet"

@@ -24,19 +24,32 @@ heading. Those paragraphs are set aside, so that they can never be quoted as
 the speaker's words. A paragraph is set aside whole or kept whole, with one
 exception: where another person's interjection or the protocol's page footer
 runs into the speaker's words, the paragraph is cut at the edge of that text,
-and the speaker's part is kept exactly as it stands. An insertion of the
-record's inside one of the speaker's paragraphs is left as published: 4 kept
-speeches carry one, ``(Applåder)`` in three and ``(Applåd)`` in one, between
-two sentences in three of the speeches and at the end of its paragraph in one.
-The comments below give what each rule matches in the whole source, and each
-paragraph set aside carries the name of its rule.
+and the speaker's part is kept exactly as it stands. In corpus v1 an insertion
+of the record's inside one of the speaker's paragraphs is left as published: 8
+kept speeches carry one. ``(Applåder)`` stands in three and ``(Applåd)`` in
+one, between two sentences in three of the four and at the end of its
+paragraph in one. ``(ohörbart)`` stands inside a sentence in three replies by
+one speaker, GS0914-133, -135 and -137, and the stenographer's description of a
+gesture, ``(talaren gör tecken liknande teckenspråk)``, ends the sentence it
+stands in, in GU09131-115. Corpus v2 cuts such a note out where it stands
+between two sentences, and sets the paragraph aside whole where it stands
+inside one; see :func:`split_speech_from_record`. Corpus v1 also keeps the
+short form of the note of concurrence, ``"I anförandet instämde Krister
+Örnfjäder (s)."``, as the speaker's last paragraph in 17 speeches, and corpus
+v2 closes the speech on it. The comments below give what each rule matches in
+the whole source, and each paragraph set aside carries the name of its rule.
+
+Corpus v2 also joins a break in the ``lines`` layout that sits inside a word
+or a sentence, where the evidence of the clean text says how; see
+:class:`WordEvidence`.
 """
 
 from __future__ import annotations
 
 import html
 import re
-from collections.abc import Iterable, Sequence
+from collections import Counter
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from html.parser import HTMLParser
 from typing import Literal, NamedTuple
 
@@ -60,6 +73,11 @@ _INLINE_TAGS = frozenset({"em", "strong"})
 #: ``STYLEREF Kantrubrik \* MERGEFORMAT Svar på interpellationer``.
 FIELD_CODE_PREFIX = "STYLEREF "
 FIELD_CODE_SEPARATOR = "MERGEFORMAT "
+
+#: The rules by which corpus v2 cuts a note of the record's out of one of the
+#: speaker's paragraphs, or sets the paragraph aside for one; see
+#: :func:`_cut_inline_notes`.
+INLINE_NOTE_RULES = frozenset({"inline_note", "note_inside_sentence"})
 
 #: Rules that mark page furniture, which is dropped. Every other rule marks a
 #: note of the record's, which is kept beside the speech.
@@ -101,6 +119,21 @@ _PARAGRAPH_MIN_CHARS = 60
 #: The character the source put where a list item's bullet was lost.
 _LOST_BULLET = "?"
 
+# Breaks in the lines layout that corpus v2 joins.
+
+#: Punctuation taken off the ends of a word before its pieces are counted.
+_WORD_PUNCTUATION = ".,;:!?()[]\"'”’«»…"
+#: The words that can follow a hyphen that ends a line in a suspended
+#: compound, as in "kärnkrafts- och vattenkraftverk", where a space belongs
+#: after the hyphen.
+_SUSPENDED_HYPHEN_FOLLOWERS = frozenset(
+    {"och", "eller", "samt", "respektive", "resp", "liksom", "men"}
+)
+
+#: What corpus v2 does with a break inside a word or a sentence: join the two
+#: lines as they stand, join them with a space, or keep the break.
+BreakDecision = Literal["join", "space", "keep"]
+
 # Headings in the html layout.
 
 #: The longest paragraph that can be a piece of a heading.
@@ -131,6 +164,10 @@ _CLOSING_NOTE_SUBJECTS = frozenset(
 _CLOSING_NOTE_ADVERBS = frozenset({"därmed", "härmed", "härmad"})
 #: "I detta anförande instämde Johan Pehrson (fp)."
 _CONCURRENCE_PREFIX = "I detta anförande instämde"
+#: The short form of the same note: "I anförandet instämde Krister Örnfjäder
+#: (s)." Corpus v1 keeps it as the last of the speaker's paragraphs in 17
+#: speeches, from 2006/07 to 2022/23; corpus v2 closes the speech on it.
+SHORT_CONCURRENCE_PREFIX = "I anförandet instämde"
 #: The record narrates what the chair did, in the third person and past tense:
 #: "Andre vice talmannen konstaterade att interpellanten inte var närvarande i
 #: kammaren och förklarade överläggningen avslutad." In 3 speeches the chair is
@@ -213,6 +250,19 @@ _INTERJECTION_REACH = 3
 _UNBRACKETED_INTERJECTION = re.compile(
     r"[A-ZÅÄÖ]{2,}(?: [A-ZÅÄÖ-]{2,})+ \((?:S|M|C|V|FP|KD|MP|SD|L|s|m|c|v|fp|kd|mp|sd|l)\):"
 )
+#: A note of the record's inside one of the speaker's paragraphs, which corpus
+#: v2 cuts out: applause, the mark that the stenographer could not hear the
+#: words, and the description of what the speaker did. In the paragraphs that
+#: corpus v1 keeps these are the only ones: "(Applåder)" in 3 speeches,
+#: "(Applåd)" in 1, "(ohörbart)" 4 times in 3, and "(talaren gör tecken
+#: liknande teckenspråk)" in 1. A speaker's own parenthesis, such as "(med några
+#: avbrott)" inside a quotation, is none of these.
+_INLINE_NOTE = re.compile(r"\((?:Applåder|Applåd|[Oo]hörbart|[Tt]alaren [^()]+)\)")
+#: What a sentence can end with before a closing quotation mark or parenthesis.
+_SENTENCE_ENDS = ".!?"
+#: What can close a sentence after its final punctuation.
+_AFTER_SENTENCE_END = "\"'”’)"
+
 #: The page footer that split one speaker's sentence across a page break, once:
 #: "... att ta sig Vid protokollet", "ANDERS NORIN", "/Eva-Lena Ekman mänskliga
 #: rättigheter. ..."
@@ -535,24 +585,251 @@ def _is_lost_boundary(group: Sequence[str], line: str, following: str | None) ->
     )
 
 
-def _line_groups(text: str) -> tuple[list[list[str]], int]:
-    """Group the lines of a ``lines`` text into paragraphs, and count the lost boundaries.
+def _grouped_lines(text: str) -> tuple[list[list[str]], list[bool]]:
+    """Group the lines of a ``lines`` text into paragraphs, as corpus v1 does.
 
     A line with nothing left after :func:`normalise` is blank and skipped.
+
+    Returns:
+        The lines of each paragraph, and for each paragraph whether its break
+        from the paragraph before is a lost boundary, see :func:`_is_lost_boundary`.
     """
     lines = [html.unescape(line) for line in text.replace("\r\n", "\n").split("\n")]
     lines = [line for line in lines if normalise(line)]
     groups: list[list[str]] = []
-    lost = 0
+    lost: list[bool] = []
     for index, line in enumerate(lines):
         following = lines[index + 1] if index + 1 < len(lines) else None
         if groups and _continues(groups[-1], line, following):
             groups[-1].append(line)
             continue
-        if groups and _is_lost_boundary(groups[-1], line, following):
-            lost += 1
+        lost.append(bool(groups) and _is_lost_boundary(groups[-1], line, following))
         groups.append([line])
     return groups, lost
+
+
+def _line_groups(text: str) -> tuple[list[list[str]], int]:
+    """Group the lines of a ``lines`` text into paragraphs, and count the lost boundaries."""
+    groups, lost = _grouped_lines(text)
+    return groups, sum(lost)
+
+
+class LineBreak(NamedTuple):
+    """A break between paragraphs of the ``lines`` layout that may sit inside a word or a sentence.
+
+    The line before the break ends in a letter, or in a letter and a hyphen,
+    with no space after it, and the line after opens with a lower-case letter.
+
+    Attributes:
+        tail: The piece of the word before the break that the break can split:
+            the line's last word in lower case, without punctuation at its ends,
+            from its last hyphen on.
+        head: The same piece of the next line's first word, up to its first
+            hyphen.
+        hyphen: Whether the line before the break ends in a hyphen.
+        after_emphasis: Whether the paragraph before the break holds more than
+            one line, so that its last line is a piece of an emphasised run or
+            the text after one.
+    """
+
+    tail: str
+    head: str
+    hyphen: bool
+    after_emphasis: bool
+
+
+def word_piece(word: str, *, last: bool) -> str:
+    """Reduce a word to the piece a break can split.
+
+    Args:
+        word: A word, as split on whitespace.
+        last: Whether to take the piece after the last hyphen, for the word
+            before a break, or the piece before the first, for the word after.
+
+    Returns:
+        The piece in lower case, without punctuation at its ends; empty when
+        nothing is left.
+    """
+    parts = [part for part in word.strip(_WORD_PUNCTUATION).lower().split("-") if part]
+    if not parts:
+        return ""
+    return parts[-1] if last else parts[0]
+
+
+def _break_between(before: Sequence[str], line: str) -> LineBreak | None:
+    """Describe the break between a paragraph's lines and the next line, if it can be joined."""
+    last = before[-1]
+    if last != last.rstrip() or not line[:1].isalpha() or not line[0].islower():
+        return None
+    words = last.split()
+    if not words:
+        return None
+    word = words[-1]
+    hyphen = word.endswith("-")
+    if not (word[:-1] if hyphen else word)[-1:].isalpha():
+        return None
+    tail = word_piece(word, last=True)
+    head = word_piece(line.split()[0], last=False)
+    if not tail or not head:
+        return None
+    return LineBreak(tail, head, hyphen, len(before) > 1)
+
+
+def line_breaks(text: str) -> list[LineBreak]:
+    """List the breaks inside a word or a sentence that corpus v1 keeps in a ``lines`` text.
+
+    Args:
+        text: The speech's text as published.
+
+    Returns:
+        The breaks, in order; empty for any other layout.
+    """
+    if detect_layout(text) != "lines":
+        return []
+    groups, _ = _grouped_lines(text)
+    pairs = zip(groups, groups[1:], strict=False)
+    found = (_break_between(before, after[0]) for before, after in pairs)
+    return [item for item in found if item is not None]
+
+
+class WordEvidence:
+    """What clean text says about the breaks that corpus v2 can join in the ``lines`` layout.
+
+    The ``html`` layout, from 2014/15, marks emphasis up inside its paragraphs,
+    so its text has none of these breaks. Counted in that text, a piece of a
+    word that no word there holds, such as "ublic" from "p" and "ublic
+    service", marks a word that the break split. Two pieces that are words
+    there, and that it holds side by side at least as often as run together,
+    mark a space that the source lost, as in "Statens finanser" and "uppvisar
+    för närvarande".
+
+    Attributes:
+        words: How often the clean text holds each piece that a break needs: a
+            word or a part of a hyphenated word, in lower case, without
+            punctuation at its ends.
+        pairs: How often it holds each pair of pieces that a break needs, side
+            by side: the last part of one word and the first of the next.
+    """
+
+    def __init__(self, words: Mapping[str, int], pairs: Mapping[tuple[str, str], int]) -> None:
+        self.words = words
+        self.pairs = pairs
+
+    @staticmethod
+    def needed(breaks: Iterable[LineBreak]) -> tuple[frozenset[str], frozenset[tuple[str, str]]]:
+        """Name the pieces and pairs whose counts the decisions on *breaks* need."""
+        words: set[str] = set()
+        pairs: set[tuple[str, str]] = set()
+        for item in breaks:
+            if not item.hyphen:
+                words.update((item.tail, item.head, item.tail + item.head))
+                pairs.add((item.tail, item.head))
+        return frozenset(words), frozenset(pairs)
+
+    @classmethod
+    def count(
+        cls,
+        paragraphs: Iterable[str],
+        words: frozenset[str],
+        pairs: frozenset[tuple[str, str]],
+    ) -> WordEvidence:
+        """Count the pieces and pairs a set of breaks needs in clean paragraphs.
+
+        Args:
+            paragraphs: The clean text, paragraph by paragraph.
+            words: The pieces to count, see :meth:`needed`.
+            pairs: The pairs to count.
+
+        Returns:
+            The counts. A piece or pair the text lacks counts as 0.
+        """
+        word_counts: Counter[str] = Counter()
+        pair_counts: Counter[tuple[str, str]] = Counter()
+        for paragraph in paragraphs:
+            previous = ""
+            for word in paragraph.split():
+                stripped = word.strip(_WORD_PUNCTUATION).lower()
+                parts = [part for part in stripped.split("-") if part]
+                for piece in {stripped, *parts}:
+                    if piece in words:
+                        word_counts[piece] += 1
+                if parts and (previous, parts[0]) in pairs:
+                    pair_counts[(previous, parts[0])] += 1
+                previous = parts[-1] if parts else ""
+        return cls(word_counts, pair_counts)
+
+    def decide(self, item: LineBreak) -> BreakDecision:
+        """Decide what corpus v2 does with one break.
+
+        A hyphen that ends the line joins the next line as it stands, as in
+        "sharia-" and "lag", unless the next word is one that follows a
+        suspended compound, such as "och". Otherwise the break is joined as it
+        stands where the clean text holds the two pieces run together and
+        lacks one of them as a word, or holds them run together more often than
+        side by side. It is joined with a space where both pieces are words
+        that the clean text holds side by side at least as often as run
+        together, and the paragraph before the break holds an emphasised run.
+        Without such a run, such a break is most often between two items of a
+        list, which the source puts on lines of their own, so it is kept. Every
+        other break is kept as well.
+        """
+        if item.hyphen:
+            return "keep" if item.head in _SUSPENDED_HYPHEN_FOLLOWERS else "join"
+        joined = self.words.get(item.tail + item.head, 0)
+        if not (self.words.get(item.tail, 0) and self.words.get(item.head, 0)):
+            return "join" if joined else "keep"
+        if joined > self.pairs.get((item.tail, item.head), 0):
+            return "join"
+        return "space" if item.after_emphasis else "keep"
+
+
+class LinesText(NamedTuple):
+    """A ``lines`` text read into paragraphs by corpus v2.
+
+    Attributes:
+        paragraphs: The normalised paragraphs, in order.
+        lost: The lost boundaries kept as breaks, see :func:`_is_lost_boundary`.
+        decisions: How many breaks inside a word or a sentence were joined as
+            they stand, joined with a space and kept, see
+            :meth:`WordEvidence.decide`.
+    """
+
+    paragraphs: list[str]
+    lost: int
+    decisions: Counter[str]
+
+
+def read_lines(text: str, decide: Callable[[LineBreak], BreakDecision]) -> LinesText:
+    """Read a ``lines`` text into paragraphs, joining the breaks *decide* says to join.
+
+    The lines are grouped as corpus v1 groups them. A break between two groups
+    that :func:`line_breaks` would list is then joined, or not, as *decide*
+    says, the paragraph after it with it.
+
+    Args:
+        text: The speech's text as published, in the ``lines`` layout.
+        decide: Decides each break, see :meth:`WordEvidence.decide`.
+
+    Returns:
+        The paragraphs, the lost boundaries kept and the decisions taken.
+    """
+    groups, lost = _grouped_lines(text)
+    joined: list[list[str]] = []
+    kept_lost = 0
+    decisions: Counter[str] = Counter()
+    for group, was_lost in zip(groups, lost, strict=True):
+        found = _break_between(joined[-1], group[0]) if joined else None
+        decision = decide(found) if found is not None else None
+        if decision is not None:
+            decisions[decision] += 1
+        if decision == "join":
+            joined[-1].extend(group)
+        elif decision == "space":
+            joined[-1].extend([" ", *group])
+        else:
+            kept_lost += was_lost
+            joined.append(list(group))
+    return LinesText([normalise("".join(group)) for group in joined], kept_lost, decisions)
 
 
 def line_paragraphs(text: str) -> list[str]:
@@ -802,11 +1079,16 @@ def _is_leave(paragraph: str) -> bool:
     return _LEAVE_GRANTED in paragraph or closed
 
 
-def _closing_rule(paragraph: str) -> str | None:
-    """Name the rule by which the speaker's words end where *paragraph* begins."""
+def _closing_rule(paragraph: str, v2: bool = False) -> str | None:
+    """Name the rule by which the speaker's words end where *paragraph* begins.
+
+    With *v2*, the short form of the note of concurrence closes the speech too.
+    """
     if _closes_with_note(paragraph):
         return "closing_note"
-    if paragraph.startswith(_CONCURRENCE_PREFIX):
+    if paragraph.startswith(_CONCURRENCE_PREFIX) or (
+        v2 and paragraph.startswith(SHORT_CONCURRENCE_PREFIX)
+    ):
         return "concurrence"
     if paragraph.startswith(_CHAIR_NARRATION):
         return "chair_narration"
@@ -862,13 +1144,62 @@ def _interjection_end(paragraphs: Sequence[str], start: int) -> tuple[int, int] 
     return None
 
 
+def _between_sentences(before: str, after: str) -> bool:
+    """Tell whether a note with *before* and *after* on either side stands between two sentences."""
+    before, after = before.rstrip(), after.lstrip()
+    ends = not before or before.rstrip(_AFTER_SENTENCE_END)[-1:] in _SENTENCE_ENDS
+    opens = not after or after[0].isupper() or after[0].isdigit()
+    return ends and opens
+
+
+def _cut_inline_notes(paragraph: str) -> list[tuple[str | None, str]]:
+    """Cut the record's notes out of one of the speaker's paragraphs, as corpus v2 does.
+
+    A note that stands between two sentences, or at either end of the
+    paragraph, is cut out and becomes a note of its own, ``inline_note``. The
+    speaker's text on either side is kept exactly as it stands, each part a
+    paragraph: ``"... min första budgetdebatt. (Applåder)"``. A note inside a
+    sentence would leave a piece of that sentence on either side, so the
+    paragraph is set aside whole, ``note_inside_sentence``: ``"... för de
+    företag (ohörbart)köper sin tilldelade kvot ..."``. Either way the note is
+    never quoted as the speaker's words, and no quotation starts inside a
+    sentence.
+
+    Returns:
+        The parts in order, each with the rule that sets it aside or ``None``.
+    """
+    notes = [] if _is_whole_insertion(paragraph) else list(_INLINE_NOTE.finditer(paragraph))
+    if not notes:
+        return [(None, paragraph)]
+    if not all(
+        _between_sentences(paragraph[: note.start()], paragraph[note.end() :]) for note in notes
+    ):
+        return [("note_inside_sentence", paragraph)]
+    parts: list[tuple[str | None, str]] = []
+    start = 0
+    for note in notes:
+        if before := paragraph[start : note.start()].strip():
+            parts.append((None, before))
+        parts.append(("inline_note", note.group(0)))
+        start = note.end()
+    if after := paragraph[start:].strip():
+        parts.append((None, after))
+    return parts
+
+
 def _structure(
-    paragraphs: Sequence[str], layout: SourceLayout, headings: Headings, titles: Sequence[str]
+    paragraphs: Sequence[str],
+    layout: SourceLayout,
+    headings: Headings,
+    titles: Sequence[str],
+    cut_inline_notes: bool = False,
 ) -> list[tuple[str | None, str]]:
     """Mark what can only be told from more than one paragraph, and cut where needed.
 
     Returns the speech as a list of parts in order, each with the rule that
-    sets it aside or ``None`` where the other rules still have to decide.
+    sets it aside or ``None`` where the other rules still have to decide. With
+    *cut_inline_notes*, a note of the record's inside a paragraph is cut out
+    as :func:`_cut_inline_notes` says.
     """
     pending = list(paragraphs)
     pieces = _heading_pieces(pending, headings, titles) if layout == "html" else {}
@@ -913,7 +1244,7 @@ def _structure(
             else:
                 index += 3
             continue
-        parts.append((None, paragraph))
+        parts.extend(_cut_inline_notes(paragraph) if cut_inline_notes else [(None, paragraph)])
         index += 1
     return parts
 
@@ -945,6 +1276,8 @@ def split_speech_from_record(
     layout: SourceLayout,
     headings: Headings = NO_HEADINGS,
     titles: Sequence[str] = (),
+    *,
+    v2: bool = False,
 ) -> SpeechText:
     """Set the record's own paragraphs aside from the speaker's.
 
@@ -974,6 +1307,11 @@ def split_speech_from_record(
         headings: The record's headings, debate titles and margin headings
             alike, see :func:`index_headings`.
         titles: The speech's own debate title and subtitle, in that order.
+        v2: Whether to follow corpus v2's two further rules. A note of the
+            record's that stands in one of the speaker's paragraphs is cut out,
+            see :func:`_cut_inline_notes`, and the short form of the note of
+            concurrence, ``"I anförandet instämde ..."``, closes the speech.
+            Corpus v1 leaves both as published.
 
     Returns:
         The speaker's paragraphs, and the others with the rule that set each
@@ -987,14 +1325,15 @@ def split_speech_from_record(
     speech: list[str] = []
     set_aside: list[SetAside] = []
     closed = False
-    for marked, paragraph in _structure(paragraphs, layout, headings, titles):
+    parts = _structure(paragraphs, layout, headings, titles, cut_inline_notes=v2)
+    for marked, paragraph in parts:
         rule = _furniture_rule(paragraph, layout, headings)
         if rule is None and closed:
             rule = "after_closing"
         if rule is None:
             rule = marked
         if rule is None:
-            rule = _closing_rule(paragraph)
+            rule = _closing_rule(paragraph, v2)
             closed = rule is not None
         if rule is None:
             rule = _note_rule(paragraph)

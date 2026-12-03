@@ -1,0 +1,21 @@
+# What `gcloud builds submit --ignore-file search/refresh_job/gcloudignore`
+# uploads for the top-up's job image: the code of search/ and search_service/,
+# and the tracked reports that step 09 and the package builder read. The data
+# and every env file stay on the machine.
+/*
+!/search/
+!/search_service/
+!/data/
+/data/*
+!/data/reports/
+/data/reports/*
+!/data/reports/search/
+/data/reports/search/*
+!/data/reports/search/anforanden_manifest.json
+!/data/reports/search/index_package.json
+!/data/reports/search/bm25_tuning_dev.json
+!/data/reports/search/hybrid_tuning_dev.json
+!/data/reports/search/retrieval_test.json
+!/data/reports/search/answer_test_run_hybrid.json
+**/__pycache__/
+**/.env*
