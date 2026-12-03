@@ -136,7 +136,7 @@ export default function LlmPage() {
           </p>
         </div>
         <div className="mt-6">
-          <LlmHeatmap rows={SPEECH} label="Anföranden · avvikelse från baslinjen" />
+          <LlmHeatmap rows={SPEECH} label="Anföranden: avvikelse från baslinjen" />
         </div>
         <div className="mt-8 space-y-4 text-ink-2">
           <p>
@@ -177,7 +177,7 @@ export default function LlmPage() {
         <div className="mt-6">
           <LlmHeatmap
             rows={NEUTRAL}
-            label="Neutrala tjänstemannayttranden · samma radordning"
+            label="Neutrala tjänstemannayttranden, samma radordning"
           />
         </div>
         <div className="mt-8 space-y-4 text-ink-2">

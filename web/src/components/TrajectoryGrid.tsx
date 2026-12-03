@@ -54,14 +54,14 @@ export function TrajectoryGrid({ terms, direction, notes }: TrajectoryGridProps)
           >
             <div className="flex items-baseline justify-between gap-2">
               <p className="font-data truncate text-[13px]">{term}</p>
-              {/* The peak year is stated here, in plain text next to the value ,
+              {/* The peak year is stated here, in plain text next to the value,
                   not positioned inside the chart. A chart-coordinate label (DOM
                   percentage math, and separately Recharts' own ReferenceDot
                   label) both proved unreliable at this card size: either it
                   drifted from the dot's true position or silently failed to
                   render. Plain text next to a number can't misalign. */}
               <p className="tabular font-data shrink-0 text-[11px] text-ink-3">
-                {peak.value.toFixed(1)} · {peak.year}
+                {peak.year}: {peak.value.toFixed(1)}
               </p>
             </div>
             <p className="mb-1 min-h-8 text-[11px] italic leading-snug text-ink-3">

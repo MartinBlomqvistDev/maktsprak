@@ -95,7 +95,7 @@ export default function MetodPage() {
               <tr className="border-b border-line">
                 <td className="py-3 pr-4">
                   <span className="font-medium text-ink">Nuvarande</span>{" "}
-                  <span className="text-ink-3">· personer utanför träningen</span>
+                  <span className="text-ink-3">(personer utanför träningen)</span>
                 </td>
                 <td className="tabular py-3 pr-4 text-right text-good font-medium">
                   0.612

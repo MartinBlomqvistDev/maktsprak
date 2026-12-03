@@ -4,7 +4,7 @@ Local training artifacts for the party classifier. Weights are gitignored
 (`data/models/`); this file, and the config/tokenizer files tracked alongside
 `party_classifier/`, are the exceptions.
 
-## `party_classifier/`, current — deployed as `maktsprak_classifier_clean`
+## `party_classifier/`, current, deployed as `maktsprak_classifier_clean`
 
 The live model behind maktsprak.se. Fine-tuned KB-BERT on the re-indexed,
 parser-fixed Riksdag corpus (2015 onward) with a **speaker-independent**

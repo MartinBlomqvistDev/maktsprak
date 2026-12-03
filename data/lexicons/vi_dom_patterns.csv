@@ -1,5 +1,5 @@
 pattern,slot,subtype,source,exclude_next,note
-svenska folket,ingroup,folk,mudde_adapted,,"Kept for the CONSTRUCTION only. Audit: as a bare hit it is usually just 'the electorate' (»svenska folket tror mer på alliansregeringen«) — referential, not people-centrist."
+svenska folket,ingroup,folk,mudde_adapted,,"Kept for the CONSTRUCTION only. Audit: as a bare hit it is usually just 'the electorate' (»svenska folket tror mer på alliansregeringen«): referential, not people-centrist."
 det svenska folket,ingroup,folk,mudde_adapted,,Same caveat as above.
 vanligt folk,ingroup,folk,mudde_adapted,,"Construction half. Stronger than 'svenska folket' but still referential alone."
 vanliga människor,ingroup,folk,mudde_adapted,,Construction half.
@@ -12,17 +12,17 @@ politiska etablissemanget,outgroup,elite,rooduijn_pauwels_adapted,,Anti-elitism.
 politiska eliten,outgroup,elite,rooduijn_pauwels_adapted,,"Qualified: bare 'eliten' also means a top tier (research/sport) and was cut."
 ekonomiska eliten,outgroup,elite,rooduijn_pauwels_adapted,,Qualified elite reference.
 makteliten,outgroup,elite,rooduijn_pauwels_adapted,,Anti-elitism.
-politikerklassen,outgroup,elite,rooduijn_pauwels_adapted,,Anti-elitism. Zero corpus hits — kept as a documented null.
+politikerklassen,outgroup,elite,rooduijn_pauwels_adapted,,Anti-elitism. Zero corpus hits; kept as a documented null.
 politikeradeln,outgroup,elite,own,,Anti-elitism.
 de rika,outgroup,economic,own,länderna|länder|delarna|regionerna,"Class-conflict framing. exclude_next: 'de rika länderna' is about countries."
-de rikaste,outgroup,economic,own,länderna|länder|delarna|regionerna|procenten,"Audit caught »Sverige är inte längre ett av de rikaste länderna« (M) — countries, not people."
+de rikaste,outgroup,economic,own,länderna|länder|delarna|regionerna|procenten,"Audit caught »Sverige är inte längre ett av de rikaste länderna« (M): countries, not people."
 de allra rikaste,outgroup,economic,own,länderna|länder,Class-conflict framing.
 miljardärerna,outgroup,economic,own,,Class-conflict framing.
 miljonärerna,outgroup,economic,own,,Class-conflict framing.
 kapitalägarna,outgroup,economic,own,,Class-conflict framing.
 direktörerna,outgroup,economic,own,,Class-conflict framing.
 riskkapitalisterna,outgroup,economic,own,,Class-conflict framing.
-de som kommer hit,outgroup,origin,own,,"Origin-defined out-group. Audit: used neutrally/sympathetically on its own (»De som kommer hit ska ges möjlighet att vara med och bygga landet« — V). Counts only inside a construction."
+de som kommer hit,outgroup,origin,own,,"Origin-defined out-group. Audit: used neutrally/sympathetically on its own (»De som kommer hit ska ges möjlighet att vara med och bygga landet«, V). Counts only inside a construction."
 dem som kommer hit,outgroup,origin,own,,Same caveat.
 folk som kommer hit,outgroup,origin,own,,Same caveat.
 de som inte är svenskar,outgroup,origin,own,,Origin-defined out-group.
