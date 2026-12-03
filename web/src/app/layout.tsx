@@ -1,35 +1,15 @@
 import type { Metadata } from "next";
-import { Archivo, Fragment_Mono } from "next/font/google";
-import localFont from "next/font/local";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
-// Display face, Redaction, drawn from scanned/degrading legal and political
-// documents (SIL OFL, see src/app/fonts/Redaction-OFL.txt). Used sparingly for
-// headlines: the typeface itself carries the project's thesis, legibility
-// recovered from an official record.
-const redaction = localFont({
-  src: "./fonts/Redaction-Regular.woff2",
-  variable: "--font-display",
-  display: "swap",
-  weight: "400",
-});
-
-// Body face, a quiet, confident grotesque. Deliberately not Inter/Space
-// Grotesk (the default AI-generated pairing).
-const archivo = Archivo({
+// One face for headings, text and figures: Schibsted Grotesk, a news face drawn
+// for the Schibsted media group (SIL OFL). globals.css points --font-display and
+// --font-data at it, with weight 800 for headings and tabular figures for data.
+const schibsted = Schibsted_Grotesk({
   subsets: ["latin", "latin-ext"],
   variable: "--font-body",
-  display: "swap",
-});
-
-// Data / transcript face, for Anf. speech markers, probabilities, and the
-// "record" texture. A typewriter-report register rather than a dev-tool mono.
-const fragmentMono = Fragment_Mono({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-data",
   display: "swap",
 });
 
@@ -49,13 +29,13 @@ export const metadata: Metadata = {
     siteName: "Maktspråk",
     locale: "sv_SE",
     type: "website",
-    images: [{ url: "/og.png", width: 2400, height: 1260, alt: "Maktspråk" }],
+    images: [{ url: "/og.png?v=3", width: 2400, height: 1260, alt: "Maktspråk" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Maktspråk / Protokollet",
     description: DESCRIPTION,
-    images: ["/og.png"],
+    images: ["/og.png?v=3"],
   },
 };
 
@@ -67,7 +47,7 @@ export default function RootLayout({
   return (
     <html
       lang="sv"
-      className={`${redaction.variable} ${archivo.variable} ${fragmentMono.variable} h-full antialiased`}
+      className={`${schibsted.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-paper text-ink font-body">

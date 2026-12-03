@@ -1,0 +1,378 @@
+{
+ "2018/19": {
+  "votes": 676,
+  "vote_ids_shared_by_two_votes": 7,
+  "parties": [
+   "-",
+   "C",
+   "KD",
+   "L",
+   "M",
+   "MP",
+   "S",
+   "SD",
+   "V"
+  ],
+  "by_kind_and_subject": {
+   "huvud / frågan": 5,
+   "huvud / motivfrågan": 14,
+   "huvud / sakfrågan": 657
+  },
+  "listed_documents": 669,
+  "document_found_by": {
+   "designation": 7,
+   "id": 662,
+   "none": 7
+  },
+  "date_source": {
+   "document": 669,
+   "sibling": 7
+  },
+  "listed_votes_whose_system_date_is_the_vote_date": "650 of 662",
+  "designation_or_item_differs_from_document_list": 0,
+  "question_source": {
+   "none": 7,
+   "published": 39,
+   "summary": 630
+  },
+  "with_counterproposal": 660,
+  "with_counter_parties": 660,
+  "contested": 674,
+  "first_date": "2018-09-25",
+  "last_date": "2019-06-19",
+  "tied_party_positions": 0
+ },
+ "2019/20": {
+  "votes": 612,
+  "vote_ids_shared_by_two_votes": 2,
+  "parties": [
+   "-",
+   "C",
+   "KD",
+   "L",
+   "M",
+   "MP",
+   "S",
+   "SD",
+   "V"
+  ],
+  "by_kind_and_subject": {
+   "huvud / frågan": 2,
+   "huvud / motivfrågan": 4,
+   "huvud / sakfrågan": 606
+  },
+  "listed_documents": 610,
+  "document_found_by": {
+   "designation": 2,
+   "id": 608,
+   "none": 2
+  },
+  "date_source": {
+   "document": 610,
+   "sibling": 2
+  },
+  "listed_votes_whose_system_date_is_the_vote_date": "605 of 608",
+  "designation_or_item_differs_from_document_list": 0,
+  "question_source": {
+   "none": 2,
+   "published": 56,
+   "summary": 554
+  },
+  "with_counterproposal": 608,
+  "with_counter_parties": 608,
+  "contested": 611,
+  "first_date": "2019-10-02",
+  "last_date": "2020-09-08",
+  "tied_party_positions": 1
+ },
+ "2020/21": {
+  "votes": 863,
+  "vote_ids_shared_by_two_votes": 0,
+  "parties": [
+   "-",
+   "C",
+   "KD",
+   "L",
+   "M",
+   "MP",
+   "S",
+   "SD",
+   "V"
+  ],
+  "by_kind_and_subject": {
+   "huvud / frågan": 3,
+   "huvud / motivfrågan": 13,
+   "huvud / sakfrågan": 847
+  },
+  "listed_documents": 859,
+  "document_found_by": {
+   "id": 859,
+   "none": 4
+  },
+  "date_source": {
+   "document": 859,
+   "report": 4
+  },
+  "listed_votes_whose_system_date_is_the_vote_date": "798 of 859",
+  "designation_or_item_differs_from_document_list": 0,
+  "question_source": {
+   "none": 4,
+   "published": 97,
+   "summary": 762
+  },
+  "with_counterproposal": 856,
+  "with_counter_parties": 856,
+  "contested": 863,
+  "first_date": "2020-09-23",
+  "last_date": "2021-09-29",
+  "tied_party_positions": 2
+ },
+ "2021/22": {
+  "votes": 1069,
+  "vote_ids_shared_by_two_votes": 0,
+  "parties": [
+   "-",
+   "C",
+   "KD",
+   "L",
+   "M",
+   "MP",
+   "S",
+   "SD",
+   "V"
+  ],
+  "by_kind_and_subject": {
+   "huvud / frågan": 3,
+   "huvud / motivfrågan": 4,
+   "huvud / sakfrågan": 1062
+  },
+  "listed_documents": 1069,
+  "document_found_by": {
+   "id": 1069
+  },
+  "date_source": {
+   "document": 1069
+  },
+  "listed_votes_whose_system_date_is_the_vote_date": "1059 of 1069",
+  "designation_or_item_differs_from_document_list": 0,
+  "question_source": {
+   "published": 127,
+   "summary": 942
+  },
+  "with_counterproposal": 1061,
+  "with_counter_parties": 1061,
+  "contested": 1068,
+  "first_date": "2021-09-22",
+  "last_date": "2022-09-21",
+  "tied_party_positions": 0
+ },
+ "2022/23": {
+  "votes": 566,
+  "vote_ids_shared_by_two_votes": 0,
+  "parties": [
+   "-",
+   "C",
+   "KD",
+   "L",
+   "M",
+   "MP",
+   "S",
+   "SD",
+   "V"
+  ],
+  "by_kind_and_subject": {
+   "huvud / frågan": 1,
+   "huvud / motivfrågan": 7,
+   "huvud / sakfrågan": 558
+  },
+  "listed_documents": 563,
+  "document_found_by": {
+   "id": 563,
+   "none": 3
+  },
+  "date_source": {
+   "document": 563,
+   "report": 3
+  },
+  "listed_votes_whose_system_date_is_the_vote_date": "558 of 563",
+  "designation_or_item_differs_from_document_list": 0,
+  "question_source": {
+   "none": 3,
+   "published": 27,
+   "summary": 536
+  },
+  "with_counterproposal": 560,
+  "with_counter_parties": 560,
+  "contested": 565,
+  "first_date": "2022-10-17",
+  "last_date": "2023-09-13",
+  "tied_party_positions": 1
+ },
+ "2023/24": {
+  "votes": 595,
+  "vote_ids_shared_by_two_votes": 0,
+  "parties": [
+   "-",
+   "C",
+   "KD",
+   "L",
+   "M",
+   "MP",
+   "S",
+   "SD",
+   "V"
+  ],
+  "by_kind_and_subject": {
+   "huvud / frågan": 1,
+   "huvud / motivfrågan": 14,
+   "huvud / sakfrågan": 580
+  },
+  "listed_documents": 590,
+  "document_found_by": {
+   "id": 590,
+   "none": 5
+  },
+  "date_source": {
+   "document": 590,
+   "report": 5
+  },
+  "listed_votes_whose_system_date_is_the_vote_date": "582 of 590",
+  "designation_or_item_differs_from_document_list": 0,
+  "question_source": {
+   "none": 5,
+   "published": 29,
+   "summary": 561
+  },
+  "with_counterproposal": 589,
+  "with_counter_parties": 589,
+  "contested": 595,
+  "first_date": "2023-10-25",
+  "last_date": "2024-09-25",
+  "tied_party_positions": 0
+ },
+ "2024/25": {
+  "votes": 652,
+  "vote_ids_shared_by_two_votes": 0,
+  "parties": [
+   "-",
+   "C",
+   "KD",
+   "L",
+   "M",
+   "MP",
+   "S",
+   "SD",
+   "V"
+  ],
+  "by_kind_and_subject": {
+   "huvud / motivfrågan": 5,
+   "huvud / sakfrågan": 647
+  },
+  "listed_documents": 652,
+  "document_found_by": {
+   "id": 649,
+   "none": 3
+  },
+  "date_source": {
+   "document": 649,
+   "report": 3
+  },
+  "listed_votes_whose_system_date_is_the_vote_date": "649 of 649",
+  "designation_or_item_differs_from_document_list": 0,
+  "question_source": {
+   "none": 3,
+   "published": 31,
+   "summary": 618
+  },
+  "with_counterproposal": 648,
+  "with_counter_parties": 648,
+  "contested": 651,
+  "first_date": "2024-09-25",
+  "last_date": "2025-06-18",
+  "tied_party_positions": 0
+ },
+ "2025/26": {
+  "votes": 797,
+  "vote_ids_shared_by_two_votes": 0,
+  "parties": [
+   "-",
+   "C",
+   "KD",
+   "L",
+   "M",
+   "MP",
+   "S",
+   "SD",
+   "V"
+  ],
+  "by_kind_and_subject": {
+   "huvud / frågan": 3,
+   "huvud / motivfrågan": 10,
+   "huvud / sakfrågan": 784
+  },
+  "listed_documents": 790,
+  "document_found_by": {
+   "id": 789,
+   "none": 8
+  },
+  "date_source": {
+   "document": 789,
+   "report": 8
+  },
+  "listed_votes_whose_system_date_is_the_vote_date": "783 of 789",
+  "designation_or_item_differs_from_document_list": 0,
+  "question_source": {
+   "none": 8,
+   "published": 56,
+   "summary": 733
+  },
+  "with_counterproposal": 776,
+  "with_counter_parties": 776,
+  "contested": 790,
+  "first_date": "2025-09-17",
+  "last_date": "2026-08-13",
+  "tied_party_positions": 0
+ },
+ "2026/27": {
+  "votes": 16,
+  "vote_ids_shared_by_two_votes": 0,
+  "parties": [
+   "C",
+   "KD",
+   "L",
+   "M",
+   "MP",
+   "S",
+   "SD",
+   "V"
+  ],
+  "by_kind_and_subject": {
+   "huvud / frågan": 2,
+   "huvud / sakfrågan": 14
+  },
+  "listed_documents": 16,
+  "document_found_by": {
+   "id": 16
+  },
+  "date_source": {
+   "document": 16
+  },
+  "listed_votes_whose_system_date_is_the_vote_date": "16 of 16",
+  "designation_or_item_differs_from_document_list": 0,
+  "question_source": {
+   "published": 4,
+   "summary": 12
+  },
+  "with_counterproposal": 13,
+  "with_counter_parties": 13,
+  "contested": 15,
+  "first_date": "2026-10-15",
+  "last_date": "2026-11-25",
+  "tied_party_positions": 0
+ },
+ "all": {
+  "votes": 5846,
+  "party_rows": 52596,
+  "contested_counted": 5761
+ }
+}

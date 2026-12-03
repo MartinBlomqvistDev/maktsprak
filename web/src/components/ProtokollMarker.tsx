@@ -1,31 +1,26 @@
 import { partyByCode } from "@/lib/parties";
 
 interface ProtokollMarkerProps {
-  /** Speech number, mirroring the Riksdag's "Anf. N" convention. */
+  /** Section number. Kept for the call sites; not rendered. */
   n: number;
-  /** Speaker name, or a section label like "Metod" / "Resultatet". */
+  /** Section heading, or a speaker name. */
   name: string;
   /** Party code, if this marker represents an actual speaker. */
   party?: string;
 }
 
-/**
- * A transcript-marker divider styled after the Riksdag protocol's own
- * "Anf. 42 NAMN (PARTI):" convention. Used as a structural device throughout
- * the site instead of generic section headers, the record's own grammar.
- */
-export function ProtokollMarker({ n, name, party }: ProtokollMarkerProps) {
+/** A centred section heading between two rules, as in a newspaper. */
+export function ProtokollMarker({ name, party }: ProtokollMarkerProps) {
   const p = party ? partyByCode(party) : undefined;
   return (
-    <div className="flex items-center gap-3 anf-marker">
-      <span className="tabular">Anf. {n}</span>
-      <span aria-hidden="true" className="text-line-2">
-        ·
-      </span>
-      <b>{name}</b>
+    <div className="flex items-center gap-4">
+      <span className="h-px flex-1 bg-line" aria-hidden="true" />
+      <h2 className="font-display text-center text-xl leading-tight text-ink sm:text-2xl">
+        {name}
+      </h2>
       {p && (
         <span
-          className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium normal-case"
+          className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium"
           style={{
             backgroundColor: `color-mix(in srgb, var(${p.colorVar}) 16%, transparent)`,
             color: `var(${p.colorVar})`,

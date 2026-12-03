@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     siteName: "Maktspråk",
     locale: "sv_SE",
     type: "article",
-    images: [{ url: "/og.png", width: 2400, height: 1260, alt: "Maktspråk" }],
+    images: [{ url: "/og.png?v=3", width: 2400, height: 1260, alt: "Maktspråk" }],
   },
   twitter: {
     card: "summary_large_image",
     title: LLM_TITLE,
     description: LLM_DESCRIPTION,
-    images: ["/og.png"],
+    images: ["/og.png?v=3"],
   },
 };
 
@@ -38,11 +38,6 @@ const DATASET_URL =
 export default function LlmPage() {
   return (
     <main className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
-      <p className="anf-marker mb-4">
-        <span className="tabular">Prot. 2026/27:6</span>
-        <span className="text-line-2">·</span>
-        <span>Språkmodellerna i talarstolen</span>
-      </p>
       <h1 className="font-display text-4xl leading-tight tracking-tight sm:text-5xl">
         Vilket parti skriver språkmodellerna som?
       </h1>
@@ -95,12 +90,23 @@ export default function LlmPage() {
             klassificeraren har egna böjelser. Tre kontroller hanterar det.
           </p>
           <p>
-            <strong>Kalibrering.</strong> Femton procent av politikerna hölls
-            helt utanför träningen. På {STUDY_META.calibrationN}{" "}
-            partibalanserade anföranden från just de talarna träffar
-            klassificeraren rätt parti i 59,2 procent av fallen, mot 12,5 för
-            slumpen. Instrumentet mäter alltså något verkligt på text det aldrig
-            sett.
+            <strong>Kalibrering.</strong> På {STUDY_META.calibrationN}{" "}
+            partibalanserade anföranden från 84 politiker som inte finns i
+            träningen under något namn träffar klassificeraren rätt parti i 50,0
+            procent av fallen, mot 12,5 för slumpen. Instrumentet mäter alltså
+            något verkligt på text det aldrig sett.
+          </p>
+          <p className="text-sm text-ink-3">
+            <strong>Rättelse 27 november 2026.</strong> Här stod tidigare 59,2
+            procent. Urvalet jämförde namn utan titel med listan över
+            undanhållna talare. Därför kom 30 av de 480 anförandena ur själva
+            träningsdatan, och 77 till från personer som modellen tränats på
+            under en annan namnform. Det nya urvalet är draget på samma sätt
+            bland 84 politiker som inte finns i träningen under något namn.
+            Slutsatserna står sig, eftersom de bygger på avvikelsen från
+            baslinjen. Med en baslinje dragen från samma personer ligger
+            fortfarande tolv av fjorton modeller över den på M, och ingen på V
+            eller C.
           </p>
           <p>
             <strong>Baslinje.</strong> På en partibalanserad mängd verkliga

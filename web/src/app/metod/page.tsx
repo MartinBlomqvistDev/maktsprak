@@ -1,4 +1,5 @@
 import { ProtokollMarker } from "@/components/ProtokollMarker";
+import { figures } from "@/app/fraga/method-data";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -10,18 +11,13 @@ export const metadata: Metadata = {
 export default function MetodPage() {
   return (
     <main className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
-      <p className="anf-marker mb-4">
-        <span className="tabular">Prot. 2026/27:2</span>
-        <span className="text-line-2">·</span>
-        <span>Metod och validering</span>
-      </p>
       <h1 className="font-display text-4xl leading-tight tracking-tight sm:text-5xl">
-        Varför siffran sjönk från 0,78 till 0,62.
+        Varför siffran sjönk från 0,78 till 0,61.
       </h1>
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-2">
         Den högre siffran kom från en vanlig valideringsfälla. Den lägre är
-        talar-oberoende: ingen politiker i testet har en enda mening i
-        träningsdatan. Här är skillnaden, och vad den kostar i siffror.
+        talar-oberoende: ingen politiker i testet finns i träningsdatan under
+        något namn. Här är skillnaden och vad den kostar i siffror.
       </p>
 
       {/* ---------------------------------------------------------- THE LEAK */}
@@ -32,15 +28,15 @@ export default function MetodPage() {
             Att gissa parti från text är lätt att överskatta. Om samma
             politiker förekommer i både tränings- och testdata lär sig
             modellen delvis att känna igen{" "}
-            <em>enskilda personers</em> formuleringar, inte partiets
-            retorik. En vanlig radbaserad train/test-split (90/10 på
-            anföranden) gör exakt det: samma talare hamnar på båda sidor.
+            <em>enskilda personers</em> formuleringar. En vanlig radbaserad
+            train/test-split (90/10 på anföranden) gör exakt det: samma
+            talare hamnar på båda sidor.
           </p>
           <p>
             Resultatet är en siffra som ser imponerande ut men mäter fel
-            sak. Den säger egentligen: &ldquo;känner modellen igen
-            Magdalena Andersson när hon talar?&rdquo;, inte &ldquo;känner
-            modellen igen Socialdemokraternas sätt att argumentera?&rdquo;
+            sak: om modellen känner igen Magdalena Andersson när hon talar,
+            fast frågan gällde om den känner igen Socialdemokraternas sätt
+            att argumentera.
           </p>
         </div>
       </section>
@@ -50,18 +46,21 @@ export default function MetodPage() {
         <ProtokollMarker n={2} name="Lösningen" />
         <div className="mt-5 space-y-4 text-ink-2">
           <p>
-            Nuvarande validering är <strong>talar-oberoende</strong>: alla
-            unika talare listas, blandas med ett fast frö, och 15 % läggs
-            åt sidan i sin helhet innan träningen ens börjar. Ingen mening
-            som en testad politiker någonsin sagt förekommer i
+            Nuvarande validering är <strong>talar-oberoende</strong>. Före
+            träningen listades alla talarnamn, de blandades med ett fast frö
+            och 15 procent lades åt sidan. Namnen var protokollets egna, så
+            samma person kunde hamna på båda sidor under olika namnformer.
+            Testet räknas därför bara på personer som inte finns i träningen
+            under något namn, matchade mot riksdagens eget id för varje
+            talare. Ingen mening som en testad politiker sagt förekommer i
             träningsdatan.
           </p>
           <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-4">
             {[
-              ["Undanhållna talare", "146"],
-              ["Andel av talarna", "15 %"],
+              ["Personer i testet", "99"],
+              ["Anföranden i testet", "4 335"],
               ["Träningsperiod", "2015-2026"],
-              ["Anföranden i korpus", "75 148"],
+              ["Anföranden i korpusen", figures.corpus.legacy_speeches.toLocaleString("sv-SE")],
             ].map(([label, value]) => (
               <div key={label} className="bg-card px-4 py-3">
                 <dt className="label text-ink-3">
@@ -96,12 +95,25 @@ export default function MetodPage() {
               <tr className="border-b border-line">
                 <td className="py-3 pr-4">
                   <span className="font-medium text-ink">Nuvarande</span>{" "}
-                  <span className="text-ink-3">· talar-oberoende split</span>
+                  <span className="text-ink-3">· personer utanför träningen</span>
                 </td>
                 <td className="tabular py-3 pr-4 text-right text-good font-medium">
-                  0.628
+                  0.612
                 </td>
                 <td className="tabular py-3 text-right text-good font-medium">
+                  0.606
+                </td>
+              </tr>
+              <tr className="border-b border-line">
+                <td className="py-3 pr-4">
+                  <span className="text-ink-3">
+                    Talarnamn som nyckel (läckt via namnformer)
+                  </span>
+                </td>
+                <td className="tabular py-3 pr-4 text-right text-ink-3 line-through decoration-crit">
+                  0.628
+                </td>
+                <td className="tabular py-3 text-right text-ink-3 line-through decoration-crit">
                   0.619
                 </td>
               </tr>
@@ -122,9 +134,23 @@ export default function MetodPage() {
           </table>
         </div>
         <p className="mt-5 text-sm text-ink-3">
-          Slumpbaslinje för 8-vägsklassificering: 0.125. Random Forest på
-          samma korpus utan läckage landar i samma härad; 0.619 är alltså
-          en verklig, försvarbar signal, inte brus.
+          Slumpbaslinje för 8-vägsklassificering: 0.125. Mot den är 0.606 en
+          verklig signal.
+        </p>
+        <p className="mt-3 text-sm text-ink-3">
+          <strong>Rättelse 27 november 2026.</strong> Testet bestod av
+          anförandena från 15 procent av talarnamnen, så som protokollen
+          skriver dem. Där kan samma person stå på flera sätt: med titel, efter
+          ett namnbyte eller felstavad. Därför fanns 38 av de 137 personerna i
+          testet också i träningen, under en annan form av namnet. De stod för
+          23 procent av testanförandena. Räknat bara på de 99 personer som inte
+          finns i träningen under något namn är macro-F1 0,606 och
+          träffsäkerheten 0,612, mot tidigare 0,619 och 0,628. Personerna är
+          matchade mot riksdagens eget id för varje talare. Riktmärket och
+          kalibreringen i LLM-studien är omräknade på samma sätt. Modellen är
+          inte omtränad. Slutsatsen står sig: mot slumpens 0,125 är signalen
+          tydlig. På riktmärket ligger alla sex språkmodeller fortfarande över
+          KB-BERT.
         </p>
         <p className="mt-3 text-sm text-ink-3">
           En tidigare version korrigerade partiobalansen <em>två gånger</em>,
@@ -142,27 +168,32 @@ export default function MetodPage() {
         <div className="mt-5 space-y-4 text-ink-2">
           <p>
             Riksdagens protokoll är tvåspaltiga PDF:er. En naiv textextraktion
-            läser rakt över kolumnerna och blandar ihop dem, och sidhuvuden
+            läser rakt över kolumnerna och blandar ihop dem. Sidhuvuden
             (protokollnummer, datum) hamnar mitt i meningar. Parsern läser nu
-            kolumnvis, känner igen och rensar bort återkommande sidhuvuden,
-            och hanterar repliker (<code>Anf. N X (Y) replik:</code>) och
-            talare utan partibeteckning korrekt, istället för att låta
-            nästa anförande sluka det föregående.
+            kolumnvis och rensar bort återkommande sidhuvuden. Den hanterar
+            också repliker (<code>Anf. N X (Y) replik:</code>) och talare utan
+            partibeteckning, så att nästa anförande inte längre slukar det
+            föregående.
           </p>
           <p>
             Hela korpusen byggs om från källan med den fixade koden:{" "}
-            <strong>75 148</strong> anföranden ur 2 970 protokoll,
-            2002-2026. Varje protokoll Riksdagen publicerat finns sparat
-            lokalt, så korpusen är inte ett arv från tidigare körningar utan
-            något som går att återskapa: ett kommando, utan nätverk, med
-            samma resultat varje gång.
+            <strong>{figures.corpus.legacy_speeches.toLocaleString("sv-SE")}</strong> anföranden ur{" "}
+            {figures.corpus.legacy_protocols.toLocaleString("sv-SE")} protokoll, 2002-2026. Ett
+            anförande är det någon säger varje gång den får ordet i kammaren. Också en replik är ett
+            anförande. Här är allt som en talare sa i ett protokoll ihopslaget till en post: ett
+            statsråd som svarar på en interpellation och sedan replikerar två gånger har tre
+            anföranden men en post. Anförandena ligger alltså i{" "}
+            {figures.corpus.legacy_records.toLocaleString("sv-SE")} poster. Modellen tränas på
+            posterna. Varje protokoll Riksdagen publicerat finns sparat
+            lokalt, så korpusen går att återskapa: ett kommando, utan
+            nätverk, med samma resultat varje gång.
           </p>
           <p>
-            Det är inte en akademisk poäng. Radens id var länge{" "}
-            <code>protokoll_N</code> där N var en räknare över det{" "}
-            <em>parsern råkade hitta</em>, inte något som stod i dokumentet.
-            När parsern lagades ändrades vilka anföranden som hittades, alla
-            följande index sköts ett steg, och samma id kom att peka på två
+            Ett exempel på varför det spelar roll: postens id var länge{" "}
+            <code>protokoll_N</code>, där N var ett löpnummer över det{" "}
+            <em>parsern råkade hitta</em>.
+            När parsern lagades ändrades vilka anföranden som hittades. Alla
+            följande index sköts ett steg, så att samma id kom att peka på två
             olika tal. Id:t är nu{" "}
             <code>protokoll_talare_parti</code>: det står i dokumentet och
             kan inte glida.

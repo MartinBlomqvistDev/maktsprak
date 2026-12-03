@@ -16,11 +16,6 @@ export default function PartiernaPage() {
       {/* ------------------------------------------------------------ HERO */}
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-6 pb-14 pt-16 sm:pt-20">
-          <p className="anf-marker mb-6 !text-ink-3">
-            <span className="tabular">Prot. 2026/27:3</span>
-            <span className="text-line-2">·</span>
-            <span>Retoriska fingeravtryck</span>
-          </p>
           <h1 className="font-display max-w-3xl text-[2.2rem] leading-[1.1] tracking-tight sm:text-[3rem]">
             Varje parti har ett sätt att argumentera
           </h1>

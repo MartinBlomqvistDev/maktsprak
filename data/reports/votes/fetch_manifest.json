@@ -1,0 +1,5511 @@
+{
+ "2018/19": {
+  "documents_001.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2018/19",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 1,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 726892,
+   "sha256": "e38bb38221c1d11be6734a6a85aa5901c7f30be3dd21ecae7d7d17bb3dbcd100",
+   "fetched_at": "2026-11-29T19:36:02+00:00"
+  },
+  "documents_002.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2018/19",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 2,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 719487,
+   "sha256": "cc89d56a22705fc153ba85ad4aefae57200d00b866b965116f654b868361f9c6",
+   "fetched_at": "2026-11-29T19:36:03+00:00"
+  },
+  "documents_003.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2018/19",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 3,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 718776,
+   "sha256": "0aed0a01fff4b320b23e6c9fb6706f375dc2a10837edde69ef0c5a2027a4d787",
+   "fetched_at": "2026-11-29T19:36:04+00:00"
+  },
+  "documents_004.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2018/19",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 4,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 253730,
+   "sha256": "4d0b1a15bbfc84e02971fc530648f87ad37a7605112409654100e748bf41c8b5",
+   "fetched_at": "2026-11-29T19:36:05+00:00"
+  },
+  "metadata.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2018/19",
+    "valkrets": "Gotlands län",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 1067966,
+   "sha256": "e965206e75ec929c68683035ea758f924e30c83b783900fca545cdfe7bc8f10d",
+   "fetched_at": "2026-11-29T19:35:56+00:00"
+  },
+  "parties.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2018/19",
+    "gruppering": "parti",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 1633,
+   "sha256": "83fdf07f03866abe74d30edcbe17611ab4432410053953919c8448f47afd7a6c",
+   "fetched_at": "2026-11-29T19:35:49+00:00"
+  },
+  "party_C.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2018/19",
+    "parti": "C",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 118747,
+   "sha256": "c3ca94f915a21d03e3d5c9ef518dd9df7d34cfb76463aa72b64f205c31f00285",
+   "fetched_at": "2026-11-29T19:35:51+00:00"
+  },
+  "party_KD.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2018/19",
+    "parti": "KD",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 118702,
+   "sha256": "0eae5f758ac57fef61c324d58c40e73e3952454e0425c77325aeb6965ed01a28",
+   "fetched_at": "2026-11-29T19:35:51+00:00"
+  },
+  "party_L.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2018/19",
+    "parti": "L",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 118698,
+   "sha256": "001171b2e7817ac0b1df355ed3bff9ff72eb6e2c01c1075af671edfbdeba8427",
+   "fetched_at": "2026-11-29T19:35:52+00:00"
+  },
+  "party_M.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2018/19",
+    "parti": "M",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 118925,
+   "sha256": "99cf3edf21084a472f17e0dea84809d85c3d7eb1a654ff883cf57e2a4cd8f184",
+   "fetched_at": "2026-11-29T19:35:53+00:00"
+  },
+  "party_MP.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2018/19",
+    "parti": "MP",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 118702,
+   "sha256": "82d0f07faa3af5ce004880a47178e144d125ad9c260442d56580ba0186d8be49",
+   "fetched_at": "2026-11-29T19:35:53+00:00"
+  },
+  "party_S.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2018/19",
+    "parti": "S",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 119209,
+   "sha256": "910e42e659a7b02ed4a355abeac95d316dc7faa0bc614b6cd2aa3c2f576ab84f",
+   "fetched_at": "2026-11-29T19:35:54+00:00"
+  },
+  "party_SD.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2018/19",
+    "parti": "SD",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 118673,
+   "sha256": "446bcabd5bb348e45a84d967c423ebfb1a2768e9925427aace53bc68432bebc9",
+   "fetched_at": "2026-11-29T19:35:55+00:00"
+  },
+  "party_V.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2018/19",
+    "parti": "V",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 118739,
+   "sha256": "1d3976dc803dcee4fea8a2f9c47d61385f8333a9d6fef8e23f26ac5dcbe868e7",
+   "fetched_at": "2026-11-29T19:35:55+00:00"
+  },
+  "party_none.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2018/19",
+    "parti": "-",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 82217,
+   "sha256": "6c05e9222931324ebaf7dc87a110ea5897554501ad01ccf60f227f8185d8ea5a",
+   "fetched_at": "2026-11-29T19:35:50+00:00"
+  },
+  "published_H6190118-1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H6190118-1.html",
+   "params": {},
+   "bytes": 53235,
+   "sha256": "ff987ef391160bb9bd31d518c6a714c09492968a41f4203db34dd299dace1d31",
+   "fetched_at": "2026-11-29T19:41:26+00:00"
+  },
+  "published_H6190528-1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H6190528-1.html",
+   "params": {},
+   "bytes": 53307,
+   "sha256": "2d5f4cf7827169fbe94fed2d9e8de21cbfee184598d8a0ba948a695ae00dcca2",
+   "fetched_at": "2026-11-29T19:41:35+00:00"
+  },
+  "published_H6190925-1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H6190925-1.html",
+   "params": {},
+   "bytes": 52853,
+   "sha256": "d56bb0299336aca7d21dc066720ef5ed49aff3112dc00119e7797339749de927",
+   "fetched_at": "2026-11-29T19:41:22+00:00"
+  },
+  "published_H6191114-1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H6191114-1.html",
+   "params": {},
+   "bytes": 52838,
+   "sha256": "0605263ed52b4a7b56fe5137955eb1068eb0753fb7b6621466c0cb04026f264b",
+   "fetched_at": "2026-11-29T19:41:23+00:00"
+  },
+  "published_H6191214-1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H6191214-1.html",
+   "params": {},
+   "bytes": 53051,
+   "sha256": "b94f5a45462c862a1779cd27b0716185d4f1db98e37308141d749eb7203600c1",
+   "fetched_at": "2026-11-29T19:41:26+00:00"
+  },
+  "published_H619AU5p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619AU5p1.html",
+   "params": {},
+   "bytes": 54448,
+   "sha256": "a723bebdf5e73c7e41c0db2341b24548020b48da215e03bc2f500824b3a4590a",
+   "fetched_at": "2026-11-29T19:41:29+00:00"
+  },
+  "published_H619CU8p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619CU8p1.html",
+   "params": {},
+   "bytes": 54377,
+   "sha256": "c81a9532ed5f156415b153ca8e337054b83b79226f629a8ccac092e5679ece70",
+   "fetched_at": "2026-11-29T19:41:32+00:00"
+  },
+  "published_H619CU8p12.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619CU8p12.html",
+   "params": {},
+   "bytes": 54153,
+   "sha256": "6d39bac6f0254c5895c4c2e59b7540398656184b0b4ab11fb4bc611610410caf",
+   "fetched_at": "2026-11-29T19:41:31+00:00"
+  },
+  "published_H619CU8p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619CU8p2.html",
+   "params": {},
+   "bytes": 54116,
+   "sha256": "a52c7c01230bb53e6b616c6f731a76a6cce89d6632848610b9ed10717dfcff8d",
+   "fetched_at": "2026-11-29T19:41:31+00:00"
+  },
+  "published_H619CU8p21.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619CU8p21.html",
+   "params": {},
+   "bytes": 54418,
+   "sha256": "d5fc26ca5ed325cd667b3f167b287279a58b5bac3d5520ebd3997258d3fb356a",
+   "fetched_at": "2026-11-29T19:41:30+00:00"
+  },
+  "published_H619CU8p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619CU8p6.html",
+   "params": {},
+   "bytes": 54111,
+   "sha256": "2eb835e4a3e1c54765b65140aebb6d3a520afe14adafefa19400023f1f8a6a9a",
+   "fetched_at": "2026-11-29T19:41:30+00:00"
+  },
+  "published_H619FiU36p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619FiU36p1.html",
+   "params": {},
+   "bytes": 54536,
+   "sha256": "b6b82b4910a2d7753b092fe72d91b39fa96bd31c49b369649c9cc8309ff4c96f",
+   "fetched_at": "2026-11-29T19:41:35+00:00"
+  },
+  "published_H619FöU2p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619FöU2p1.html",
+   "params": {},
+   "bytes": 54297,
+   "sha256": "10ebaace3f2d306388cda0431e883cafd0cf5c19746a0f5c21a90305ec53b2e2",
+   "fetched_at": "2026-11-29T19:41:24+00:00"
+  },
+  "published_H619FöU2p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619FöU2p2.html",
+   "params": {},
+   "bytes": 54228,
+   "sha256": "5c08d056b91974eee6ae3905c6ac32b3ad512b26cbfe3ddcd4628e6e9e4d2e29",
+   "fetched_at": "2026-11-29T19:41:23+00:00"
+  },
+  "published_H619JuU19p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619JuU19p1.html",
+   "params": {},
+   "bytes": 55483,
+   "sha256": "7970e7c8f6584478f01a84902132de564bdbdd04119c437d275a9ff9a72b92e6",
+   "fetched_at": "2026-11-29T19:41:34+00:00"
+  },
+  "published_H619KU14p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619KU14p1.html",
+   "params": {},
+   "bytes": 54463,
+   "sha256": "30e2a276602ffb5bb90f8da525154bb733c994b72e998c41291247e91143f6b2",
+   "fetched_at": "2026-11-29T19:41:27+00:00"
+  },
+  "published_H619KU14p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619KU14p3.html",
+   "params": {},
+   "bytes": 54518,
+   "sha256": "0e66d7b54978fc3a8d0085f65f8ce324ad1b84487868dfac72cf9e9fef1b15df",
+   "fetched_at": "2026-11-29T19:41:27+00:00"
+  },
+  "published_H619KU15p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619KU15p1.html",
+   "params": {},
+   "bytes": 54602,
+   "sha256": "815e9db339167c18d2350bd04bf577dc8d444f9917b40ec5b859bd68bef26fb6",
+   "fetched_at": "2026-11-29T19:41:33+00:00"
+  },
+  "published_H619KU18p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619KU18p2.html",
+   "params": {},
+   "bytes": 54037,
+   "sha256": "fa1286903d88c6177b411dff2ee9175c5bcd7b1888205102ff1c3290b63f30c8",
+   "fetched_at": "2026-11-29T19:41:28+00:00"
+  },
+  "published_H619KU18p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619KU18p4.html",
+   "params": {},
+   "bytes": 54027,
+   "sha256": "5d9abbbb04889b531e3e2e644401c7b91a101f9e2e4b1e7198e0485d632f7680",
+   "fetched_at": "2026-11-29T19:41:28+00:00"
+  },
+  "published_H619KU27p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619KU27p1.html",
+   "params": {},
+   "bytes": 54500,
+   "sha256": "e3e2e24fb272603c6f1614337f1a96f86267e79485eec2f39ce0209e4a33b40e",
+   "fetched_at": "2026-11-29T19:41:40+00:00"
+  },
+  "published_H619KU27p11.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619KU27p11.html",
+   "params": {},
+   "bytes": 54600,
+   "sha256": "ff2e87cdc4ef5125f9d901590e59c510ffddb0833c58f112fbd802ef892d546b",
+   "fetched_at": "2026-11-29T19:41:40+00:00"
+  },
+  "published_H619KU27p14.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619KU27p14.html",
+   "params": {},
+   "bytes": 54257,
+   "sha256": "3e71e441f41ec270a3f5d1edc5881db1a4e9fb225c556e5ed120c775233fd209",
+   "fetched_at": "2026-11-29T19:41:39+00:00"
+  },
+  "published_H619KU27p17.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619KU27p17.html",
+   "params": {},
+   "bytes": 54149,
+   "sha256": "ba1e9492ce95f9e70db6b67f66980ed5f77ddfe5385bc82e0e877c269077c0bf",
+   "fetched_at": "2026-11-29T19:41:39+00:00"
+  },
+  "published_H619KU27p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619KU27p2.html",
+   "params": {},
+   "bytes": 54161,
+   "sha256": "94338ed0338cb13f5668034428fd3e4df2ddbf9ae715cc992f181bbc15f8b16c",
+   "fetched_at": "2026-11-29T19:41:38+00:00"
+  },
+  "published_H619KU27p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619KU27p3.html",
+   "params": {},
+   "bytes": 54364,
+   "sha256": "ec5da48380cdcb215ac935f494b98279ef700643709e269c18d1009aceefaa19",
+   "fetched_at": "2026-11-29T19:41:38+00:00"
+  },
+  "published_H619SfU13p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619SfU13p2.html",
+   "params": {},
+   "bytes": 54816,
+   "sha256": "57972a1728e8dc882f4760f0704fc0cc56a072c7952bb3f3c9945bbc40f2513c",
+   "fetched_at": "2026-11-29T19:41:33+00:00"
+  },
+  "published_H619SfU13p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619SfU13p3.html",
+   "params": {},
+   "bytes": 54614,
+   "sha256": "23515a2c69c3cfb4e8a332e46250c1df9f9c15ab17a8f62ec1a7069d577a7dbc",
+   "fetched_at": "2026-11-29T19:41:32+00:00"
+  },
+  "published_H619SfU26p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619SfU26p1.html",
+   "params": {},
+   "bytes": 54314,
+   "sha256": "3eb76d70a38cc482b6b5a19748007439833edb93606c5f202210cb5e6f4f5034",
+   "fetched_at": "2026-11-29T19:41:43+00:00"
+  },
+  "published_H619SfU26p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619SfU26p2.html",
+   "params": {},
+   "bytes": 54535,
+   "sha256": "8d455f18e3d529d7c82eaaf9e58b3a5e3d6a3aeb69c6692cd173072920bda1b6",
+   "fetched_at": "2026-11-29T19:41:43+00:00"
+  },
+  "published_H619SfU26p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619SfU26p3.html",
+   "params": {},
+   "bytes": 54314,
+   "sha256": "c80b1ec609c2dfbac0ace2b90883e7586a6d6d247fc9021f56641e60a1ccdd95",
+   "fetched_at": "2026-11-29T19:41:42+00:00"
+  },
+  "published_H619SfU26p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619SfU26p4.html",
+   "params": {},
+   "bytes": 54466,
+   "sha256": "2fbca4d4722caf6e33fcf720339f82f3e3246b9f80eee133cdf9e79d8c578ca8",
+   "fetched_at": "2026-11-29T19:41:41+00:00"
+  },
+  "published_H619SfU26p7.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619SfU26p7.html",
+   "params": {},
+   "bytes": 55150,
+   "sha256": "a080e592cc059609168448e5f402fbff2a8cb47c5205423663c50d82ed3dc62e",
+   "fetched_at": "2026-11-29T19:41:41+00:00"
+  },
+  "published_H619SkU22p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619SkU22p1.html",
+   "params": {},
+   "bytes": 54415,
+   "sha256": "b2501c9819aeb72a8ad1c6ce019edad308f2e56b050bc2b81fe3d2177d5215c3",
+   "fetched_at": "2026-11-29T19:41:37+00:00"
+  },
+  "published_H619SkU22p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619SkU22p2.html",
+   "params": {},
+   "bytes": 54518,
+   "sha256": "7ac05444899d8005929e1d512e1ea0eb071c6ee137c42f502d5d875ec249750a",
+   "fetched_at": "2026-11-29T19:41:36+00:00"
+  },
+  "published_H619TU12p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619TU12p2.html",
+   "params": {},
+   "bytes": 54245,
+   "sha256": "7acd1250ab6989de7346645d7cebf722bc0b54a81e72950f963c8036fe0ebf7f",
+   "fetched_at": "2026-11-29T19:41:36+00:00"
+  },
+  "published_H619UFöU1p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619UFöU1p1.html",
+   "params": {},
+   "bytes": 54203,
+   "sha256": "fc8570d6576de57433e4bba904fd6525e4f8ecd0c716fd62167c3cfceb200fc6",
+   "fetched_at": "2026-11-29T19:41:25+00:00"
+  },
+  "published_H619UFöU1p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619UFöU1p2.html",
+   "params": {},
+   "bytes": 54220,
+   "sha256": "d03b3aaddb1ec508df10a057d3b9fdedd07ea58296d7842fe25a89aafa9f66de",
+   "fetched_at": "2026-11-29T19:41:24+00:00"
+  },
+  "published_H619UbU17p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H619UbU17p2.html",
+   "params": {},
+   "bytes": 54377,
+   "sha256": "a19c93f4eb1119415f8406415e507f25bb347a54525f00c9321f6c7b8e8fd23b",
+   "fetched_at": "2026-11-29T19:41:44+00:00"
+  },
+  "split_057BAEE0-23CE-4434-8AFE-4195A25F969B.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2018/19",
+    "bet": "NU9",
+    "punkt": "2",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 556563,
+   "sha256": "365a742d080df4c1a940806935489033a25933cd6f3b6eee9f18b9aba6e09e25",
+   "fetched_at": "2026-11-29T19:35:57+00:00"
+  },
+  "split_359C4CDE-0F14-4D23-87B0-39CD964186DE.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2018/19",
+    "bet": "SkU18",
+    "punkt": "1",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 558922,
+   "sha256": "6e2e5b870e8b561c00adc23de1e5c548eaccf31f67f5d8eec087e82f16e10ac1",
+   "fetched_at": "2026-11-29T19:35:57+00:00"
+  },
+  "split_5984F5C3-71B4-4711-87C7-167DCEAD366E.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2018/19",
+    "bet": "SkU20",
+    "punkt": "1",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 558963,
+   "sha256": "a7fabeab2cadda9c8ff15b5d8aff0efed835bab9db3349cc54eccc3dd2c40b1f",
+   "fetched_at": "2026-11-29T19:35:58+00:00"
+  },
+  "split_C0BFA46D-F4EF-45B0-A4B2-67FD2779D334.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2018/19",
+    "bet": "FiU26",
+    "punkt": "1",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 559971,
+   "sha256": "05639edf8a283eaf74aba9371ccefe08294e4b1b55129d7ca4b6534a86fe85a7",
+   "fetched_at": "2026-11-29T19:35:59+00:00"
+  },
+  "split_C9F0E47D-FFD5-4B00-B0B2-99F16D107133.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2018/19",
+    "bet": "AU6",
+    "punkt": "3",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 556096,
+   "sha256": "eb24d7f6b73369ace2e087fbe5a0e7a8a868968db3be64ba56fd19cac0d6667e",
+   "fetched_at": "2026-11-29T19:36:00+00:00"
+  },
+  "split_E3E46ADA-B0C1-4756-A045-504DA264E3C2.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2018/19",
+    "bet": "TU7",
+    "punkt": "7",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 556351,
+   "sha256": "1a7d012a2058bb1d0cdad4bf14b26e91f6de1d9df5c2798be9fad90cda3c5ca2",
+   "fetched_at": "2026-11-29T19:36:00+00:00"
+  },
+  "split_FBBA8051-2B99-491C-9CDB-6ABC07A03F1D.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2018/19",
+    "bet": "NU8",
+    "punkt": "3",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 556743,
+   "sha256": "c46feb9bd508787a40681686a1ceecf5278b9c7debeffbc6e647b94e7826da5d",
+   "fetched_at": "2026-11-29T19:36:01+00:00"
+  },
+  "totals.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2018/19",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 122180,
+   "sha256": "09d46573a267fe60a2785404f874e8d5ea4b12f057259efc4a3a0404a291d256",
+   "fetched_at": "2026-11-29T19:35:49+00:00"
+  },
+  "vote_057BAEE0-23CE-4434-8AFE-4195A25F969B.json.gz": {
+   "url": "https://data.riksdagen.se/votering/057BAEE0-23CE-4434-8AFE-4195A25F969B/json",
+   "params": {},
+   "bytes": 570198,
+   "sha256": "4eb9dcddb2637f4919c7ada1d816aa6e9b1af9f06c98379bfc2eb02c6c8c8eef",
+   "fetched_at": "2026-11-29T19:36:06+00:00"
+  },
+  "vote_359C4CDE-0F14-4D23-87B0-39CD964186DE.json.gz": {
+   "url": "https://data.riksdagen.se/votering/359C4CDE-0F14-4D23-87B0-39CD964186DE/json",
+   "params": {},
+   "bytes": 572567,
+   "sha256": "aa958374d03bbe4778c4195e07ec9f015497f95dc3e07227836a915a1e05fe61",
+   "fetched_at": "2026-11-29T19:36:07+00:00"
+  },
+  "vote_5984F5C3-71B4-4711-87C7-167DCEAD366E.json.gz": {
+   "url": "https://data.riksdagen.se/votering/5984F5C3-71B4-4711-87C7-167DCEAD366E/json",
+   "params": {},
+   "bytes": 572574,
+   "sha256": "8f468c92b0803272b757929438993b23f0846ed1e0ed24ab20735c601d42be6d",
+   "fetched_at": "2026-11-29T19:36:08+00:00"
+  },
+  "vote_C0BFA46D-F4EF-45B0-A4B2-67FD2779D334.json.gz": {
+   "url": "https://data.riksdagen.se/votering/C0BFA46D-F4EF-45B0-A4B2-67FD2779D334/json",
+   "params": {},
+   "bytes": 573565,
+   "sha256": "8ba2fba3e6068c3505af21934e25f01cf5127f6afdb3b461e7d7f165677a52d1",
+   "fetched_at": "2026-11-29T19:36:09+00:00"
+  },
+  "vote_C9F0E47D-FFD5-4B00-B0B2-99F16D107133.json.gz": {
+   "url": "https://data.riksdagen.se/votering/C9F0E47D-FFD5-4B00-B0B2-99F16D107133/json",
+   "params": {},
+   "bytes": 569730,
+   "sha256": "18d4d4530d108672d93cc2768c126c56b6af2d2c0d3b9ad3953de25ec24f0b9f",
+   "fetched_at": "2026-11-29T19:36:10+00:00"
+  },
+  "vote_E3E46ADA-B0C1-4756-A045-504DA264E3C2.json.gz": {
+   "url": "https://data.riksdagen.se/votering/E3E46ADA-B0C1-4756-A045-504DA264E3C2/json",
+   "params": {},
+   "bytes": 569924,
+   "sha256": "b8767161a599deafe1af1f926f5c9f3c89a0ea7fd4e8ce2eda51ec8596bac081",
+   "fetched_at": "2026-11-29T19:36:11+00:00"
+  },
+  "vote_FBBA8051-2B99-491C-9CDB-6ABC07A03F1D.json.gz": {
+   "url": "https://data.riksdagen.se/votering/FBBA8051-2B99-491C-9CDB-6ABC07A03F1D/json",
+   "params": {},
+   "bytes": 570335,
+   "sha256": "9fa5054e15ecb8f2d38682e726a61761692c5790667b2eed58be940391b3576c",
+   "fetched_at": "2026-11-29T19:36:13+00:00"
+  }
+ },
+ "2019/20": {
+  "documents_001.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2019/20",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 1,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 728640,
+   "sha256": "fd67a00fc88fba9f74a66dc6fe160fede177ea91ea930fbc4b1e35a0b2da249a",
+   "fetched_at": "2026-11-29T19:36:23+00:00"
+  },
+  "documents_002.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2019/20",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 2,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 719166,
+   "sha256": "a7360364c561e5ab656f7afdb6f0ca9a52f7038725a8fbb3d02f09edc85aae28",
+   "fetched_at": "2026-11-29T19:36:24+00:00"
+  },
+  "documents_003.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2019/20",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 3,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 735289,
+   "sha256": "d42aab291328d5240181ed4c0cb4c5faeffbeae225c138e0067985a70e11bd7d",
+   "fetched_at": "2026-11-29T19:36:25+00:00"
+  },
+  "documents_004.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2019/20",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 4,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 38650,
+   "sha256": "fc5c9cc421c3676e07fd7657cc54d3a7562695bb996275dcf2d12aed2da5f2b9",
+   "fetched_at": "2026-11-29T19:36:25+00:00"
+  },
+  "metadata.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2019/20",
+    "valkrets": "Gotlands län",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 972771,
+   "sha256": "cdf8cb60b4fadcdc47c5656707af6290958aa9de31fb384c9045dac992911681",
+   "fetched_at": "2026-11-29T19:36:21+00:00"
+  },
+  "parties.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2019/20",
+    "gruppering": "parti",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 1632,
+   "sha256": "2631c1839d091414767370c5470a1355ae97fc7033f9f0987433448ea07b622d",
+   "fetched_at": "2026-11-29T19:36:14+00:00"
+  },
+  "party_C.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2019/20",
+    "parti": "C",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 108272,
+   "sha256": "9f1c7411019c339137be521e0545e615c526651cae280830dec6f343b28ae35b",
+   "fetched_at": "2026-11-29T19:36:16+00:00"
+  },
+  "party_KD.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2019/20",
+    "parti": "KD",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 108278,
+   "sha256": "305ad2802523cef70fcbb8701f9331579b82f29c73b3caa75c9b93338fd651b2",
+   "fetched_at": "2026-11-29T19:36:16+00:00"
+  },
+  "party_L.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2019/20",
+    "parti": "L",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 108270,
+   "sha256": "523cf7c2d73e794389b457899238b3a5414ce29e6d5c533b4b16c9725957af65",
+   "fetched_at": "2026-11-29T19:36:17+00:00"
+  },
+  "party_M.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2019/20",
+    "parti": "M",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 108719,
+   "sha256": "0dd19e2c16d07d49f94e4a65d3f19ec4fe551a0f5c8ecc47c17f86f1850a9b91",
+   "fetched_at": "2026-11-29T19:36:17+00:00"
+  },
+  "party_MP.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2019/20",
+    "parti": "MP",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 108218,
+   "sha256": "a7e04c96ab93bf256ae748f0083aef1fcc17312a3cf27ba80a40be49c5537c81",
+   "fetched_at": "2026-11-29T19:36:18+00:00"
+  },
+  "party_S.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2019/20",
+    "parti": "S",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 108818,
+   "sha256": "7aa7551af32448d514920722d691b485dbb2cd674f9a3fbf448f7d2700db031b",
+   "fetched_at": "2026-11-29T19:36:19+00:00"
+  },
+  "party_SD.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2019/20",
+    "parti": "SD",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 108681,
+   "sha256": "79b02009bde46275fb172fca656f89d2bf8b0830b567aed29474ce04b1e39ed3",
+   "fetched_at": "2026-11-29T19:36:19+00:00"
+  },
+  "party_V.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2019/20",
+    "parti": "V",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 108285,
+   "sha256": "c8831e12dfcf5a59fd9f255de5bc6cdefd194bf1ebb8bb79f1da326959fa91f3",
+   "fetched_at": "2026-11-29T19:36:20+00:00"
+  },
+  "party_none.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2019/20",
+    "parti": "-",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 107202,
+   "sha256": "805713637753462825385328a73c098bccf081901e9bae5cc50d9cebc2a834b8",
+   "fetched_at": "2026-11-29T19:36:15+00:00"
+  },
+  "published_H7190115-1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H7190115-1.html",
+   "params": {},
+   "bytes": 52990,
+   "sha256": "e9ace2f084f85b1627af8d958bf425e18920348e855ebe9e91dfaa09e4d7d6e1",
+   "fetched_at": "2026-11-29T19:41:46+00:00"
+  },
+  "published_H7191115-1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H7191115-1.html",
+   "params": {},
+   "bytes": 53427,
+   "sha256": "e42698e3f72cda405032546bf3dbc41590c86d6b5a0c4b8982d3b436e1484c91",
+   "fetched_at": "2026-11-29T19:41:44+00:00"
+  },
+  "published_H719AU11p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719AU11p1.html",
+   "params": {},
+   "bytes": 57048,
+   "sha256": "ea7cec699a60ebd5d6772bb2a3b630691e7ae617813fc6024b2c415ef6ef4664",
+   "fetched_at": "2026-11-29T19:41:53+00:00"
+  },
+  "published_H719AU12p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719AU12p1.html",
+   "params": {},
+   "bytes": 57028,
+   "sha256": "a1f2ce3239cb5057c048ed655ecaa6e6248a622fccbde24b59bcbd36df69f94e",
+   "fetched_at": "2026-11-29T19:41:56+00:00"
+  },
+  "published_H719AU12p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719AU12p2.html",
+   "params": {},
+   "bytes": 57034,
+   "sha256": "8ebd8dc0319f5ad2d01245e90f7c0cb8f8d9fecef6fbcd4e591edc910bb1e422",
+   "fetched_at": "2026-11-29T19:41:55+00:00"
+  },
+  "published_H719CU25p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719CU25p1.html",
+   "params": {},
+   "bytes": 57054,
+   "sha256": "92b823f5ab4d771ebd152d95c5c061cc3094833416144bc1743963bbae9e044b",
+   "fetched_at": "2026-11-29T19:42:14+00:00"
+  },
+  "published_H719CU9p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719CU9p1.html",
+   "params": {},
+   "bytes": 54365,
+   "sha256": "e40f33561a8f7a47855f2a60b5c989f02fe41582a4a9a9d0e26c3996cb21a2af",
+   "fetched_at": "2026-11-29T19:41:48+00:00"
+  },
+  "published_H719CU9p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719CU9p2.html",
+   "params": {},
+   "bytes": 54273,
+   "sha256": "c5e95d0cdeed8249c5caa357c86ff740587ea09d2a5aa8e032303611303cd983",
+   "fetched_at": "2026-11-29T19:41:47+00:00"
+  },
+  "published_H719CU9p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719CU9p3.html",
+   "params": {},
+   "bytes": 54283,
+   "sha256": "256f43e1cb94c994b1ed7ef55b820acf3d53089dad15dc6723b1dd63f20c1a9f",
+   "fetched_at": "2026-11-29T19:41:47+00:00"
+  },
+  "published_H719FiU55p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719FiU55p1.html",
+   "params": {},
+   "bytes": 57038,
+   "sha256": "8762d1976e5ce13f19953becedf1ef5fb7fc32342bbdf1fb34578f19e1838ca2",
+   "fetched_at": "2026-11-29T19:41:51+00:00"
+  },
+  "published_H719FiU57p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719FiU57p1.html",
+   "params": {},
+   "bytes": 56979,
+   "sha256": "9e2964fc7a8a308caf488663ed9b440d90f9c4f17d477437dca0e1a944f22a8d",
+   "fetched_at": "2026-11-29T19:42:14+00:00"
+  },
+  "published_H719FiU59p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719FiU59p1.html",
+   "params": {},
+   "bytes": 57229,
+   "sha256": "bb62167ce030afca570322850f2f0aef5a142fd6b68962364b94da67d4a38793",
+   "fetched_at": "2026-11-29T19:41:56+00:00"
+  },
+  "published_H719FiU60p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719FiU60p1.html",
+   "params": {},
+   "bytes": 57139,
+   "sha256": "bc296950e977959fda18d1484edf9a5e41d8ae162dd562e7da131e8871f6d597",
+   "fetched_at": "2026-11-29T19:42:05+00:00"
+  },
+  "published_H719FiU61p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719FiU61p1.html",
+   "params": {},
+   "bytes": 57146,
+   "sha256": "fda92c83151b006c9c5f46e45a493af68478dcbc7a68a4f22dd4b5ce39fa9555",
+   "fetched_at": "2026-11-29T19:42:15+00:00"
+  },
+  "published_H719FiU62p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719FiU62p1.html",
+   "params": {},
+   "bytes": 57134,
+   "sha256": "5f15f166390a2df01986df7399334e339de35ff0d6b0682ae79f317744be5fbf",
+   "fetched_at": "2026-11-29T19:42:16+00:00"
+  },
+  "published_H719FöU4p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719FöU4p1.html",
+   "params": {},
+   "bytes": 56974,
+   "sha256": "7688ce7d4d4ba12766a9bda0e041f96c0c66b924dab44aec141502c376d6e794",
+   "fetched_at": "2026-11-29T19:42:07+00:00"
+  },
+  "published_H719FöU4p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719FöU4p2.html",
+   "params": {},
+   "bytes": 57006,
+   "sha256": "1fe827b0c733f85c8a1a74d5226499f05402be16e6f86b77a019702e01b5831d",
+   "fetched_at": "2026-11-29T19:42:07+00:00"
+  },
+  "published_H719JuU35p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719JuU35p1.html",
+   "params": {},
+   "bytes": 56969,
+   "sha256": "4f34b6200e34ae4bc6291a6decb58c8f050dabbf2e705dd7ec19b44c7ec6dec9",
+   "fetched_at": "2026-11-29T19:42:10+00:00"
+  },
+  "published_H719JuU35p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719JuU35p2.html",
+   "params": {},
+   "bytes": 56984,
+   "sha256": "f1d18e57afb0f6021c7ff120c4c5aad1372a6124eca81cf66bae79354ede5a77",
+   "fetched_at": "2026-11-29T19:42:09+00:00"
+  },
+  "published_H719JuU35p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719JuU35p3.html",
+   "params": {},
+   "bytes": 56998,
+   "sha256": "8acce9446cf4943258492b51e11eaf1a2b3afdce5f850e2230cf19645a9ae752",
+   "fetched_at": "2026-11-29T19:42:09+00:00"
+  },
+  "published_H719JuU35p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719JuU35p4.html",
+   "params": {},
+   "bytes": 56970,
+   "sha256": "43f34da3b952d454818a68da432d665c7a3ce027883a4817a46a301ddc209b4f",
+   "fetched_at": "2026-11-29T19:42:08+00:00"
+  },
+  "published_H719KU24p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719KU24p1.html",
+   "params": {},
+   "bytes": 57076,
+   "sha256": "95be6ecc63db7fef004713ec59c0117f40dcb4c872290fe3030afc6816a3c23e",
+   "fetched_at": "2026-11-29T19:41:54+00:00"
+  },
+  "published_H719NU16p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719NU16p4.html",
+   "params": {},
+   "bytes": 57000,
+   "sha256": "a37cadc360bac22949a4f8269ff862df458d17b5b2d79c10cd34267b48e30a18",
+   "fetched_at": "2026-11-29T19:41:59+00:00"
+  },
+  "published_H719NU16p5.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719NU16p5.html",
+   "params": {},
+   "bytes": 57028,
+   "sha256": "6a08d5ac4e588166372352aabe43124818f0f96dbb49e61766e09f524602b250",
+   "fetched_at": "2026-11-29T19:41:59+00:00"
+  },
+  "published_H719NU16p7.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719NU16p7.html",
+   "params": {},
+   "bytes": 57027,
+   "sha256": "dbfbaa421cb1139f24d0243eee407aa9acb2826bd92c282c7aec708eac3e5ac5",
+   "fetched_at": "2026-11-29T19:41:58+00:00"
+  },
+  "published_H719NU16p8.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719NU16p8.html",
+   "params": {},
+   "bytes": 57015,
+   "sha256": "a61e50b1810e8a94926f522b4c344d32eb0881e083cc818bcdc707a7ac3bf1c1",
+   "fetched_at": "2026-11-29T19:41:58+00:00"
+  },
+  "published_H719NU16p9.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719NU16p9.html",
+   "params": {},
+   "bytes": 57099,
+   "sha256": "23a19d8dbda0a285b44ae85e2d38b97e0c82d73faa8cd55d8e955c07c3d7114b",
+   "fetched_at": "2026-11-29T19:41:57+00:00"
+  },
+  "published_H719NU9p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719NU9p2.html",
+   "params": {},
+   "bytes": 54575,
+   "sha256": "46186ad7d5e2d163f2ce64853f7cf18b016859ddc26e92a235a655ba5d423dc9",
+   "fetched_at": "2026-11-29T19:41:48+00:00"
+  },
+  "published_H719SfU15p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719SfU15p1.html",
+   "params": {},
+   "bytes": 54222,
+   "sha256": "a33295ccf9916b20256690a4a96fca2c3127cf86a37e028a450473618312d479",
+   "fetched_at": "2026-11-29T19:41:50+00:00"
+  },
+  "published_H719SfU15p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719SfU15p3.html",
+   "params": {},
+   "bytes": 54383,
+   "sha256": "dd1348f51fe48ec8e75741bf565e922d11e6c3f38f26dab5f7155dd313d7fe1b",
+   "fetched_at": "2026-11-29T19:41:49+00:00"
+  },
+  "published_H719SfU15p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719SfU15p4.html",
+   "params": {},
+   "bytes": 54648,
+   "sha256": "329021f2f8ab5a65a21c4b58d7ecf7def3b23a7e5116c76ca2d3547321652b77",
+   "fetched_at": "2026-11-29T19:41:49+00:00"
+  },
+  "published_H719SkU14p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719SkU14p2.html",
+   "params": {},
+   "bytes": 57047,
+   "sha256": "9e8a172904ab9a7e099bb091178cbf830aab18493d807fcb7ba24b5100612269",
+   "fetched_at": "2026-11-29T19:42:05+00:00"
+  },
+  "published_H719SoU11p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719SoU11p1.html",
+   "params": {},
+   "bytes": 56965,
+   "sha256": "426ff643b7ce02edc937b56ee4c47596d6a2723b11a208c3fc753c44ed742c4a",
+   "fetched_at": "2026-11-29T19:42:02+00:00"
+  },
+  "published_H719SoU11p14.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719SoU11p14.html",
+   "params": {},
+   "bytes": 56879,
+   "sha256": "fad995614ed97bb8c21847081ec85770193713f275fb9da9c81a411620617899",
+   "fetched_at": "2026-11-29T19:42:02+00:00"
+  },
+  "published_H719SoU11p22.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719SoU11p22.html",
+   "params": {},
+   "bytes": 56880,
+   "sha256": "53202f909ecc55d91cfff9130483b27f86c08cb9d36ca7b640dfcffd3e974233",
+   "fetched_at": "2026-11-29T19:42:01+00:00"
+  },
+  "published_H719SoU11p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719SoU11p6.html",
+   "params": {},
+   "bytes": 56902,
+   "sha256": "6afc5b6429479010bd0cddfea461f1fb4d1b883d70b7e48e8df790d586a7bd31",
+   "fetched_at": "2026-11-29T19:42:01+00:00"
+  },
+  "published_H719SoU11p8.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719SoU11p8.html",
+   "params": {},
+   "bytes": 56877,
+   "sha256": "da2cdfb8f94ebe8acd85583b970a193d45b6f5b095d8ff4066ea00739ff47fca",
+   "fetched_at": "2026-11-29T19:42:00+00:00"
+  },
+  "published_H719SoU12p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719SoU12p1.html",
+   "params": {},
+   "bytes": 57039,
+   "sha256": "4964c055b8822067d1b04109fdd9bdf68e9ccb98ae10abe492c1c88fe32abbfb",
+   "fetched_at": "2026-11-29T19:42:13+00:00"
+  },
+  "published_H719SoU12p11.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719SoU12p11.html",
+   "params": {},
+   "bytes": 56987,
+   "sha256": "47a4f2c67f4ed22fa569361524cb62762fd10f59055632581cc8127a30f37fab",
+   "fetched_at": "2026-11-29T19:42:13+00:00"
+  },
+  "published_H719SoU12p12.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719SoU12p12.html",
+   "params": {},
+   "bytes": 57041,
+   "sha256": "bdb3db9c7955c563b93c4c84d2e9ffe034744ca85e17d3d5ede7cb26eb7115a7",
+   "fetched_at": "2026-11-29T19:42:12+00:00"
+  },
+  "published_H719SoU12p13.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719SoU12p13.html",
+   "params": {},
+   "bytes": 56949,
+   "sha256": "876783b77954162e1b3e12e68b2831b691f6b427f2d761124712ae4da560234d",
+   "fetched_at": "2026-11-29T19:42:11+00:00"
+  },
+  "published_H719SoU12p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719SoU12p3.html",
+   "params": {},
+   "bytes": 56992,
+   "sha256": "b5c0d40e9ffff239800f2b3372fe5437364c1018f7f4259215467df60498abd6",
+   "fetched_at": "2026-11-29T19:42:11+00:00"
+  },
+  "published_H719SoU12p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719SoU12p6.html",
+   "params": {},
+   "bytes": 56982,
+   "sha256": "d27c67020c11f64224f1de7959382e10de03f74d1560231c825d3deae439867c",
+   "fetched_at": "2026-11-29T19:42:10+00:00"
+  },
+  "published_H719SoU16p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719SoU16p2.html",
+   "params": {},
+   "bytes": 57005,
+   "sha256": "696ef6604da80f46464aca01d11b2858250ede7be9f807b287308a46a6b0613d",
+   "fetched_at": "2026-11-29T19:42:06+00:00"
+  },
+  "published_H719SoU16p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719SoU16p3.html",
+   "params": {},
+   "bytes": 57005,
+   "sha256": "cbd37ca203b0eee4923106ecfcb7d51f372f77946551faecdd9d2f2d1e23b759",
+   "fetched_at": "2026-11-29T19:42:06+00:00"
+  },
+  "published_H719SoU20p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719SoU20p1.html",
+   "params": {},
+   "bytes": 56962,
+   "sha256": "f7352b9f7c6cc43495f42a7f584eac9267b988704e36ce2750118ea51ba86975",
+   "fetched_at": "2026-11-29T19:41:52+00:00"
+  },
+  "published_H719SoU20p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719SoU20p2.html",
+   "params": {},
+   "bytes": 56969,
+   "sha256": "84bbaeffd4e7dc6e0d188337573aa013c70a5c5c29cb8df5703213768bed1827",
+   "fetched_at": "2026-11-29T19:41:52+00:00"
+  },
+  "published_H719SoU20p5.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719SoU20p5.html",
+   "params": {},
+   "bytes": 56953,
+   "sha256": "718aa594891e700a22a25a7da2874428797c65ac157dbd85a9750bc10685c048",
+   "fetched_at": "2026-11-29T19:41:53+00:00"
+  },
+  "published_H719UFöU1p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719UFöU1p1.html",
+   "params": {},
+   "bytes": 54505,
+   "sha256": "b84e4f0387b1f60f5339735f35f0eaa64317b7d585d7a40f8b71996cbac9a118",
+   "fetched_at": "2026-11-29T19:41:45+00:00"
+  },
+  "published_H719UU17p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719UU17p2.html",
+   "params": {},
+   "bytes": 57015,
+   "sha256": "acf91d041d086f461ad933a6c1cde0248fe5cd5db68cbae3aa87e423c09f2aee",
+   "fetched_at": "2026-11-29T19:42:04+00:00"
+  },
+  "published_H719UU17p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719UU17p3.html",
+   "params": {},
+   "bytes": 56995,
+   "sha256": "7e08def3fc139440c04d5fce47242f0052b6581f5517de542c5cf91005a56724",
+   "fetched_at": "2026-11-29T19:42:03+00:00"
+  },
+  "published_H719UU17p5.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719UU17p5.html",
+   "params": {},
+   "bytes": 57028,
+   "sha256": "fe535e4223a5a6fb9d7de6e2272423e8202932b60fc57470899564b10f570643",
+   "fetched_at": "2026-11-29T19:42:03+00:00"
+  },
+  "published_H719UU3p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719UU3p1.html",
+   "params": {},
+   "bytes": 54651,
+   "sha256": "9794cbb0692b0d96c1a36cb280c955e849669a85cf5332b1c31fc21a8489eefa",
+   "fetched_at": "2026-11-29T19:41:45+00:00"
+  },
+  "published_H719UU5p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719UU5p2.html",
+   "params": {},
+   "bytes": 57672,
+   "sha256": "614ee19ac52b2ee46265bf4f214ba241bd1ae65e83a4fc52b6763f3a42ceb986",
+   "fetched_at": "2026-11-29T19:41:50+00:00"
+  },
+  "published_H719UU7p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719UU7p2.html",
+   "params": {},
+   "bytes": 56916,
+   "sha256": "5c8a0be4c27dfecd70ed5da01437621be24091707d93a1d35e35bdead3838862",
+   "fetched_at": "2026-11-29T19:41:55+00:00"
+  },
+  "published_H719UbU21p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H719UbU21p2.html",
+   "params": {},
+   "bytes": 57042,
+   "sha256": "bd7f10e968c547f4cd1aa96bbc97eaf17c12e732d1c973d832b1afbc131d8501",
+   "fetched_at": "2026-11-29T19:42:16+00:00"
+  },
+  "split_8EE42437-32AB-442A-8B09-831ED544C383.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2019/20",
+    "bet": "MJU8",
+    "punkt": "1",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 558129,
+   "sha256": "b2f0d646823d392dfdda2494d58ae2eb266d3baa0f011f5cc4b094fb308e9bfb",
+   "fetched_at": "2026-11-29T19:36:22+00:00"
+  },
+  "split_BCAFC376-A956-43EB-AB32-CF5C84654A73.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2019/20",
+    "bet": "NU13",
+    "punkt": "4",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 562610,
+   "sha256": "183cc52370fec80f5af87a110d82be28e14a878863d125c7f8237e9972682375",
+   "fetched_at": "2026-11-29T19:36:22+00:00"
+  },
+  "totals.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2019/20",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 111155,
+   "sha256": "95898129d4e126b18bad6cb135defb5c43b9b891e68e8d8bbb2c182165273c59",
+   "fetched_at": "2026-11-29T19:36:14+00:00"
+  },
+  "vote_8EE42437-32AB-442A-8B09-831ED544C383.json.gz": {
+   "url": "https://data.riksdagen.se/votering/8EE42437-32AB-442A-8B09-831ED544C383/json",
+   "params": {},
+   "bytes": 571714,
+   "sha256": "466f6d99fadf505bf15e13ba92d3a6fdbab1e7e1ec4f10c76650a587c0a18d84",
+   "fetched_at": "2026-11-29T19:36:27+00:00"
+  },
+  "vote_BCAFC376-A956-43EB-AB32-CF5C84654A73.json.gz": {
+   "url": "https://data.riksdagen.se/votering/BCAFC376-A956-43EB-AB32-CF5C84654A73/json",
+   "params": {},
+   "bytes": 576211,
+   "sha256": "8ccb67cfcb238ff6d9fadd54b90c5e8ec1c3f49b6d356d5392909dde0f48714a",
+   "fetched_at": "2026-11-29T19:36:28+00:00"
+  }
+ },
+ "2020/21": {
+  "documents_001.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2020/21",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 1,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 741201,
+   "sha256": "806d6f8b48909a8c4ba722a3b42a3f31610994c73f62d090896c149096ba438d",
+   "fetched_at": "2026-11-29T19:31:47+00:00"
+  },
+  "documents_002.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2020/21",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 2,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 724605,
+   "sha256": "f14b18d935614ae084c6d46c4274fad22133847f46df6269f93a985dda39e200",
+   "fetched_at": "2026-11-29T19:31:48+00:00"
+  },
+  "documents_003.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2020/21",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 3,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 726622,
+   "sha256": "af8b78ce71071f2e6e0eb6d4bc5c59bb295245e0e440ba617823e551e661a884",
+   "fetched_at": "2026-11-29T19:31:49+00:00"
+  },
+  "documents_004.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2020/21",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 4,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 738648,
+   "sha256": "b5f616d1c55e4bce6a5e2cf35a3e12497ff5cdf7662565626a70e952625bff08",
+   "fetched_at": "2026-11-29T19:31:50+00:00"
+  },
+  "documents_005.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2020/21",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 5,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 214110,
+   "sha256": "3e0fa8c21dbebf672916fe9668b6766e319864fa07efa2cd5d88bd1a490bc938",
+   "fetched_at": "2026-11-29T19:31:50+00:00"
+  },
+  "metadata.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2020/21",
+    "valkrets": "Gotlands län",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 1376914,
+   "sha256": "46b1e73d18762341f048764d88c42eb61784aa724f57763b7db43f440a20e04b",
+   "fetched_at": "2026-11-29T19:31:46+00:00"
+  },
+  "parties.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2020/21",
+    "gruppering": "parti",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 1634,
+   "sha256": "1f671ecc39759c283d34961f231a7fd20fa6db464076e89ea46a0e140ea26582",
+   "fetched_at": "2026-11-29T19:31:39+00:00"
+  },
+  "party_C.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2020/21",
+    "parti": "C",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 153081,
+   "sha256": "1cfda6e014d1865ede8f845c2eb0e7e8bad0964cf6a86ac86efd8099a78f39ac",
+   "fetched_at": "2026-11-29T19:31:40+00:00"
+  },
+  "party_KD.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2020/21",
+    "parti": "KD",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 153070,
+   "sha256": "46e3efc6ab715263a81f87fcb912e132a3896f45fdc3db2d6507d63b3e446246",
+   "fetched_at": "2026-11-29T19:31:41+00:00"
+  },
+  "party_L.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2020/21",
+    "parti": "L",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 153080,
+   "sha256": "9fbb62174787898d005572da5669684667fedea839911179d82b9d3ed7fcfd62",
+   "fetched_at": "2026-11-29T19:31:42+00:00"
+  },
+  "party_M.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2020/21",
+    "parti": "M",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 153932,
+   "sha256": "85aa1132823b71be6cf5176349db23eb79c0b283c05c5b232dc038243a090afc",
+   "fetched_at": "2026-11-29T19:31:42+00:00"
+  },
+  "party_MP.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2020/21",
+    "parti": "MP",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 153070,
+   "sha256": "1786c277813f851cdd3cd215424c5b648e4043a5820c5ea63f397cbd0c9bb9ab",
+   "fetched_at": "2026-11-29T19:31:43+00:00"
+  },
+  "party_S.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2020/21",
+    "parti": "S",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 153945,
+   "sha256": "a6048ee1ece8c330f9f6ce5ae750cd16f28f7d4d0e788255fcd905e520d95329",
+   "fetched_at": "2026-11-29T19:31:44+00:00"
+  },
+  "party_SD.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2020/21",
+    "parti": "SD",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 153924,
+   "sha256": "14dcaaaf77f913847024c8a75f89bb020943dd3aff19241abbf152e97dd79c4f",
+   "fetched_at": "2026-11-29T19:31:44+00:00"
+  },
+  "party_V.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2020/21",
+    "parti": "V",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 153073,
+   "sha256": "b93b9c657f2a829b7c3e95ce5b47d54e9cba199e7113b58b9c887d0a682b7a9f",
+   "fetched_at": "2026-11-29T19:31:45+00:00"
+  },
+  "party_none.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2020/21",
+    "parti": "-",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 151979,
+   "sha256": "6d81c6b493551147a48571c82d3949498f37af30d561e9391d5cbce2cfd6e9bd",
+   "fetched_at": "2026-11-29T19:31:40+00:00"
+  },
+  "published_H8190429-1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H8190429-1.html",
+   "params": {},
+   "bytes": 55790,
+   "sha256": "f28ba698cc795ced40a21fb568f4e28e6b29aa2aad75d23aa0de2f1b7cf7d0bf",
+   "fetched_at": "2026-11-29T19:42:43+00:00"
+  },
+  "published_H8190621-1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H8190621-1.html",
+   "params": {},
+   "bytes": 53326,
+   "sha256": "291a87cfab513a7f322a256ac58226643013d5cbc981cdc1d7f946777700c02f",
+   "fetched_at": "2026-11-29T19:43:09+00:00"
+  },
+  "published_H8190707-1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H8190707-1.html",
+   "params": {},
+   "bytes": 53295,
+   "sha256": "533357101d4344effb5f9f528ae920b2552c0abc0cf5f65fe88ac54af3bfc79d",
+   "fetched_at": "2026-11-29T19:43:13+00:00"
+  },
+  "published_H819AU11p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819AU11p1.html",
+   "params": {},
+   "bytes": 56934,
+   "sha256": "b56b9913ef7dc2eda99c5615c6f32a5fcf7e919983d23d3277cc6405d0b89504",
+   "fetched_at": "2026-11-29T19:43:03+00:00"
+  },
+  "published_H819AU11p12.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819AU11p12.html",
+   "params": {},
+   "bytes": 56938,
+   "sha256": "10351e8f7dc659370cce9aeb03e51bf6494e014ca9dd1c9d08d1af970fe2d391",
+   "fetched_at": "2026-11-29T19:43:03+00:00"
+  },
+  "published_H819AU11p14.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819AU11p14.html",
+   "params": {},
+   "bytes": 56995,
+   "sha256": "d59b74689d245428fb8747432994feec03976129ce203bcba96e708d7ae9058c",
+   "fetched_at": "2026-11-29T19:43:02+00:00"
+  },
+  "published_H819AU11p15.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819AU11p15.html",
+   "params": {},
+   "bytes": 56939,
+   "sha256": "4045f1916d203a4db24b0eb64e28f9d32b8e7bfcf43d502a627ad8cf29f3107c",
+   "fetched_at": "2026-11-29T19:43:01+00:00"
+  },
+  "published_H819AU11p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819AU11p2.html",
+   "params": {},
+   "bytes": 57040,
+   "sha256": "248c2f6eb4195a9f04ec90050c642c6bd898ccba1c908854848464fae5b15a99",
+   "fetched_at": "2026-11-29T19:43:01+00:00"
+  },
+  "published_H819AU11p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819AU11p4.html",
+   "params": {},
+   "bytes": 56958,
+   "sha256": "075cbd47c658aa8e6194008218badac4dacf21c85a096fc2afb2b3660a86c6f6",
+   "fetched_at": "2026-11-29T19:43:00+00:00"
+  },
+  "published_H819AU11p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819AU11p6.html",
+   "params": {},
+   "bytes": 56963,
+   "sha256": "a442b7f34fa4aa1f46bcd6a58e2f0dfd797c2c4113bafce0a2a0d28980a7e46e",
+   "fetched_at": "2026-11-29T19:43:00+00:00"
+  },
+  "published_H819AU15p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819AU15p1.html",
+   "params": {},
+   "bytes": 57025,
+   "sha256": "f1f90d1bd80741d0fd9aa4b69e0a782a87b63bd7445fcb87225b195de6753e32",
+   "fetched_at": "2026-11-29T19:42:41+00:00"
+  },
+  "published_H819CU16p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819CU16p1.html",
+   "params": {},
+   "bytes": 57044,
+   "sha256": "883eabbeceeb64193a0cb09d8b8661f39ed8a60d1e9a12f5ad6c93ab65236231",
+   "fetched_at": "2026-11-29T19:43:12+00:00"
+  },
+  "published_H819CU16p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819CU16p2.html",
+   "params": {},
+   "bytes": 57058,
+   "sha256": "1d8df3a991005d7d911f33002119f596b4795d071220cb0b9fd27cad55636dd4",
+   "fetched_at": "2026-11-29T19:43:11+00:00"
+  },
+  "published_H819CU16p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819CU16p3.html",
+   "params": {},
+   "bytes": 57073,
+   "sha256": "4f6d36bc262410cb4d439e4ece085cdad638a63c98dc6786b54532008d2f2cf4",
+   "fetched_at": "2026-11-29T19:43:11+00:00"
+  },
+  "published_H819CU16p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819CU16p4.html",
+   "params": {},
+   "bytes": 57114,
+   "sha256": "05d26c440806eca4139146d6844cf403d9204ec3c2f382f5ea44bea990733e91",
+   "fetched_at": "2026-11-29T19:43:10+00:00"
+  },
+  "published_H819CU16p5.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819CU16p5.html",
+   "params": {},
+   "bytes": 57064,
+   "sha256": "6ae493732613a6086f7bbff79f6c8e54dc291fc1da493fd1f3fa98c61d8aa609",
+   "fetched_at": "2026-11-29T19:43:10+00:00"
+  },
+  "published_H819CU18p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819CU18p2.html",
+   "params": {},
+   "bytes": 56882,
+   "sha256": "4fcc2838caa6286af8ccb7b24bfff639bd35088ce8347540fd31c528a47a59d3",
+   "fetched_at": "2026-11-29T19:42:48+00:00"
+  },
+  "published_H819CU18p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819CU18p3.html",
+   "params": {},
+   "bytes": 56870,
+   "sha256": "1fc268e8f95812dfdb39417e71bb90a680d802514a527b1da02aa6988b8e1eea",
+   "fetched_at": "2026-11-29T19:42:47+00:00"
+  },
+  "published_H819CU18p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819CU18p4.html",
+   "params": {},
+   "bytes": 56878,
+   "sha256": "5db97cff10ed18207c4c977362715fd88b194b55fed0de8586ef5f82f5d077f5",
+   "fetched_at": "2026-11-29T19:42:47+00:00"
+  },
+  "published_H819CU5p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819CU5p2.html",
+   "params": {},
+   "bytes": 57006,
+   "sha256": "4ebd065223667b0880fc1348b127d09159fadce3a5460b555dc0cff8dbdc594b",
+   "fetched_at": "2026-11-29T19:42:21+00:00"
+  },
+  "published_H819CU7p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819CU7p1.html",
+   "params": {},
+   "bytes": 56851,
+   "sha256": "6e7f41b9564d0b0be859e0b68dfe37d055d36062b8c17c4cfc62b9caa9e38c1a",
+   "fetched_at": "2026-11-29T19:42:33+00:00"
+  },
+  "published_H819CU7p15.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819CU7p15.html",
+   "params": {},
+   "bytes": 56817,
+   "sha256": "814609316de78093788608bda3504d346b612d88b0815eb184fe90119e6bb3e5",
+   "fetched_at": "2026-11-29T19:42:33+00:00"
+  },
+  "published_H819CU7p17.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819CU7p17.html",
+   "params": {},
+   "bytes": 56818,
+   "sha256": "c4a0d53ea88b91bfa4b3d5a83ab8d6bf8039df45952796720b004e67cdab27c4",
+   "fetched_at": "2026-11-29T19:42:32+00:00"
+  },
+  "published_H819CU7p19.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819CU7p19.html",
+   "params": {},
+   "bytes": 56817,
+   "sha256": "bf40728f225c94f44f9822591e6b23e840570ee40f3ec38efb50fe9c0a7c1e89",
+   "fetched_at": "2026-11-29T19:42:32+00:00"
+  },
+  "published_H819CU7p22.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819CU7p22.html",
+   "params": {},
+   "bytes": 56836,
+   "sha256": "0e604b8f2c5cd03434d091c48b983b24d8957b0f51f80e4d9ac4a75a93fd9cc1",
+   "fetched_at": "2026-11-29T19:42:31+00:00"
+  },
+  "published_H819CU7p23.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819CU7p23.html",
+   "params": {},
+   "bytes": 56836,
+   "sha256": "8860faa0c2e82d03a159e8f970f1e2af275d359fb83346b63b7e744292d9465d",
+   "fetched_at": "2026-11-29T19:42:30+00:00"
+  },
+  "published_H819CU7p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819CU7p4.html",
+   "params": {},
+   "bytes": 56850,
+   "sha256": "63f2184fab62aa84b2fea40c72f551094566b3d4bb77ab01e4c1e4a15da30a74",
+   "fetched_at": "2026-11-29T19:42:30+00:00"
+  },
+  "published_H819CU7p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819CU7p6.html",
+   "params": {},
+   "bytes": 56837,
+   "sha256": "bc204bd1312c94f6a440281ec2a14248c0c2c6b2867b6a2837503db4e4277a24",
+   "fetched_at": "2026-11-29T19:42:29+00:00"
+  },
+  "published_H819FiU19p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819FiU19p2.html",
+   "params": {},
+   "bytes": 56997,
+   "sha256": "f9c5a25dc9a8259d23270627454c37df7fd68600e1b6bd78eb3ecb1bbaab02f8",
+   "fetched_at": "2026-11-29T19:42:29+00:00"
+  },
+  "published_H819FiU19p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819FiU19p3.html",
+   "params": {},
+   "bytes": 56990,
+   "sha256": "ad94c9583026955a884317bb52c03d64aaf857121ecaee5a65da5330a52c1db4",
+   "fetched_at": "2026-11-29T19:42:28+00:00"
+  },
+  "published_H819FiU21p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819FiU21p1.html",
+   "params": {},
+   "bytes": 57171,
+   "sha256": "65d94c57f25f10a38839d1a51d215b15beedd0e71b2cff5010969641485a0f14",
+   "fetched_at": "2026-11-29T19:43:08+00:00"
+  },
+  "published_H819FiU32p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819FiU32p1.html",
+   "params": {},
+   "bytes": 57044,
+   "sha256": "504415f7436072891571cfe1cacbc62b6e7fdf2f0e5c457b5116509dcf8cb1de",
+   "fetched_at": "2026-11-29T19:42:17+00:00"
+  },
+  "published_H819FiU35p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819FiU35p1.html",
+   "params": {},
+   "bytes": 59632,
+   "sha256": "e5e07cfe0063aa7afdfdc7ad85aa7e5ea7f58241a558d4f17d5409c191d84132",
+   "fetched_at": "2026-11-29T19:42:36+00:00"
+  },
+  "published_H819FiU36p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819FiU36p1.html",
+   "params": {},
+   "bytes": 57004,
+   "sha256": "47d4323c1c5414962c67e56aa55c5cfea675a1bacaa194eebde3adf3e4c31be1",
+   "fetched_at": "2026-11-29T19:42:17+00:00"
+  },
+  "published_H819FiU40p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819FiU40p1.html",
+   "params": {},
+   "bytes": 57051,
+   "sha256": "c74012682afdeb92d0ea1e0eb981b86729afa82a3b5446e7d454b7ce3cab6675",
+   "fetched_at": "2026-11-29T19:42:27+00:00"
+  },
+  "published_H819FiU42p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819FiU42p1.html",
+   "params": {},
+   "bytes": 57143,
+   "sha256": "5bf0b36fa39b9c644e1056a5ccd8cbf6f88fea7550be98d06f87c863d1de2882",
+   "fetched_at": "2026-11-29T19:42:27+00:00"
+  },
+  "published_H819FiU43p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819FiU43p1.html",
+   "params": {},
+   "bytes": 57081,
+   "sha256": "b6fab3107f5da2a8b5cbf072d2624e000821884868909a780696bf7ca321be23",
+   "fetched_at": "2026-11-29T19:42:34+00:00"
+  },
+  "published_H819FiU44p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819FiU44p1.html",
+   "params": {},
+   "bytes": 57066,
+   "sha256": "0e384216ccc32add0a146e0caae5ac1636ba3c3c0ce2156ec186f5ebe48203f5",
+   "fetched_at": "2026-11-29T19:42:36+00:00"
+  },
+  "published_H819FiU49p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819FiU49p1.html",
+   "params": {},
+   "bytes": 57120,
+   "sha256": "76e40409f8224aff68a138467c56e7454f35da6811d7c0f6ff3a2e05994d2833",
+   "fetched_at": "2026-11-29T19:42:40+00:00"
+  },
+  "published_H819FiU52p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819FiU52p1.html",
+   "params": {},
+   "bytes": 57152,
+   "sha256": "87c29576e973fc4d0f37551035ccbcb20ffe4202929f489c94cc7084a03a5bdf",
+   "fetched_at": "2026-11-29T19:43:12+00:00"
+  },
+  "published_H819JuU10p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819JuU10p3.html",
+   "params": {},
+   "bytes": 56969,
+   "sha256": "d63ab71969937216d53f5ce861087e1a57ad24cbce9f9248d322b454253aac9d",
+   "fetched_at": "2026-11-29T19:42:20+00:00"
+  },
+  "published_H819JuU10p5.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819JuU10p5.html",
+   "params": {},
+   "bytes": 56974,
+   "sha256": "bf64d71d452d7b072fe50748df6babb7611c04d85aa22c3a3f56dfbb8cf00f40",
+   "fetched_at": "2026-11-29T19:42:20+00:00"
+  },
+  "published_H819JuU10p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819JuU10p6.html",
+   "params": {},
+   "bytes": 56977,
+   "sha256": "9c667330c970b579f8c49080b4b47c1d59b8de2000a668c6300fd230ad83469d",
+   "fetched_at": "2026-11-29T19:42:19+00:00"
+  },
+  "published_H819JuU13p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819JuU13p3.html",
+   "params": {},
+   "bytes": 56979,
+   "sha256": "818c4e1071f6032ac54a1c28a03794a7ea7a60ece24b51912995d480a82e33b1",
+   "fetched_at": "2026-11-29T19:42:26+00:00"
+  },
+  "published_H819JuU13p5.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819JuU13p5.html",
+   "params": {},
+   "bytes": 56979,
+   "sha256": "3486951333ae212cb55d93a33b9d113e822e619582b3d5068a31d5c25c6fcbb8",
+   "fetched_at": "2026-11-29T19:42:26+00:00"
+  },
+  "published_H819JuU17p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819JuU17p1.html",
+   "params": {},
+   "bytes": 57047,
+   "sha256": "fc99ee6f16b72b2a7962af383d17df4929c07831a86a0c2827b2c8089db2b28f",
+   "fetched_at": "2026-11-29T19:42:39+00:00"
+  },
+  "published_H819JuU17p12.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819JuU17p12.html",
+   "params": {},
+   "bytes": 57047,
+   "sha256": "276e2705f378f19d41f0b5cb87948e34c4f29d2ea6ac2e60675cfeec97f27bc5",
+   "fetched_at": "2026-11-29T19:42:39+00:00"
+  },
+  "published_H819JuU17p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819JuU17p3.html",
+   "params": {},
+   "bytes": 57026,
+   "sha256": "200e5fcd7af4dc32f767e3210461294bff960830b430dbbb6666c78bdbcdd69b",
+   "fetched_at": "2026-11-29T19:42:38+00:00"
+  },
+  "published_H819JuU17p7.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819JuU17p7.html",
+   "params": {},
+   "bytes": 57041,
+   "sha256": "97379b615266c31b9465d4060cef12f8862435f586e7d7635c9ca91dff19385d",
+   "fetched_at": "2026-11-29T19:42:37+00:00"
+  },
+  "published_H819JuU17p9.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819JuU17p9.html",
+   "params": {},
+   "bytes": 57026,
+   "sha256": "40b635b490e6423d052326939e6a7a9d8cfc6a39b27da4d674fb95bbd338bb1e",
+   "fetched_at": "2026-11-29T19:42:37+00:00"
+  },
+  "published_H819JuU8p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819JuU8p1.html",
+   "params": {},
+   "bytes": 56968,
+   "sha256": "916b1c8c655fc14e54916f271ee0bdea73d4d80a80872953b13867eed9841435",
+   "fetched_at": "2026-11-29T19:42:25+00:00"
+  },
+  "published_H819JuU8p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819JuU8p2.html",
+   "params": {},
+   "bytes": 56991,
+   "sha256": "b1dca905118f7867c956d260679cbc20862dcd9a942288b588cb15bbb8d32fe5",
+   "fetched_at": "2026-11-29T19:42:25+00:00"
+  },
+  "published_H819JuU8p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819JuU8p4.html",
+   "params": {},
+   "bytes": 56992,
+   "sha256": "d16ac7356b30ce135b92d95f06ecd8376dbdff54670dcc492032fe6bb3aa6335",
+   "fetched_at": "2026-11-29T19:42:24+00:00"
+  },
+  "published_H819JuU8p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819JuU8p6.html",
+   "params": {},
+   "bytes": 56992,
+   "sha256": "1b53b3edbfddcb9b780da81a8ca0d7f713ff9df083b74dc07e62ef729452cbe3",
+   "fetched_at": "2026-11-29T19:42:24+00:00"
+  },
+  "published_H819KU23p10.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819KU23p10.html",
+   "params": {},
+   "bytes": 56846,
+   "sha256": "9de289603773b5a967301a042a0a3c84fbb39a344286192e632ed588fbf84212",
+   "fetched_at": "2026-11-29T19:42:42+00:00"
+  },
+  "published_H819KU23p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819KU23p3.html",
+   "params": {},
+   "bytes": 56812,
+   "sha256": "08da78a256ccd6ff4a7fa54378a6d3e56fd51af15ed569b0fe8d846533637693",
+   "fetched_at": "2026-11-29T19:42:42+00:00"
+  },
+  "published_H819KU23p9.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819KU23p9.html",
+   "params": {},
+   "bytes": 56812,
+   "sha256": "6d3a849c9ccb8e9d03769ee3559163bcbebab1cc5554e8de2808ca6a057cf5e3",
+   "fetched_at": "2026-11-29T19:42:41+00:00"
+  },
+  "published_H819KU26p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819KU26p1.html",
+   "params": {},
+   "bytes": 56892,
+   "sha256": "fdaa002c74bb7a94da30b4d2ea012a6c29c59c324e5907f43089ea790dbcea23",
+   "fetched_at": "2026-11-29T19:42:55+00:00"
+  },
+  "published_H819MJU6p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819MJU6p2.html",
+   "params": {},
+   "bytes": 57012,
+   "sha256": "b2de3eab2466c7bc74846cd201dfdb4a0fa86d580c050c349866e605b4b74ffb",
+   "fetched_at": "2026-11-29T19:42:34+00:00"
+  },
+  "published_H819NU23p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819NU23p2.html",
+   "params": {},
+   "bytes": 57013,
+   "sha256": "3a63ddf736ef46e097d2b0728ab7274e3f0738efb9b48321d7d0cdeb8a4e301a",
+   "fetched_at": "2026-11-29T19:42:50+00:00"
+  },
+  "published_H819NU23p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819NU23p4.html",
+   "params": {},
+   "bytes": 57050,
+   "sha256": "bfaa1abd58887a1fe443b91ea43adaa956a84cad3c1d3e9c951aea37a4f3c4a2",
+   "fetched_at": "2026-11-29T19:42:50+00:00"
+  },
+  "published_H819NU23p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819NU23p6.html",
+   "params": {},
+   "bytes": 57063,
+   "sha256": "6fda918a498796bc1aecfc8626b9057085914f45ea8ea88a81d3158b836709f5",
+   "fetched_at": "2026-11-29T19:42:49+00:00"
+  },
+  "published_H819NU23p8.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819NU23p8.html",
+   "params": {},
+   "bytes": 57065,
+   "sha256": "399a8d81d1294245cd052a66c54887bc38d02f05fa0cfc6de182badd598a1fd4",
+   "fetched_at": "2026-11-29T19:42:48+00:00"
+  },
+  "published_H819SfU19p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SfU19p1.html",
+   "params": {},
+   "bytes": 56999,
+   "sha256": "5e70bd75380363c6023c42499e071b49b4a515f73348a720c138b2e510a73295",
+   "fetched_at": "2026-11-29T19:42:44+00:00"
+  },
+  "published_H819SfU19p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SfU19p2.html",
+   "params": {},
+   "bytes": 57007,
+   "sha256": "d746771025f4246eefa1685012a390133c8670e3cf35b9ad2e1dc09dbaf5fb2e",
+   "fetched_at": "2026-11-29T19:42:43+00:00"
+  },
+  "published_H819SfU23p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SfU23p2.html",
+   "params": {},
+   "bytes": 57036,
+   "sha256": "e0e0c9d976fddd79a7da0a05efcf261dde42d18cda673e8613a9609b5360878f",
+   "fetched_at": "2026-11-29T19:42:45+00:00"
+  },
+  "published_H819SkU11p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SkU11p2.html",
+   "params": {},
+   "bytes": 56994,
+   "sha256": "3ae49b3cd702bb8a9616894b90c70b004bf2270d0554566e0ddf0219cd2f42d6",
+   "fetched_at": "2026-11-29T19:42:46+00:00"
+  },
+  "published_H819SkU11p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SkU11p3.html",
+   "params": {},
+   "bytes": 56994,
+   "sha256": "07a6159f00e1ff4152b453e504fd1538d23ddfb2d4bb4e341624d982348db72f",
+   "fetched_at": "2026-11-29T19:42:45+00:00"
+  },
+  "published_H819SoU16p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU16p1.html",
+   "params": {},
+   "bytes": 56997,
+   "sha256": "91cd8131d591b7a56b10c46b8d8bf51b46544d0508c66c28fe710e17b64076fe",
+   "fetched_at": "2026-11-29T19:42:54+00:00"
+  },
+  "published_H819SoU16p11.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU16p11.html",
+   "params": {},
+   "bytes": 56866,
+   "sha256": "f8100a41c8853446e83d1efe3fb12138b4f36f18e9632d352824bd4fa40bdaf4",
+   "fetched_at": "2026-11-29T19:42:54+00:00"
+  },
+  "published_H819SoU16p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU16p2.html",
+   "params": {},
+   "bytes": 56982,
+   "sha256": "1e561c727959b07cfd483c4a3a70f57a9fa6b14ffb53c97727386cd246a79e11",
+   "fetched_at": "2026-11-29T19:42:53+00:00"
+  },
+  "published_H819SoU16p25.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU16p25.html",
+   "params": {},
+   "bytes": 56902,
+   "sha256": "56aaa6143c41ec7ddd0d76b24808b7c93cfe698bc9151f97949710268449e8ae",
+   "fetched_at": "2026-11-29T19:42:53+00:00"
+  },
+  "published_H819SoU16p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU16p3.html",
+   "params": {},
+   "bytes": 56874,
+   "sha256": "5b6e6e8a30ecd6d40f40096d55819a05c3c1bd34c620a86df3360802fa013508",
+   "fetched_at": "2026-11-29T19:42:52+00:00"
+  },
+  "published_H819SoU16p5.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU16p5.html",
+   "params": {},
+   "bytes": 56862,
+   "sha256": "e40b264ae5c29d88cc676772e967897c5b6bd8394e17462c3b7b311b21bccfc8",
+   "fetched_at": "2026-11-29T19:42:51+00:00"
+  },
+  "published_H819SoU16p9.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU16p9.html",
+   "params": {},
+   "bytes": 56920,
+   "sha256": "17fc1eb92e1c8203ee081df777d474c0e2f6e8f5c71e360097e9312a7ec35628",
+   "fetched_at": "2026-11-29T19:42:51+00:00"
+  },
+  "published_H819SoU17p12.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU17p12.html",
+   "params": {},
+   "bytes": 56917,
+   "sha256": "ef06d94246ba85f981f203bcf176c9f1963cfba598fd154f1aff1c644f84baa6",
+   "fetched_at": "2026-11-29T19:42:58+00:00"
+  },
+  "published_H819SoU17p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU17p2.html",
+   "params": {},
+   "bytes": 56933,
+   "sha256": "a3eb3fe129a0fba9395f7fc726fd2538c362f7c4034b7a73680939d0b6174b8b",
+   "fetched_at": "2026-11-29T19:42:58+00:00"
+  },
+  "published_H819SoU17p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU17p3.html",
+   "params": {},
+   "bytes": 57000,
+   "sha256": "37932b13e6c552629f5dee3e01acdc2e4c8dbe10b4a7fbc58796202313aa5770",
+   "fetched_at": "2026-11-29T19:42:57+00:00"
+  },
+  "published_H819SoU17p7.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU17p7.html",
+   "params": {},
+   "bytes": 56985,
+   "sha256": "fd0cb2c5fa433b955241e3703428af88dd7523ccc1f3a96a2f00ed7c6358e2b7",
+   "fetched_at": "2026-11-29T19:42:57+00:00"
+  },
+  "published_H819SoU17p8.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU17p8.html",
+   "params": {},
+   "bytes": 56948,
+   "sha256": "70efe06632a4349b1bcb1cf34b823c92424c87b0dd9d319479dd74d4fad62136",
+   "fetched_at": "2026-11-29T19:42:56+00:00"
+  },
+  "published_H819SoU17p9.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU17p9.html",
+   "params": {},
+   "bytes": 56938,
+   "sha256": "e541db35fcff672ca977468eefecec09c9375df2ff523c0d5a6b4d56d0941c05",
+   "fetched_at": "2026-11-29T19:42:55+00:00"
+  },
+  "published_H819SoU21p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU21p1.html",
+   "params": {},
+   "bytes": 56979,
+   "sha256": "6ea7730664e67bf96caece3f3fea76b6ecda2d35cdb634a8a66386849f9e19de",
+   "fetched_at": "2026-11-29T19:42:35+00:00"
+  },
+  "published_H819SoU25p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU25p1.html",
+   "params": {},
+   "bytes": 57017,
+   "sha256": "f3b391e90511da2a50b60887529384aa8e1b8a6aabc0c2e7ee23c38bf3263a48",
+   "fetched_at": "2026-11-29T19:43:07+00:00"
+  },
+  "published_H819SoU25p20.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU25p20.html",
+   "params": {},
+   "bytes": 57161,
+   "sha256": "a59768947d39b9aa3d9663cdd0693ccb8def11df9efa0169efa38d4e721ee327",
+   "fetched_at": "2026-11-29T19:43:06+00:00"
+  },
+  "published_H819SoU25p21.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU25p21.html",
+   "params": {},
+   "bytes": 57036,
+   "sha256": "564765f9d74e75b5b626332d5c672d8c1068605c01808e1cb766b510ef9fc8f8",
+   "fetched_at": "2026-11-29T19:43:06+00:00"
+  },
+  "published_H819SoU25p25.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU25p25.html",
+   "params": {},
+   "bytes": 57021,
+   "sha256": "a047d397d4b8001c007eb7a7737636c89e8004b73bbab1177a2d8f933e8c3767",
+   "fetched_at": "2026-11-29T19:43:05+00:00"
+  },
+  "published_H819SoU25p27.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU25p27.html",
+   "params": {},
+   "bytes": 57170,
+   "sha256": "f555105e1d57dd558cce07e86b676dc8997d582dbbb3104b891c53675cae2842",
+   "fetched_at": "2026-11-29T19:43:05+00:00"
+  },
+  "published_H819SoU25p30.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU25p30.html",
+   "params": {},
+   "bytes": 57009,
+   "sha256": "43ddcae76356fbe291e2a1881aa453bb9c0c1e51bafbc496e5a902838644ae84",
+   "fetched_at": "2026-11-29T19:43:04+00:00"
+  },
+  "published_H819SoU5p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU5p2.html",
+   "params": {},
+   "bytes": 57081,
+   "sha256": "a0c44ecf4ef41b0ead42df3cd45444d304b79630d6cdd0774821d46a586534ad",
+   "fetched_at": "2026-11-29T19:42:23+00:00"
+  },
+  "published_H819SoU5p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU5p3.html",
+   "params": {},
+   "bytes": 57081,
+   "sha256": "e39257bc6cfd40f71540588ddcc08edd9b38f985e134f589b1379f1a0c0d638a",
+   "fetched_at": "2026-11-29T19:42:22+00:00"
+  },
+  "published_H819SoU5p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819SoU5p4.html",
+   "params": {},
+   "bytes": 57090,
+   "sha256": "2753206ba3068babb5e329ec17ebb8c664ed11fa4663c1760450cf18b16dd543",
+   "fetched_at": "2026-11-29T19:42:22+00:00"
+  },
+  "published_H819UFöU1p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819UFöU1p1.html",
+   "params": {},
+   "bytes": 57005,
+   "sha256": "49bf5638102a79b643cfb05a0fe5ce0e649168994299ab45fc4f8182e0d069eb",
+   "fetched_at": "2026-11-29T19:42:21+00:00"
+  },
+  "published_H819UU12p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819UU12p1.html",
+   "params": {},
+   "bytes": 56964,
+   "sha256": "5100d5c1a9a2c7d7ec8e8fe0c416ee191395560151f5da805ba7947b654e38b5",
+   "fetched_at": "2026-11-29T19:42:59+00:00"
+  },
+  "published_H819UU8p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819UU8p1.html",
+   "params": {},
+   "bytes": 56911,
+   "sha256": "892c102ca6656fd00d2a239aa43b1a96137bc889851cf47087f3403e94f30fae",
+   "fetched_at": "2026-11-29T19:42:18+00:00"
+  },
+  "published_H819UU8p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819UU8p2.html",
+   "params": {},
+   "bytes": 56813,
+   "sha256": "9bca6a1997f9f1253ff532369984a4c08108bc2faab3a4f13dec9e9b2959040f",
+   "fetched_at": "2026-11-29T19:42:18+00:00"
+  },
+  "published_H819UbU18p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819UbU18p1.html",
+   "params": {},
+   "bytes": 57085,
+   "sha256": "f88a74eae3817de8dab76f0e994f06fd2d24ecd14fa554832c6c09739ee094ef",
+   "fetched_at": "2026-11-29T19:42:46+00:00"
+  },
+  "published_H819UbU21p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H819UbU21p2.html",
+   "params": {},
+   "bytes": 57029,
+   "sha256": "7c0c72e44ccca7260b92254d55e87b70d253f4eb973018075a7b890850a1114f",
+   "fetched_at": "2026-11-29T19:43:08+00:00"
+  },
+  "totals.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2020/21",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 156896,
+   "sha256": "7034ce53fed5a585de3e5734da5054bf0becf9e01fda541b7221644306b804c6",
+   "fetched_at": "2026-11-29T19:31:39+00:00"
+  },
+  "vote_5D59FCAC-D4DC-41B0-B82C-18EEE6B81266.json.gz": {
+   "url": "https://data.riksdagen.se/votering/5D59FCAC-D4DC-41B0-B82C-18EEE6B81266/json",
+   "params": {},
+   "bytes": 289419,
+   "sha256": "73c60c4dff45b15b67e8bb6e3fa3699e68f09c21ba3b0dc6fec127371f8a4857",
+   "fetched_at": "2026-11-29T19:31:51+00:00"
+  },
+  "vote_ABEBA96F-BE1E-4225-A4B6-EE0AEDA48431.json.gz": {
+   "url": "https://data.riksdagen.se/votering/ABEBA96F-BE1E-4225-A4B6-EE0AEDA48431/json",
+   "params": {},
+   "bytes": 288623,
+   "sha256": "f6bf2470ac29272d74334be5599484699215017ae3292c38f9fa5f2ba9acd1a3",
+   "fetched_at": "2026-11-29T19:31:52+00:00"
+  },
+  "vote_B193EB80-003A-46B0-AC39-21C3442649B3.json.gz": {
+   "url": "https://data.riksdagen.se/votering/B193EB80-003A-46B0-AC39-21C3442649B3/json",
+   "params": {},
+   "bytes": 289175,
+   "sha256": "31a061395a054e0fc00e43ff73538565ac5d1acfaed6b10a0b944c744ff73975",
+   "fetched_at": "2026-11-29T19:31:53+00:00"
+  },
+  "vote_F073C942-441F-4765-9D6F-267279C3EFF4.json.gz": {
+   "url": "https://data.riksdagen.se/votering/F073C942-441F-4765-9D6F-267279C3EFF4/json",
+   "params": {},
+   "bytes": 289235,
+   "sha256": "77548c59282bd41d023f78d2767aeb412512ca66921f58a3a88252c3b0c2f813",
+   "fetched_at": "2026-11-29T19:31:54+00:00"
+  }
+ },
+ "2021/22": {
+  "documents_001.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2021/22",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 1,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 741542,
+   "sha256": "942e955d52110c0f68dee9ef949716d1788ac0f5aa2bb1a921bd24ce5685d1b4",
+   "fetched_at": "2026-11-29T19:32:05+00:00"
+  },
+  "documents_002.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2021/22",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 2,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 729096,
+   "sha256": "4f193142b63f777d711ac623f4d2da47c5a191f6f452e55bf950109652884ea9",
+   "fetched_at": "2026-11-29T19:32:06+00:00"
+  },
+  "documents_003.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2021/22",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 3,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 727622,
+   "sha256": "bcfb2e10daf2947c68cbecdac9dc3081cf46e57c1124bfbfbe7b3fd9d454fdf0",
+   "fetched_at": "2026-11-29T19:32:07+00:00"
+  },
+  "documents_004.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2021/22",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 4,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 721373,
+   "sha256": "73a0bbf1687c390f48249da21e2bd38ab98bc699cecbc63ff18b73896e3d0521",
+   "fetched_at": "2026-11-29T19:32:08+00:00"
+  },
+  "documents_005.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2021/22",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 5,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 738994,
+   "sha256": "d32e9936f7d50e70ce2adeaaca5b737fa3ac4520370e1781f3c6bab4562264e6",
+   "fetched_at": "2026-11-29T19:32:09+00:00"
+  },
+  "documents_006.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2021/22",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 6,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 261846,
+   "sha256": "6416616ecb9cc28021f548518b77ff785563adf6aa2b46559a5dbe9ef1ae097a",
+   "fetched_at": "2026-11-29T19:32:10+00:00"
+  },
+  "metadata.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2021/22",
+    "valkrets": "Gotlands län",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 1688806,
+   "sha256": "76be1be7dce44e32fde969d95c60336feebfab648408c1fe826c75916b252aba",
+   "fetched_at": "2026-11-29T19:32:04+00:00"
+  },
+  "parties.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2021/22",
+    "gruppering": "parti",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 1650,
+   "sha256": "52344095a9d9d390e0b7578203049133419f95c5c3e6ae06c21c9eb2b3126483",
+   "fetched_at": "2026-11-29T19:31:56+00:00"
+  },
+  "party_C.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2021/22",
+    "parti": "C",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 189552,
+   "sha256": "acd882babab0935382c9a3d55ede60274e9d6e901f6f9d81fef250a73e5cd2cf",
+   "fetched_at": "2026-11-29T19:31:57+00:00"
+  },
+  "party_KD.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2021/22",
+    "parti": "KD",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 189547,
+   "sha256": "be443e323dde946d56070b69164e1c99b62d6ad4f1913c6a43fb3b66bdecf328",
+   "fetched_at": "2026-11-29T19:31:59+00:00"
+  },
+  "party_L.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2021/22",
+    "parti": "L",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 189538,
+   "sha256": "91e3c1cdf40cb6579edc46d92856a6c4126c88a9ba69bcc4087969c56ae71fed",
+   "fetched_at": "2026-11-29T19:32:00+00:00"
+  },
+  "party_M.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2021/22",
+    "parti": "M",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 190312,
+   "sha256": "b1fa4a462666ed0dfe0349ef0ac901b903ac860bd71c8d2fc941f86888605336",
+   "fetched_at": "2026-11-29T19:32:00+00:00"
+  },
+  "party_MP.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2021/22",
+    "parti": "MP",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 189533,
+   "sha256": "a18a07d2fafa5b9e766930d0253c0e6398826dc0ee854f33b9475e6dac3a3830",
+   "fetched_at": "2026-11-29T19:32:01+00:00"
+  },
+  "party_S.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2021/22",
+    "parti": "S",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 190628,
+   "sha256": "880295c7527db957ec8f356cdc38c3ca9b437c25cd4bf452d4277d8ab7aa9e47",
+   "fetched_at": "2026-11-29T19:32:02+00:00"
+  },
+  "party_SD.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2021/22",
+    "parti": "SD",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 189674,
+   "sha256": "888eb66d2dc8ba3d7b2aaece4e65bfd370003b97b59b13826363fe0b3b73c0cc",
+   "fetched_at": "2026-11-29T19:32:03+00:00"
+  },
+  "party_V.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2021/22",
+    "parti": "V",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 189551,
+   "sha256": "777efac3751f9d9b6ee6a21bd798e45a4ca8b15330f45a5d59dcf11a30d57fd9",
+   "fetched_at": "2026-11-29T19:32:03+00:00"
+  },
+  "party_none.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2021/22",
+    "parti": "-",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 187903,
+   "sha256": "fb72b76593483b0aade8e44df5b92c0e3b60b9bd51f94ae0cc25ce94497081b4",
+   "fetched_at": "2026-11-29T19:31:56+00:00"
+  },
+  "published_H9190607-1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H9190607-1.html",
+   "params": {},
+   "bytes": 53332,
+   "sha256": "e665a9957b5a6c0f1e03b8467851eb48bc5ad73e6e3103279001cccd0859da19",
+   "fetched_at": "2026-11-29T19:44:00+00:00"
+  },
+  "published_H9191124-1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H9191124-1.html",
+   "params": {},
+   "bytes": 53292,
+   "sha256": "dfce0b2ec1d425980bfd159af7b8316457cb40dd9a77bc361fb2494c9f4c389b",
+   "fetched_at": "2026-11-29T19:43:18+00:00"
+  },
+  "published_H9191129-1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H9191129-1.html",
+   "params": {},
+   "bytes": 53389,
+   "sha256": "f7ce3f0237f5e588b0e3ab2b905fef4e3a1ab9b4b017e7cd7b93854d9d5bd3ef",
+   "fetched_at": "2026-11-29T19:43:18+00:00"
+  },
+  "published_H919AU16p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919AU16p1.html",
+   "params": {},
+   "bytes": 54696,
+   "sha256": "0865d2f7e29f5eb0706b98a9c2199e4bafcc660e488b761b4aca56b2392847ba",
+   "fetched_at": "2026-11-29T19:43:24+00:00"
+  },
+  "published_H919CU15p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919CU15p2.html",
+   "params": {},
+   "bytes": 54603,
+   "sha256": "b5b34d594923ccddf7582c9ebc6e7a972b6859367955b716db5e92cfb3180982",
+   "fetched_at": "2026-11-29T19:43:23+00:00"
+  },
+  "published_H919CU34p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919CU34p1.html",
+   "params": {},
+   "bytes": 54695,
+   "sha256": "fec40cdb50a15a04ba26f86a14532151033e102bb22aaab6a7054d41e4aba402",
+   "fetched_at": "2026-11-29T19:43:28+00:00"
+  },
+  "published_H919CU5p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919CU5p1.html",
+   "params": {},
+   "bytes": 54499,
+   "sha256": "ccf3244a52300d30abd5b036816eadd2cd130e3b3e1930bad906ff38b8522af4",
+   "fetched_at": "2026-11-29T19:43:47+00:00"
+  },
+  "published_H919CU5p10.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919CU5p10.html",
+   "params": {},
+   "bytes": 54578,
+   "sha256": "92adee65d4b267ff35f2a5d28d264f659cae713537c2938276ddbae2c1b594a1",
+   "fetched_at": "2026-11-29T19:43:46+00:00"
+  },
+  "published_H919CU5p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919CU5p2.html",
+   "params": {},
+   "bytes": 54475,
+   "sha256": "2fa382cbe258ae0367c0f8f5abbd36a62851f6afc90eccbe2b568f4c389b880b",
+   "fetched_at": "2026-11-29T19:43:46+00:00"
+  },
+  "published_H919CU5p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919CU5p4.html",
+   "params": {},
+   "bytes": 54585,
+   "sha256": "654c3018e646ccc5597752aa447d88149121567549c8e79af4fb56c437ff87c1",
+   "fetched_at": "2026-11-29T19:43:45+00:00"
+  },
+  "published_H919CU5p5.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919CU5p5.html",
+   "params": {},
+   "bytes": 54788,
+   "sha256": "a19d8d5dd18673a373faa41c1ad769ff6ee925f919da8b234ad66cd7c4651ff4",
+   "fetched_at": "2026-11-29T19:43:45+00:00"
+  },
+  "published_H919CU5p9.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919CU5p9.html",
+   "params": {},
+   "bytes": 54577,
+   "sha256": "11dc16a93846ceb76c9a09561ad3533e73a95aabc90f9cbf601bd8a120a86fd9",
+   "fetched_at": "2026-11-29T19:43:47+00:00"
+  },
+  "published_H919FiU39p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919FiU39p1.html",
+   "params": {},
+   "bytes": 54732,
+   "sha256": "98432f5e6a86141bfaf4bba481b0138e2abb3d1a67d000aeebc2e6256f40b608",
+   "fetched_at": "2026-11-29T19:43:38+00:00"
+  },
+  "published_H919FiU39p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919FiU39p2.html",
+   "params": {},
+   "bytes": 54799,
+   "sha256": "e975537fbb19cc34d7fc4e966426239c6f609a970feea3bf50096338e67b7174",
+   "fetched_at": "2026-11-29T19:43:38+00:00"
+  },
+  "published_H919FiU39p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919FiU39p3.html",
+   "params": {},
+   "bytes": 54798,
+   "sha256": "aff85da041ca9328592cfc48884b0f8edaa5c80f2baa3c2d80b624256081a840",
+   "fetched_at": "2026-11-29T19:43:37+00:00"
+  },
+  "published_H919FiU47p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919FiU47p2.html",
+   "params": {},
+   "bytes": 54652,
+   "sha256": "25a62fafe174523c3325aaf982c1f817719f9e3b06953023eab17595972970fc",
+   "fetched_at": "2026-11-29T19:43:36+00:00"
+  },
+  "published_H919FiU47p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919FiU47p3.html",
+   "params": {},
+   "bytes": 54656,
+   "sha256": "23ae8d65118baa2d5296e4b09da784e50e5e37be0301c5658f92e16e23db7884",
+   "fetched_at": "2026-11-29T19:43:36+00:00"
+  },
+  "published_H919FiU47p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919FiU47p4.html",
+   "params": {},
+   "bytes": 54686,
+   "sha256": "13aac2649f8d42060657ad7baf30f750f6d43f16d41ba457c1ad9b798db84ec8",
+   "fetched_at": "2026-11-29T19:43:35+00:00"
+  },
+  "published_H919FiU47p5.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919FiU47p5.html",
+   "params": {},
+   "bytes": 54772,
+   "sha256": "421b9d799532f7c9517b863e39d9d8d50fc9e561d0e83a1b7151ba5fa5ea9f78",
+   "fetched_at": "2026-11-29T19:43:35+00:00"
+  },
+  "published_H919FiU48p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919FiU48p1.html",
+   "params": {},
+   "bytes": 54811,
+   "sha256": "b73746db96d08800bccc5f81493359688cc021e8f7c4456deb73dd541ca8446b",
+   "fetched_at": "2026-11-29T19:44:15+00:00"
+  },
+  "published_H919FiU50p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919FiU50p1.html",
+   "params": {},
+   "bytes": 54036,
+   "sha256": "5eb2bd73f07eba9a97919f3da3c7e7ad5a1c2f567befd8b83778433fbb0364fb",
+   "fetched_at": "2026-11-29T19:44:24+00:00"
+  },
+  "published_H919FöU4p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919FöU4p1.html",
+   "params": {},
+   "bytes": 54639,
+   "sha256": "8ee921f94d5421e72c3080741bd3a8a2e558a48f98fe0de8955ff9a9067cb636",
+   "fetched_at": "2026-11-29T19:43:26+00:00"
+  },
+  "published_H919FöU4p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919FöU4p2.html",
+   "params": {},
+   "bytes": 54644,
+   "sha256": "156f42d00edb21e2010961ec965c7f7bd3d2e430682231ea522bac0a8a9eaacb",
+   "fetched_at": "2026-11-29T19:43:25+00:00"
+  },
+  "published_H919FöU4p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919FöU4p4.html",
+   "params": {},
+   "bytes": 54987,
+   "sha256": "7646ffa8d696626d1bd3060a1c7edc93b0989ed55adffa5f8d348abc18f5f6a1",
+   "fetched_at": "2026-11-29T19:43:25+00:00"
+  },
+  "published_H919JuU16p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919JuU16p1.html",
+   "params": {},
+   "bytes": 54792,
+   "sha256": "f1334374fac0fbc87ca8c9584c347c803fe0973c8ba05e6c604362e06f995df8",
+   "fetched_at": "2026-11-29T19:43:39+00:00"
+  },
+  "published_H919JuU16p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919JuU16p3.html",
+   "params": {},
+   "bytes": 54807,
+   "sha256": "b76e01553555a77c9b43708609a0c8aa097a499e9703cb2519fbffeca89261b9",
+   "fetched_at": "2026-11-29T19:43:39+00:00"
+  },
+  "published_H919JuU34p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919JuU34p1.html",
+   "params": {},
+   "bytes": 54472,
+   "sha256": "88c44c3f20d6417fc5635360a09cd20b4c7323b831c6d8d1113535ed6e651c5e",
+   "fetched_at": "2026-11-29T19:44:17+00:00"
+  },
+  "published_H919JuU34p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919JuU34p2.html",
+   "params": {},
+   "bytes": 54591,
+   "sha256": "c6faa6b8e6c4e950f373f36017916bb9540bc3243af6aff0c19fa59b22ff584c",
+   "fetched_at": "2026-11-29T19:44:16+00:00"
+  },
+  "published_H919JuU45p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919JuU45p4.html",
+   "params": {},
+   "bytes": 54752,
+   "sha256": "e2f79a482eecd87555f1dcf9f5ee9a998e5fd3f6d10f7ffdb9a38053d01b0986",
+   "fetched_at": "2026-11-29T19:44:15+00:00"
+  },
+  "published_H919JuU45p5.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919JuU45p5.html",
+   "params": {},
+   "bytes": 54751,
+   "sha256": "810cb4551bb81cc9eff16afd08e51337a3df5e755375cc80f46cc72c5311141c",
+   "fetched_at": "2026-11-29T19:44:14+00:00"
+  },
+  "published_H919KU25p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919KU25p2.html",
+   "params": {},
+   "bytes": 54384,
+   "sha256": "3b42212ba29895275e4d741b4afe76c4838a8b1877f23e6fe8a96c66b543d21c",
+   "fetched_at": "2026-11-29T19:43:23+00:00"
+  },
+  "published_H919KU29p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919KU29p1.html",
+   "params": {},
+   "bytes": 54812,
+   "sha256": "2d638bb289895bb6ecc66c0b913e07338b5e8d427651552826e0a310b107fd61",
+   "fetched_at": "2026-11-29T19:44:04+00:00"
+  },
+  "published_H919KU29p10.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919KU29p10.html",
+   "params": {},
+   "bytes": 54644,
+   "sha256": "97d6bc99155ac54de33dfea8e906c650f684a42b5efa89ec2ac2aac9d1cd1cd1",
+   "fetched_at": "2026-11-29T19:44:03+00:00"
+  },
+  "published_H919KU29p11.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919KU29p11.html",
+   "params": {},
+   "bytes": 54362,
+   "sha256": "582781ddeb5f7b56c450e29d47bab8f0ee5cac2bd54bcc572df2d2c1d7d9286b",
+   "fetched_at": "2026-11-29T19:44:03+00:00"
+  },
+  "published_H919KU29p13.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919KU29p13.html",
+   "params": {},
+   "bytes": 54419,
+   "sha256": "7f61bbe36d4e6176442ed2cfea6dc307a4e07fcdc591a07090366598c012007a",
+   "fetched_at": "2026-11-29T19:44:02+00:00"
+  },
+  "published_H919KU29p20.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919KU29p20.html",
+   "params": {},
+   "bytes": 54362,
+   "sha256": "752230028fad6c32288ecdd87998616cce20b141d1e69e0cf599e3a3f2a91411",
+   "fetched_at": "2026-11-29T19:44:04+00:00"
+  },
+  "published_H919KU29p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919KU29p4.html",
+   "params": {},
+   "bytes": 54682,
+   "sha256": "5c5ca1c30c7d7e31e128f278e98ec723a5f09de9906ecd4c10a396cfb8e5bf0c",
+   "fetched_at": "2026-11-29T19:44:02+00:00"
+  },
+  "published_H919KU29p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919KU29p6.html",
+   "params": {},
+   "bytes": 54366,
+   "sha256": "eeef662e2c43b569c347e9be792d3ac6edeb554396902f96d5403f6922a4cc46",
+   "fetched_at": "2026-11-29T19:44:01+00:00"
+  },
+  "published_H919KU40p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919KU40p6.html",
+   "params": {},
+   "bytes": 54450,
+   "sha256": "30e85a0918ec47452a2256d61fa6e6012e5cffbf5403ce17dc303f639f3f1103",
+   "fetched_at": "2026-11-29T19:44:11+00:00"
+  },
+  "published_H919MJU18p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919MJU18p1.html",
+   "params": {},
+   "bytes": 54594,
+   "sha256": "d930452805718135093e66196a73e8f2bf32cb5f6a3d2c849169b94b71bd0bbc",
+   "fetched_at": "2026-11-29T19:43:33+00:00"
+  },
+  "published_H919MJU18p11.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919MJU18p11.html",
+   "params": {},
+   "bytes": 54731,
+   "sha256": "62f6244cc5a3f75a8a4d4300c7aa7cd27f464c2c1538ab43b9f1587863d00013",
+   "fetched_at": "2026-11-29T19:43:33+00:00"
+  },
+  "published_H919MJU18p21.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919MJU18p21.html",
+   "params": {},
+   "bytes": 54710,
+   "sha256": "41278162f95e7e244e924ff32ad9bc3c80d3793a72f0db9033aa2ad7a6cff9b1",
+   "fetched_at": "2026-11-29T19:43:32+00:00"
+  },
+  "published_H919MJU18p22.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919MJU18p22.html",
+   "params": {},
+   "bytes": 55436,
+   "sha256": "c918b5c89b49efd200d8430e9dc532eff06688b4a8b01bcd5cedeae4a90a68ed",
+   "fetched_at": "2026-11-29T19:43:31+00:00"
+  },
+  "published_H919MJU18p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919MJU18p4.html",
+   "params": {},
+   "bytes": 54724,
+   "sha256": "d5178189487c0946acb910b5107485800d6d8e9928140b6d2d6d94a4293f66a4",
+   "fetched_at": "2026-11-29T19:43:31+00:00"
+  },
+  "published_H919MJU18p44.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919MJU18p44.html",
+   "params": {},
+   "bytes": 54604,
+   "sha256": "75793aa5b39ee895133070b134c3e45f09589e0e86ed42fb85e23362383f0d58",
+   "fetched_at": "2026-11-29T19:43:30+00:00"
+  },
+  "published_H919MJU18p48.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919MJU18p48.html",
+   "params": {},
+   "bytes": 54597,
+   "sha256": "42cdf400f8828120dfb89b3abb89ab77420f0a960f53f05c49dba5ba7b4ecce4",
+   "fetched_at": "2026-11-29T19:43:30+00:00"
+  },
+  "published_H919MJU18p9.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919MJU18p9.html",
+   "params": {},
+   "bytes": 54787,
+   "sha256": "57a6c4e80eb0b608176b424944b44243f4e2c446f98174a8821e31b81b979918",
+   "fetched_at": "2026-11-29T19:43:29+00:00"
+  },
+  "published_H919MJU19p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919MJU19p1.html",
+   "params": {},
+   "bytes": 54816,
+   "sha256": "7feb53835307575c6b74a849813a186381379fe67d130f851197833e8921e752",
+   "fetched_at": "2026-11-29T19:43:26+00:00"
+  },
+  "published_H919MJU29p10.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919MJU29p10.html",
+   "params": {},
+   "bytes": 54534,
+   "sha256": "ffe85d1f17a51274a975fd124503ce4f22382df7aa74139ef482b9206337ccb3",
+   "fetched_at": "2026-11-29T19:44:08+00:00"
+  },
+  "published_H919MJU29p14.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919MJU29p14.html",
+   "params": {},
+   "bytes": 54867,
+   "sha256": "b2f1d30fe72a9a3df8ed422c3d1e5e3dd6d6c0cf6d420aaa058cdbd2d18c2495",
+   "fetched_at": "2026-11-29T19:44:07+00:00"
+  },
+  "published_H919MJU29p17.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919MJU29p17.html",
+   "params": {},
+   "bytes": 54564,
+   "sha256": "3195c5b774d7a182f698e160af99743c3a6f08c2a56cb70e66b2214b6cdac9b5",
+   "fetched_at": "2026-11-29T19:44:07+00:00"
+  },
+  "published_H919MJU29p20.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919MJU29p20.html",
+   "params": {},
+   "bytes": 55107,
+   "sha256": "6106f516a4b43ce4aaabb2dcdb2cc6a2475a8dced61169f4a6a9fb49cd4ae129",
+   "fetched_at": "2026-11-29T19:44:06+00:00"
+  },
+  "published_H919MJU29p22.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919MJU29p22.html",
+   "params": {},
+   "bytes": 54711,
+   "sha256": "951fa8975b2f03f5573fb7c48250851d58f8cd8ff7f8c83c8321b55e15942548",
+   "fetched_at": "2026-11-29T19:44:06+00:00"
+  },
+  "published_H919MJU29p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919MJU29p6.html",
+   "params": {},
+   "bytes": 55134,
+   "sha256": "abf410e021465fc9568c1f116935be30871d035df593cff566dea758943f9e8e",
+   "fetched_at": "2026-11-29T19:44:05+00:00"
+  },
+  "published_H919MJU30p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919MJU30p2.html",
+   "params": {},
+   "bytes": 54192,
+   "sha256": "2abfcdafd145030176e9db1ee36eaa3effa2ba8fe6b97c9ee6182c91eeae440e",
+   "fetched_at": "2026-11-29T19:44:26+00:00"
+  },
+  "published_H919MJU30p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919MJU30p3.html",
+   "params": {},
+   "bytes": 54052,
+   "sha256": "9f9ad62e40ca240e8c494aaeccb4d06b92f95194c1d4883dda02ca436e7870a5",
+   "fetched_at": "2026-11-29T19:44:25+00:00"
+  },
+  "published_H919MJU30p7.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919MJU30p7.html",
+   "params": {},
+   "bytes": 54100,
+   "sha256": "77a419ef5684bbc6ab1f17a062b333eeeac92f2ac5de719b5ccf2ad1ca04a2e2",
+   "fetched_at": "2026-11-29T19:44:25+00:00"
+  },
+  "published_H919MJU32p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919MJU32p1.html",
+   "params": {},
+   "bytes": 55212,
+   "sha256": "8e3cf934aff4927cb721ee3dbd0b7b15b170493fb29621189bd6298ac690c9e1",
+   "fetched_at": "2026-11-29T19:44:26+00:00"
+  },
+  "published_H919MJU33p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919MJU33p1.html",
+   "params": {},
+   "bytes": 55459,
+   "sha256": "0c919d09d20dcdfea21d129cab7401fe5fe7bc3645e43b085fb9ed6dc9b7e3dd",
+   "fetched_at": "2026-11-29T19:44:27+00:00"
+  },
+  "published_H919NU23p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919NU23p1.html",
+   "params": {},
+   "bytes": 54649,
+   "sha256": "adf821f33c00276040c71447594612e4d1c3fea7b104260187e2b1892620398b",
+   "fetched_at": "2026-11-29T19:44:00+00:00"
+  },
+  "published_H919NU23p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919NU23p2.html",
+   "params": {},
+   "bytes": 54603,
+   "sha256": "9c441d481520e471b09a25c4c3270a4450f5f1cb18363cef1c782be7f714e712",
+   "fetched_at": "2026-11-29T19:43:59+00:00"
+  },
+  "published_H919NU23p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919NU23p3.html",
+   "params": {},
+   "bytes": 54644,
+   "sha256": "b7d0b6874b9047afb91b3a7013cdf70b98246d8b958c0727bad6985810c64477",
+   "fetched_at": "2026-11-29T19:43:59+00:00"
+  },
+  "published_H919NU28p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919NU28p1.html",
+   "params": {},
+   "bytes": 54764,
+   "sha256": "b946c036ea2fa4bd4dbe0d9b6d1b0e88778198c3c541c7dde8b9ab369101cb75",
+   "fetched_at": "2026-11-29T19:43:54+00:00"
+  },
+  "published_H919NU6p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919NU6p2.html",
+   "params": {},
+   "bytes": 54715,
+   "sha256": "7c763869592982679ab1925b5d4d2fa7a3d4a12a1dfb72c52c4b762ff7a09b8d",
+   "fetched_at": "2026-11-29T19:43:17+00:00"
+  },
+  "published_H919SkU2p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SkU2p1.html",
+   "params": {},
+   "bytes": 54612,
+   "sha256": "dd7ba4a572f8c56743b8adb2de39ba6a24a3105fcba65e7d94106d9266232675",
+   "fetched_at": "2026-11-29T19:43:16+00:00"
+  },
+  "published_H919SoU14p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU14p1.html",
+   "params": {},
+   "bytes": 55405,
+   "sha256": "3e04d542d907e129e424cabea4a8a76aa049008a5858cab56e9eb9dcfa3c145e",
+   "fetched_at": "2026-11-29T19:43:43+00:00"
+  },
+  "published_H919SoU14p13.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU14p13.html",
+   "params": {},
+   "bytes": 54929,
+   "sha256": "bc0593a7461f0dd2852e66d22db2fef9eed0b4aba9c51e642e8626c1516cb2e4",
+   "fetched_at": "2026-11-29T19:43:43+00:00"
+  },
+  "published_H919SoU14p18.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU14p18.html",
+   "params": {},
+   "bytes": 54874,
+   "sha256": "5b72b92d7a1fe8b83ac8333bfb10fb160e9e4652cfc726f475f281684e303823",
+   "fetched_at": "2026-11-29T19:43:42+00:00"
+  },
+  "published_H919SoU14p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU14p2.html",
+   "params": {},
+   "bytes": 54729,
+   "sha256": "c1b28ad1bca362a6846870f71ec0658e11b5292dab6c043be3a778eb9c5b56f8",
+   "fetched_at": "2026-11-29T19:43:42+00:00"
+  },
+  "published_H919SoU14p22.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU14p22.html",
+   "params": {},
+   "bytes": 54667,
+   "sha256": "e574691316cdd2cf326425976d2ca499fcafba18e7317105a616d9d46100d932",
+   "fetched_at": "2026-11-29T19:43:41+00:00"
+  },
+  "published_H919SoU14p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU14p6.html",
+   "params": {},
+   "bytes": 55182,
+   "sha256": "fabdc0adc101ee0c61232cd01aa5f6586eca9d45be469fa093f2499bedab862d",
+   "fetched_at": "2026-11-29T19:43:41+00:00"
+  },
+  "published_H919SoU14p8.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU14p8.html",
+   "params": {},
+   "bytes": 55343,
+   "sha256": "8330d1ac292822ec720539d6d37344b564fe9e5454bbcf2690af643837ccf4e1",
+   "fetched_at": "2026-11-29T19:43:40+00:00"
+  },
+  "published_H919SoU15p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU15p1.html",
+   "params": {},
+   "bytes": 55131,
+   "sha256": "92387c3a1fef66daf768408a84ab00dad9978f831183a95bdacfa3d05f874707",
+   "fetched_at": "2026-11-29T19:44:10+00:00"
+  },
+  "published_H919SoU15p13.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU15p13.html",
+   "params": {},
+   "bytes": 55274,
+   "sha256": "ada1a563715e86a52c6a9e412f07596f44279df872062239caf8cb7df1b565ee",
+   "fetched_at": "2026-11-29T19:44:10+00:00"
+  },
+  "published_H919SoU15p15.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU15p15.html",
+   "params": {},
+   "bytes": 54567,
+   "sha256": "195eaf6b721ff129aced480cfa01271eb5216271c6a59f24f871d993dbce329f",
+   "fetched_at": "2026-11-29T19:44:09+00:00"
+  },
+  "published_H919SoU15p20.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU15p20.html",
+   "params": {},
+   "bytes": 54581,
+   "sha256": "aa7ae4dbc49a8b3ef07e85ccccd6b95d1dc76a0faac2b2617024d6015d05f457",
+   "fetched_at": "2026-11-29T19:44:09+00:00"
+  },
+  "published_H919SoU17p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU17p1.html",
+   "params": {},
+   "bytes": 54659,
+   "sha256": "e43479d02d865c39c9f60e68c18f72fd22b158c1aae8eb10126e01e6dd8db7de",
+   "fetched_at": "2026-11-29T19:43:58+00:00"
+  },
+  "published_H919SoU17p10.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU17p10.html",
+   "params": {},
+   "bytes": 54469,
+   "sha256": "dee3a0ac797f61c89b766de1292d28707d00c729f534e5270fd8d46945b384b4",
+   "fetched_at": "2026-11-29T19:43:58+00:00"
+  },
+  "published_H919SoU17p11.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU17p11.html",
+   "params": {},
+   "bytes": 54540,
+   "sha256": "4f22bcc778b1f5853ba305d558984ecccad8a0d3fec567baba97ba5b73616db0",
+   "fetched_at": "2026-11-29T19:43:57+00:00"
+  },
+  "published_H919SoU17p12.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU17p12.html",
+   "params": {},
+   "bytes": 54525,
+   "sha256": "a43e60628e074f0f2984e0e1d04fbe0ac206c10e4e999a248089658eeba63620",
+   "fetched_at": "2026-11-29T19:43:56+00:00"
+  },
+  "published_H919SoU17p13.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU17p13.html",
+   "params": {},
+   "bytes": 54428,
+   "sha256": "3af628f6db709b5877b28ebd8340baa983cf99638468ac626c8329e006948143",
+   "fetched_at": "2026-11-29T19:43:56+00:00"
+  },
+  "published_H919SoU17p14.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU17p14.html",
+   "params": {},
+   "bytes": 54806,
+   "sha256": "2b9e43841bedd16f078e728168bf087b39c55e50fe6c9a985cb03af790700bcb",
+   "fetched_at": "2026-11-29T19:43:55+00:00"
+  },
+  "published_H919SoU17p7.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU17p7.html",
+   "params": {},
+   "bytes": 54461,
+   "sha256": "862a618dbdd826ae86bb62c2145a0160a4ddac256932ca3a85952d7444c84e4b",
+   "fetched_at": "2026-11-29T19:43:54+00:00"
+  },
+  "published_H919SoU19p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU19p1.html",
+   "params": {},
+   "bytes": 55054,
+   "sha256": "58ecc65e795fc119e91a2ee0a8cb34e61f2ba99ca69517464c9943a06bd84e32",
+   "fetched_at": "2026-11-29T19:43:53+00:00"
+  },
+  "published_H919SoU19p10.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU19p10.html",
+   "params": {},
+   "bytes": 54553,
+   "sha256": "fb01d7a09a2974bcc9bd63d02e731e340c7225ab2e7a1145191b041ce7170fee",
+   "fetched_at": "2026-11-29T19:43:53+00:00"
+  },
+  "published_H919SoU19p11.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU19p11.html",
+   "params": {},
+   "bytes": 54819,
+   "sha256": "2c30aa8112f532c8aede5bcfd602a8c09f73b905c6c403cfd03b6cbbde477e93",
+   "fetched_at": "2026-11-29T19:43:52+00:00"
+  },
+  "published_H919SoU19p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU19p2.html",
+   "params": {},
+   "bytes": 55291,
+   "sha256": "fda7d6865ba2685d0312452a382acbf8410e8fb11142adced9d4251392f8c590",
+   "fetched_at": "2026-11-29T19:43:52+00:00"
+  },
+  "published_H919SoU19p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU19p6.html",
+   "params": {},
+   "bytes": 54991,
+   "sha256": "d1a1b9a6bc1705d4f98a0aef5e3519896ae65a430d7db72e58d6dd4d9ff650b3",
+   "fetched_at": "2026-11-29T19:43:51+00:00"
+  },
+  "published_H919SoU19p8.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU19p8.html",
+   "params": {},
+   "bytes": 54925,
+   "sha256": "3b17c2d63d77d8749de7996dce39c26164798666273023deaafbce69ecf3a90f",
+   "fetched_at": "2026-11-29T19:43:50+00:00"
+  },
+  "published_H919SoU25p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU25p1.html",
+   "params": {},
+   "bytes": 54605,
+   "sha256": "f15a999a0ff5f032c09d7d37f974b1bba6aac441641d5b78fd8d1a56517b02ce",
+   "fetched_at": "2026-11-29T19:44:20+00:00"
+  },
+  "published_H919SoU25p13.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU25p13.html",
+   "params": {},
+   "bytes": 54722,
+   "sha256": "af692c6e020edf5240d2715417d6d8c355822790406fafe757aa381222a5e8b1",
+   "fetched_at": "2026-11-29T19:44:19+00:00"
+  },
+  "published_H919SoU25p14.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU25p14.html",
+   "params": {},
+   "bytes": 54486,
+   "sha256": "a5c3d14f087a0704742c87c137c2e10a564ac3a831fb45aaae4c65d0b707ae79",
+   "fetched_at": "2026-11-29T19:44:19+00:00"
+  },
+  "published_H919SoU25p20.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU25p20.html",
+   "params": {},
+   "bytes": 54599,
+   "sha256": "1b7f84c42918a2bfe3587d5be2b3a8008773efd4160509ac0128523dbc89ceb7",
+   "fetched_at": "2026-11-29T19:44:18+00:00"
+  },
+  "published_H919SoU25p22.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU25p22.html",
+   "params": {},
+   "bytes": 54785,
+   "sha256": "8fb62d9587a86af4bb10eddd658f2dc08c4e23527dbd40a12f4f0ebad505c3c0",
+   "fetched_at": "2026-11-29T19:44:18+00:00"
+  },
+  "published_H919SoU25p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU25p3.html",
+   "params": {},
+   "bytes": 54575,
+   "sha256": "005676420ddd1c5ef9e5c2ed206a6cd8b0f161da9f8edf0e729098568a1844d8",
+   "fetched_at": "2026-11-29T19:44:17+00:00"
+  },
+  "published_H919SoU27p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU27p2.html",
+   "params": {},
+   "bytes": 54466,
+   "sha256": "3028a4babab911e88f9795da56fe9f389a7f587f0d3fc77af7d900d19bf3420c",
+   "fetched_at": "2026-11-29T19:43:28+00:00"
+  },
+  "published_H919SoU27p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU27p3.html",
+   "params": {},
+   "bytes": 54452,
+   "sha256": "54ec6507671dbed6acfebeb6a60aa5ac98fc6cc3c02b5afeb11a9949d26e9830",
+   "fetched_at": "2026-11-29T19:43:27+00:00"
+  },
+  "published_H919SoU34p10.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU34p10.html",
+   "params": {},
+   "bytes": 54614,
+   "sha256": "36745bb0a41ce2d9c267cc197290591410ff0d0098aceae2e93c752bf53937e4",
+   "fetched_at": "2026-11-29T19:44:23+00:00"
+  },
+  "published_H919SoU34p11.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU34p11.html",
+   "params": {},
+   "bytes": 54636,
+   "sha256": "7069893d86845a5ff221da2e720adbd119aec8f01301e8dad332e6412d01c71e",
+   "fetched_at": "2026-11-29T19:44:23+00:00"
+  },
+  "published_H919SoU34p12.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU34p12.html",
+   "params": {},
+   "bytes": 54605,
+   "sha256": "56d50a2bf5d25558812afd305972b6b68a70b94cd0266d4ebf9a1f3b8888efb8",
+   "fetched_at": "2026-11-29T19:44:22+00:00"
+  },
+  "published_H919SoU34p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU34p2.html",
+   "params": {},
+   "bytes": 55061,
+   "sha256": "d42f6d453d04a67eddc861c65437d263fcabbf0c080849af6fede2eefaef3461",
+   "fetched_at": "2026-11-29T19:44:22+00:00"
+  },
+  "published_H919SoU34p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU34p4.html",
+   "params": {},
+   "bytes": 54704,
+   "sha256": "0c9a0ca5f7366dd7d7b6ad945ec139103182e09bb31d7d495b38ccd80a6c35b0",
+   "fetched_at": "2026-11-29T19:44:21+00:00"
+  },
+  "published_H919SoU34p5.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU34p5.html",
+   "params": {},
+   "bytes": 54625,
+   "sha256": "87568e00590ec592ed9f140ac8ba9ac65ec92576daf48387c0b0f3e124824466",
+   "fetched_at": "2026-11-29T19:44:20+00:00"
+  },
+  "published_H919SoU3p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU3p1.html",
+   "params": {},
+   "bytes": 54425,
+   "sha256": "6a49b3c593ab04184090384a5d2c3e611ef7b069bba6df78fe816d17422bfc07",
+   "fetched_at": "2026-11-29T19:43:16+00:00"
+  },
+  "published_H919SoU3p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU3p4.html",
+   "params": {},
+   "bytes": 54533,
+   "sha256": "2720c3319891137df3130987571f5f75d477aa397110fffd4557b336085c162c",
+   "fetched_at": "2026-11-29T19:43:15+00:00"
+  },
+  "published_H919SoU3p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU3p6.html",
+   "params": {},
+   "bytes": 54546,
+   "sha256": "188c598dafae0624bb48ee8fa885eb304825d93e40ae4e4a8d8b45fe1cc3ecc1",
+   "fetched_at": "2026-11-29T19:43:15+00:00"
+  },
+  "published_H919SoU3p8.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU3p8.html",
+   "params": {},
+   "bytes": 54545,
+   "sha256": "f187e66e3e5f87b099ae908d4ff3afcd53655d08e4105bc8a3b527cea3cdd3e5",
+   "fetched_at": "2026-11-29T19:43:14+00:00"
+  },
+  "published_H919SoU3p9.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU3p9.html",
+   "params": {},
+   "bytes": 54445,
+   "sha256": "f84cd8fd0208bfa4516b0057eaff3ab58f1905ea99a0cf9d9def07a02ac9c189",
+   "fetched_at": "2026-11-29T19:43:13+00:00"
+  },
+  "published_H919SoU8p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU8p2.html",
+   "params": {},
+   "bytes": 54430,
+   "sha256": "01f48df2d6aa2d73fd20e5f1adce00624e747eee0245039d679f24ba1ef681aa",
+   "fetched_at": "2026-11-29T19:43:19+00:00"
+  },
+  "published_H919SoU9p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU9p1.html",
+   "params": {},
+   "bytes": 55061,
+   "sha256": "2981fe7c2e3cbd835aedbf40308b27677ff55dc0aeea136a49fd3e4b4589013d",
+   "fetched_at": "2026-11-29T19:43:22+00:00"
+  },
+  "published_H919SoU9p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU9p2.html",
+   "params": {},
+   "bytes": 55163,
+   "sha256": "8e0998f4d9b3d82252624a64426f682c3c1317431c0acbf4a53c8979a153bf2d",
+   "fetched_at": "2026-11-29T19:43:22+00:00"
+  },
+  "published_H919SoU9p5.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU9p5.html",
+   "params": {},
+   "bytes": 55247,
+   "sha256": "09db5f7e66d2be2a8bab6dbc71131da0ec4d33668cada24935a64b47c30d37b1",
+   "fetched_at": "2026-11-29T19:43:21+00:00"
+  },
+  "published_H919SoU9p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU9p6.html",
+   "params": {},
+   "bytes": 55210,
+   "sha256": "f6d03f5212d320b6a8e55650870e86ca78242bb9e1b9bc18184df3172fb9c6b8",
+   "fetched_at": "2026-11-29T19:43:20+00:00"
+  },
+  "published_H919SoU9p9.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919SoU9p9.html",
+   "params": {},
+   "bytes": 55257,
+   "sha256": "1ca7d84739884ce4c0ebd99e6bfb5990e2dceaea659f40806de22d4333f42b32",
+   "fetched_at": "2026-11-29T19:43:20+00:00"
+  },
+  "published_H919TU14p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919TU14p2.html",
+   "params": {},
+   "bytes": 54719,
+   "sha256": "60f3f5b886360b3fbdf35ec6de6fb636bc6ea8c6ed26936627dc8c502db994fd",
+   "fetched_at": "2026-11-29T19:43:44+00:00"
+  },
+  "published_H919UU15p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919UU15p1.html",
+   "params": {},
+   "bytes": 54552,
+   "sha256": "a6d44626b6513ea0cdf89e8baca65c26a47927e2ad7240b2e88ea93c739f1d62",
+   "fetched_at": "2026-11-29T19:43:50+00:00"
+  },
+  "published_H919UU15p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919UU15p2.html",
+   "params": {},
+   "bytes": 54888,
+   "sha256": "690afcf50b70204f1f53fea836ca54fedd0af8f08c71e513a9317f7cf077b0d5",
+   "fetched_at": "2026-11-29T19:43:49+00:00"
+  },
+  "published_H919UU15p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919UU15p3.html",
+   "params": {},
+   "bytes": 54606,
+   "sha256": "71f70c3c4662a5d56d6b5ade80847df16404d2573d9efa4c9a6c4165f50b6223",
+   "fetched_at": "2026-11-29T19:43:49+00:00"
+  },
+  "published_H919UU15p5.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919UU15p5.html",
+   "params": {},
+   "bytes": 54720,
+   "sha256": "a8316c3a0a644e52262651d6d97a78dd93bac4e9d5ba5a5255c5975b241d4b2c",
+   "fetched_at": "2026-11-29T19:43:48+00:00"
+  },
+  "published_H919UbU22p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919UbU22p1.html",
+   "params": {},
+   "bytes": 54711,
+   "sha256": "090821212c26111c0b15bd0a9c4b034c86116973941343b61db34ab11fd23a2a",
+   "fetched_at": "2026-11-29T19:43:34+00:00"
+  },
+  "published_H919UbU22p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919UbU22p2.html",
+   "params": {},
+   "bytes": 54712,
+   "sha256": "6a40ab0221e613081da84b3f528656cd1ed2703ec68b2768ff81bb8466ccce1e",
+   "fetched_at": "2026-11-29T19:43:34+00:00"
+  },
+  "published_H919UbU29p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919UbU29p2.html",
+   "params": {},
+   "bytes": 54739,
+   "sha256": "5fe36be019607f1a520455e90395e1d82704711cb51a2ff7814ba029e71d7320",
+   "fetched_at": "2026-11-29T19:44:11+00:00"
+  },
+  "published_H919UbU29p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919UbU29p3.html",
+   "params": {},
+   "bytes": 54705,
+   "sha256": "a522ee10090f0a6b1309b2b9df592efa4f68b23827b76d10aae89acea977147d",
+   "fetched_at": "2026-11-29T19:44:14+00:00"
+  },
+  "published_H919UbU29p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919UbU29p4.html",
+   "params": {},
+   "bytes": 54675,
+   "sha256": "d1f19fb065b2302bfbcb94879825842ddf8133e79319d04b61c4d3a3433cc104",
+   "fetched_at": "2026-11-29T19:44:13+00:00"
+  },
+  "published_H919UbU29p5.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919UbU29p5.html",
+   "params": {},
+   "bytes": 54680,
+   "sha256": "ca260481d1fa155bd546794df950250363e6903c77cccd016f6c0b2f97f4080a",
+   "fetched_at": "2026-11-29T19:44:12+00:00"
+  },
+  "published_H919UbU29p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919UbU29p6.html",
+   "params": {},
+   "bytes": 55120,
+   "sha256": "cecb8b15f70477fae592cc2ec7d7d585e4c2bd3a43f889e70f0223ade56acf0d",
+   "fetched_at": "2026-11-29T19:44:12+00:00"
+  },
+  "published_H919UbU4p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/H919UbU4p3.html",
+   "params": {},
+   "bytes": 54496,
+   "sha256": "e030af822d05d1348c868e6903c44663d627281eb68a5d15eee55e403c0fdb25",
+   "fetched_at": "2026-11-29T19:43:19+00:00"
+  },
+  "totals.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2021/22",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 195098,
+   "sha256": "af156dc247b981fefca53ce2dd7d73cf764ecbfe4d4c4ff6348bfd75b2ae394e",
+   "fetched_at": "2026-11-29T19:31:55+00:00"
+  }
+ },
+ "2022/23": {
+  "documents_001.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2022/23",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 1,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 735090,
+   "sha256": "4902125b71c485d8724eb5869ac7104dda9b521ca8736348ad74e3e4ef69501d",
+   "fetched_at": "2026-11-29T19:32:18+00:00"
+  },
+  "documents_002.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2022/23",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 2,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 729925,
+   "sha256": "10656a800feaf80889a5a8f7ddd14ef97c07840546d14489cd89089b41b5b7bd",
+   "fetched_at": "2026-11-29T19:32:19+00:00"
+  },
+  "documents_003.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2022/23",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 3,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 599572,
+   "sha256": "6798ec1a9d2b9856d89f07093e6a327ef1ab7615c452d4dc0edc09549d3fd47a",
+   "fetched_at": "2026-11-29T19:32:20+00:00"
+  },
+  "metadata.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2022/23",
+    "valkrets": "Gotlands län",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 906474,
+   "sha256": "b9caaaa2eb56ba6c88fa07c39bd8a2fc8b07d46205be09078ef524cb5db33d64",
+   "fetched_at": "2026-11-29T19:32:17+00:00"
+  },
+  "parties.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2022/23",
+    "gruppering": "parti",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 1626,
+   "sha256": "8fabe9865bbeff48c65b032e9b85dd7e83812602ce674ac20a78caafda1482ec",
+   "fetched_at": "2026-11-29T19:32:11+00:00"
+  },
+  "party_C.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2022/23",
+    "parti": "C",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 100533,
+   "sha256": "bf078d36573a204aea162f73d0630105fc2c6f9d0d4df7355f99f48a6262a790",
+   "fetched_at": "2026-11-29T19:32:12+00:00"
+  },
+  "party_KD.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2022/23",
+    "parti": "KD",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 100500,
+   "sha256": "e874c077284e54de70f05ec33751d48a7ad43850abb0b82de8f847e5bae311d5",
+   "fetched_at": "2026-11-29T19:32:13+00:00"
+  },
+  "party_L.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2022/23",
+    "parti": "L",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 100503,
+   "sha256": "43f68d490bdcabec24e02f8ded9558d029baea7e69a0e81c36703b8de53d555c",
+   "fetched_at": "2026-11-29T19:32:13+00:00"
+  },
+  "party_M.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2022/23",
+    "parti": "M",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 100650,
+   "sha256": "6981162a2fba9c5ba5db5425a934f0e888504c5148160cf02bab4f544e60c866",
+   "fetched_at": "2026-11-29T19:32:14+00:00"
+  },
+  "party_MP.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2022/23",
+    "parti": "MP",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 100534,
+   "sha256": "052d263e6551fd1e299004121a13956a89bb275166153daa33eb102795872d27",
+   "fetched_at": "2026-11-29T19:32:15+00:00"
+  },
+  "party_S.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2022/23",
+    "parti": "S",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 101137,
+   "sha256": "e855ffc547c576905f038ea34e5bc3adc4b80c3b30a1ba0c58b0667c641002d8",
+   "fetched_at": "2026-11-29T19:32:15+00:00"
+  },
+  "party_SD.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2022/23",
+    "parti": "SD",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 100717,
+   "sha256": "32ef589d9479534d211531b48aaa9957c8832f9c4486016a8b09bb53603338c9",
+   "fetched_at": "2026-11-29T19:32:16+00:00"
+  },
+  "party_V.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2022/23",
+    "parti": "V",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 100514,
+   "sha256": "145489a38595384a579c7dfae838a5d60b5604270e0888617996d36ecec12bb4",
+   "fetched_at": "2026-11-29T19:32:17+00:00"
+  },
+  "party_none.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2022/23",
+    "parti": "-",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 40042,
+   "sha256": "0d88a298edb2f779be112cc96531ab25f3beb9835b2a99a62218fbb11fa44e8a",
+   "fetched_at": "2026-11-29T19:32:12+00:00"
+  },
+  "published_HA191017-1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA191017-1.html",
+   "params": {},
+   "bytes": 52844,
+   "sha256": "c32726c949639a077e344acc8915efeb8f44054875cb014c7234e3f3798b01cf",
+   "fetched_at": "2026-11-29T19:44:27+00:00"
+  },
+  "published_HA19CU15p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19CU15p2.html",
+   "params": {},
+   "bytes": 54521,
+   "sha256": "a3f36184fe087b0a4b04fbc27ae6df99510c1c706e50a548cce2fd3e0c8b5820",
+   "fetched_at": "2026-11-29T19:44:30+00:00"
+  },
+  "published_HA19JuU32p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19JuU32p2.html",
+   "params": {},
+   "bytes": 54606,
+   "sha256": "b6010e990d249e134aae69917b9952c1b11742a6dcd777e3d4ff32d309dc680f",
+   "fetched_at": "2026-11-29T19:44:42+00:00"
+  },
+  "published_HA19KU16p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19KU16p1.html",
+   "params": {},
+   "bytes": 54557,
+   "sha256": "8d8f9dc71b6fea22b91fdb28ae57e11f7d2732fa29791aff67366833e578f10e",
+   "fetched_at": "2026-11-29T19:44:29+00:00"
+  },
+  "published_HA19KU16p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19KU16p2.html",
+   "params": {},
+   "bytes": 54460,
+   "sha256": "dda1a512336498b06d641521329a73411a7f2b545a27fd35ea5da59ad02cbaac",
+   "fetched_at": "2026-11-29T19:44:29+00:00"
+  },
+  "published_HA19KU35p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19KU35p1.html",
+   "params": {},
+   "bytes": 54570,
+   "sha256": "884ab7922e7c07e81d7de8540f865ec846410bc0afe1c2e8b4ee5de8003f812d",
+   "fetched_at": "2026-11-29T19:44:39+00:00"
+  },
+  "published_HA19KU41p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19KU41p1.html",
+   "params": {},
+   "bytes": 54573,
+   "sha256": "62199589e5f2fe8ba9e0b05482eb56aad77081a20842971d4f1efcfeaded59d6",
+   "fetched_at": "2026-11-29T19:44:41+00:00"
+  },
+  "published_HA19NU10p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19NU10p1.html",
+   "params": {},
+   "bytes": 54761,
+   "sha256": "bcee06cee6ffbb2948ab98e74dfc253887746f0677aa0f8ac08db7a3d34249f3",
+   "fetched_at": "2026-11-29T19:44:28+00:00"
+  },
+  "published_HA19NU9p10.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19NU9p10.html",
+   "params": {},
+   "bytes": 54481,
+   "sha256": "0389f6e767f79b8017c9d52ee3c33f8c864a009291f8ae773592df4b9ae621e2",
+   "fetched_at": "2026-11-29T19:44:38+00:00"
+  },
+  "published_HA19NU9p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19NU9p2.html",
+   "params": {},
+   "bytes": 54574,
+   "sha256": "ebd16b9d8139c450e3d0729f1ae94ec9d9dfae119bab99cd51f4e4e44493edc7",
+   "fetched_at": "2026-11-29T19:44:38+00:00"
+  },
+  "published_HA19NU9p21.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19NU9p21.html",
+   "params": {},
+   "bytes": 54577,
+   "sha256": "6e0c8b48547c738917d6c831326ba55a758a4ecccf4bfe0bffe2dc231866b260",
+   "fetched_at": "2026-11-29T19:44:37+00:00"
+  },
+  "published_HA19NU9p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19NU9p3.html",
+   "params": {},
+   "bytes": 54557,
+   "sha256": "b1a9882e6b35d5373962fa37b495f00b404857cfb51a1539c6133f790ac40c29",
+   "fetched_at": "2026-11-29T19:44:37+00:00"
+  },
+  "published_HA19NU9p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19NU9p6.html",
+   "params": {},
+   "bytes": 54561,
+   "sha256": "e29dc63c37308417ed240f4c22f9c06b79c82eae6cc6080e6d56a9539c446347",
+   "fetched_at": "2026-11-29T19:44:36+00:00"
+  },
+  "published_HA19NU9p7.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19NU9p7.html",
+   "params": {},
+   "bytes": 54611,
+   "sha256": "b6ea26897e601e073c4b27ce1ba5f8b47f621d7ea1047cd9f0ef0b8c8ce4d1b8",
+   "fetched_at": "2026-11-29T19:44:36+00:00"
+  },
+  "published_HA19SfU19p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19SfU19p1.html",
+   "params": {},
+   "bytes": 54624,
+   "sha256": "d1ef68a3163c811ac798e9b201978dc11987cafd4884cb9873be5b13a27d3242",
+   "fetched_at": "2026-11-29T19:44:40+00:00"
+  },
+  "published_HA19SkU17p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19SkU17p1.html",
+   "params": {},
+   "bytes": 54648,
+   "sha256": "8efce96ca80d2fcda8070900db5f94d717346d1bc405be3f9185ab65143c382d",
+   "fetched_at": "2026-11-29T19:44:41+00:00"
+  },
+  "published_HA19SkU17p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19SkU17p2.html",
+   "params": {},
+   "bytes": 54628,
+   "sha256": "260627d25f7a017f23f6683a820917c71267d12370086884a1d3690da44b008d",
+   "fetched_at": "2026-11-29T19:44:40+00:00"
+  },
+  "published_HA19SkU22p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19SkU22p1.html",
+   "params": {},
+   "bytes": 55279,
+   "sha256": "548c6e28df66c52ded3284ba82683fb53d933c4ee59e53b63b954bfaea98d331",
+   "fetched_at": "2026-11-29T19:44:42+00:00"
+  },
+  "published_HA19SkU8p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19SkU8p1.html",
+   "params": {},
+   "bytes": 54428,
+   "sha256": "743678477958fb844b8ecf58c31ae332397e6c4888b1f07f1845612fc7261364",
+   "fetched_at": "2026-11-29T19:44:34+00:00"
+  },
+  "published_HA19SkU8p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19SkU8p3.html",
+   "params": {},
+   "bytes": 54837,
+   "sha256": "2f08f06326e708aadcc91e8f76378143f4839183f10eb7e756dda8fd89d5c1b2",
+   "fetched_at": "2026-11-29T19:44:33+00:00"
+  },
+  "published_HA19SkU8p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19SkU8p4.html",
+   "params": {},
+   "bytes": 54438,
+   "sha256": "dff79e123f8ee635e3c508be102862529ef8e6c08d696a70b8156ed2341d22aa",
+   "fetched_at": "2026-11-29T19:44:32+00:00"
+  },
+  "published_HA19SkU8p5.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19SkU8p5.html",
+   "params": {},
+   "bytes": 55230,
+   "sha256": "62652a6a8c7f6be188716740bd6f5d86d08ce2de92156c1cf299bd0a10d16460",
+   "fetched_at": "2026-11-29T19:44:35+00:00"
+  },
+  "published_HA19SkU8p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19SkU8p6.html",
+   "params": {},
+   "bytes": 54486,
+   "sha256": "6855aecc00a893258e57d60636e41a3ef5bfbfe37aa06e761a4832174225c578",
+   "fetched_at": "2026-11-29T19:44:34+00:00"
+  },
+  "published_HA19UU3p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19UU3p1.html",
+   "params": {},
+   "bytes": 54556,
+   "sha256": "f47d0e10bdad31fdbfcc936ecb9e7b998e45a43728a0b468dfefa1a08bd03b12",
+   "fetched_at": "2026-11-29T19:44:32+00:00"
+  },
+  "published_HA19UU3p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19UU3p2.html",
+   "params": {},
+   "bytes": 54554,
+   "sha256": "b500f8b193e443adbf2910328cfdcd0530ebbc0aa6af0f9b0f9dbc8a86940b55",
+   "fetched_at": "2026-11-29T19:44:31+00:00"
+  },
+  "published_HA19UU3p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19UU3p3.html",
+   "params": {},
+   "bytes": 54643,
+   "sha256": "82c43fc839593fcf83963dc12541221b176508733c3e3aabb479a5d664756c60",
+   "fetched_at": "2026-11-29T19:44:31+00:00"
+  },
+  "published_HA19UU3p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HA19UU3p4.html",
+   "params": {},
+   "bytes": 54842,
+   "sha256": "d222ca412a4a5ac571f8f51bb6c5c591230bfa9fdc2ef5db9708b33e30366eb2",
+   "fetched_at": "2026-11-29T19:44:30+00:00"
+  },
+  "totals.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2022/23",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 103515,
+   "sha256": "c4c58f459db73bd2dd6ec531d9a61f61fd17741f594305acc803952e41bdb88f",
+   "fetched_at": "2026-11-29T19:32:10+00:00"
+  },
+  "vote_922CFC33-E4D2-4F3C-A819-E2927BE94B51.json.gz": {
+   "url": "https://data.riksdagen.se/votering/922CFC33-E4D2-4F3C-A819-E2927BE94B51/json",
+   "params": {},
+   "bytes": 286475,
+   "sha256": "7052894c9be54d658902c67bb69378c3d2042dd576e11ae03ac8833acdd84897",
+   "fetched_at": "2026-11-29T19:32:21+00:00"
+  },
+  "vote_EF69EB19-8728-43EE-A040-ABEFBD8211D4.json.gz": {
+   "url": "https://data.riksdagen.se/votering/EF69EB19-8728-43EE-A040-ABEFBD8211D4/json",
+   "params": {},
+   "bytes": 286376,
+   "sha256": "610b57b37a26fd9719ca9cdf28ee2a90096c5c0057a622f280970a7d81fd6bc1",
+   "fetched_at": "2026-11-29T19:32:22+00:00"
+  },
+  "vote_F6E4E389-CE5F-4858-9ABA-DF86A1158E2A.json.gz": {
+   "url": "https://data.riksdagen.se/votering/F6E4E389-CE5F-4858-9ABA-DF86A1158E2A/json",
+   "params": {},
+   "bytes": 286434,
+   "sha256": "aaa2d001e87fc8947368d86c55e674d7b3ec6d9e6adc600b632059bc4dfb990e",
+   "fetched_at": "2026-11-29T19:32:23+00:00"
+  }
+ },
+ "2023/24": {
+  "documents_001.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2023/24",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 1,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 737004,
+   "sha256": "3d3973eb1b372e0a19c54c398e1923fe2b6d933fe7d74203237dbacbb2cea22e",
+   "fetched_at": "2026-11-29T19:32:32+00:00"
+  },
+  "documents_002.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2023/24",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 2,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 728033,
+   "sha256": "c80a090b1e11ed9a92a39dbb4ea5568ad3ed0aae66588da47f7acf20b0d482d5",
+   "fetched_at": "2026-11-29T19:32:33+00:00"
+  },
+  "documents_003.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2023/24",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 3,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 703300,
+   "sha256": "afc11d959c3d1d5c4d5ea6d668d16eb2e90e3c3b704a4058a1c1ca080299e4f2",
+   "fetched_at": "2026-11-29T19:32:34+00:00"
+  },
+  "metadata.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2023/24",
+    "valkrets": "Gotlands län",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 952284,
+   "sha256": "52db11ebd08a8c5cb09a401cd0523cd47976120686aa971d3e19a410b6ec9664",
+   "fetched_at": "2026-11-29T19:32:31+00:00"
+  },
+  "parties.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2023/24",
+    "gruppering": "parti",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 1628,
+   "sha256": "4cf88048a55c08633ae561b25dbbda0ca4919ce85d40a1edebafbf8fde302d1f",
+   "fetched_at": "2026-11-29T19:32:24+00:00"
+  },
+  "party_C.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2023/24",
+    "parti": "C",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 105657,
+   "sha256": "e80efc752c4bda01b9e044daffefab812823d7d5efb628cf6927f0ba16a75d03",
+   "fetched_at": "2026-11-29T19:32:26+00:00"
+  },
+  "party_KD.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2023/24",
+    "parti": "KD",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 105632,
+   "sha256": "dada6b22842e65c3232545f69e51f98afa94ba2216ddd3654c97fd21b7d38d13",
+   "fetched_at": "2026-11-29T19:32:26+00:00"
+  },
+  "party_L.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2023/24",
+    "parti": "L",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 105631,
+   "sha256": "954fdf6652285ac76141883e2ea866f79c242b105b98f25dfc9e0770b2239355",
+   "fetched_at": "2026-11-29T19:32:27+00:00"
+  },
+  "party_M.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2023/24",
+    "parti": "M",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 105840,
+   "sha256": "b084b4305ae523e02d1440bb35c46c8eae4be5b904e18ac12bc12099f333445a",
+   "fetched_at": "2026-11-29T19:32:27+00:00"
+  },
+  "party_MP.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2023/24",
+    "parti": "MP",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 105662,
+   "sha256": "83a31dece7e15725039fe7cdd54b023e9203f0dd8592dd1e897301a1e4d481ac",
+   "fetched_at": "2026-11-29T19:32:28+00:00"
+  },
+  "party_S.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2023/24",
+    "parti": "S",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 106274,
+   "sha256": "abdf5a23b0168f6e19fba5866b7a708f9b64e28527a180443b458ea24420c17e",
+   "fetched_at": "2026-11-29T19:32:29+00:00"
+  },
+  "party_SD.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2023/24",
+    "parti": "SD",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 105956,
+   "sha256": "0ce4c3c8e9cbc226a0970351928b3e56cda20c7c1ae2267b523009f0ceb9464f",
+   "fetched_at": "2026-11-29T19:32:29+00:00"
+  },
+  "party_V.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2023/24",
+    "parti": "V",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 105654,
+   "sha256": "a94111b3ef391902afbcce053944920307b4a0a491dc640cb93434b3037384da",
+   "fetched_at": "2026-11-29T19:32:30+00:00"
+  },
+  "party_none.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2023/24",
+    "parti": "-",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 104850,
+   "sha256": "fd2d8551b9dfbc84de4dd4c7e2377d1e189b3fc7975e82465a707fa132e73c6c",
+   "fetched_at": "2026-11-29T19:32:25+00:00"
+  },
+  "published_HB190117-1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB190117-1.html",
+   "params": {},
+   "bytes": 53576,
+   "sha256": "eb30aa2fbfc20c696ea447e672c60c6a040469b649ac3ac5dbe6c6dbe0552138",
+   "fetched_at": "2026-11-29T19:44:46+00:00"
+  },
+  "published_HB19CU18p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19CU18p1.html",
+   "params": {},
+   "bytes": 54945,
+   "sha256": "c48336b554b9f43c92687e0ca693dc416da3e22e988f1a82cae15924f9a8592e",
+   "fetched_at": "2026-11-29T19:44:45+00:00"
+  },
+  "published_HB19CU19p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19CU19p2.html",
+   "params": {},
+   "bytes": 54645,
+   "sha256": "17dc077912968741662703843e7fba1517fffa1044d66eff7587acd176e2ce32",
+   "fetched_at": "2026-11-29T19:44:51+00:00"
+  },
+  "published_HB19CU8p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19CU8p2.html",
+   "params": {},
+   "bytes": 54809,
+   "sha256": "bcebd216a16db545a8dee829cf02bfce4a6acecb9aac6fa47524e4e7111d9983",
+   "fetched_at": "2026-11-29T19:44:44+00:00"
+  },
+  "published_HB19FöU12p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19FöU12p2.html",
+   "params": {},
+   "bytes": 54821,
+   "sha256": "7bd88433ae299f8cfd88b65353a35b7cd00d5df7ed13281e2fe0543ac5d3be92",
+   "fetched_at": "2026-11-29T19:44:59+00:00"
+  },
+  "published_HB19FöU2p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19FöU2p1.html",
+   "params": {},
+   "bytes": 55092,
+   "sha256": "a235664776acf5e743896e79f31fdf00e7d586eb281401069868be704a949897",
+   "fetched_at": "2026-11-29T19:44:49+00:00"
+  },
+  "published_HB19FöU2p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19FöU2p2.html",
+   "params": {},
+   "bytes": 54625,
+   "sha256": "c2b3b9c35d72b22d3314aa54a383e13c8f93faf657484b10f7c16d9e1e8ae785",
+   "fetched_at": "2026-11-29T19:44:48+00:00"
+  },
+  "published_HB19FöU2p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19FöU2p4.html",
+   "params": {},
+   "bytes": 55092,
+   "sha256": "9c1bfd9bd99e603dd3c1a2a93fecd004ba19c03559fb5739174a6630cb3f51ea",
+   "fetched_at": "2026-11-29T19:44:48+00:00"
+  },
+  "published_HB19FöU2p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19FöU2p6.html",
+   "params": {},
+   "bytes": 54624,
+   "sha256": "fa39256318c6404797128cfba06a3c8e55c43988d44619b237fe5dcd75dc603c",
+   "fetched_at": "2026-11-29T19:44:47+00:00"
+  },
+  "published_HB19FöU2p7.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19FöU2p7.html",
+   "params": {},
+   "bytes": 54795,
+   "sha256": "5c0bbbfcec5b43856bce46d52c7e0f7894ac567c2c684afda7ca907fcb7b9f49",
+   "fetched_at": "2026-11-29T19:44:47+00:00"
+  },
+  "published_HB19JuU11p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19JuU11p1.html",
+   "params": {},
+   "bytes": 54654,
+   "sha256": "0e9edd8112311ac8b064dae90d04d96ee0fe7452fd0302356b3099ff24fac3e8",
+   "fetched_at": "2026-11-29T19:44:49+00:00"
+  },
+  "published_HB19JuU23p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19JuU23p1.html",
+   "params": {},
+   "bytes": 54702,
+   "sha256": "3ac0b1da7cf48e2b644d8d80a2fa63cc0411de850c398a88c9952a2640c94058",
+   "fetched_at": "2026-11-29T19:44:52+00:00"
+  },
+  "published_HB19JuU23p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19JuU23p2.html",
+   "params": {},
+   "bytes": 54816,
+   "sha256": "3d4ccba223e54a621c5719da45dfee988aac59e2bd1c497f0258b73f6d5719a4",
+   "fetched_at": "2026-11-29T19:44:51+00:00"
+  },
+  "published_HB19JuU30p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19JuU30p1.html",
+   "params": {},
+   "bytes": 54856,
+   "sha256": "32b56c39f22be93a9b511546a5acc4dfb29cd78fa625c53839dc59bbe76f34ef",
+   "fetched_at": "2026-11-29T19:44:50+00:00"
+  },
+  "published_HB19JuU6p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19JuU6p1.html",
+   "params": {},
+   "bytes": 54898,
+   "sha256": "e5a92252a0415bcb1a1831e12d87b771ce1d50be0502a49634bfa297eb2dfd0d",
+   "fetched_at": "2026-11-29T19:44:45+00:00"
+  },
+  "published_HB19MJU17p16.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19MJU17p16.html",
+   "params": {},
+   "bytes": 54744,
+   "sha256": "d1e5b16254c42b31e233736ef6b7f68344f8d8c2137284701d251a33693054d5",
+   "fetched_at": "2026-11-29T19:44:58+00:00"
+  },
+  "published_HB19MJU17p18.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19MJU17p18.html",
+   "params": {},
+   "bytes": 54686,
+   "sha256": "f97e045933267bb08c1c45d2ceba7443526edeb6b8933cca0d848eb9ecad97df",
+   "fetched_at": "2026-11-29T19:44:57+00:00"
+  },
+  "published_HB19MJU17p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19MJU17p2.html",
+   "params": {},
+   "bytes": 54773,
+   "sha256": "d90376e11ca315c831d88298ad3d45ce2effdd62f74a2e5382a8fb51127477f0",
+   "fetched_at": "2026-11-29T19:44:57+00:00"
+  },
+  "published_HB19MJU17p26.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19MJU17p26.html",
+   "params": {},
+   "bytes": 54804,
+   "sha256": "0988ef0374d5263e15207ca774c897f1652c4bddf06ba322bd8b990b74af097b",
+   "fetched_at": "2026-11-29T19:44:56+00:00"
+  },
+  "published_HB19MJU17p28.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19MJU17p28.html",
+   "params": {},
+   "bytes": 54933,
+   "sha256": "96d46166e0af2d5073f9aeb40accb7142a59c772144a3ee40d4e4ead1dbf91f6",
+   "fetched_at": "2026-11-29T19:44:56+00:00"
+  },
+  "published_HB19MJU17p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19MJU17p6.html",
+   "params": {},
+   "bytes": 55140,
+   "sha256": "68504c52dc4e4d57a6cbce1881ac88e26e1a25eed76e9a75f67e061a29744a95",
+   "fetched_at": "2026-11-29T19:44:55+00:00"
+  },
+  "published_HB19NU17p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19NU17p1.html",
+   "params": {},
+   "bytes": 54688,
+   "sha256": "aec0653bc0ff060e6294d304b3a8f8ea62c2b18fbea8753ee44b255c8f50397d",
+   "fetched_at": "2026-11-29T19:44:55+00:00"
+  },
+  "published_HB19NU17p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19NU17p2.html",
+   "params": {},
+   "bytes": 55479,
+   "sha256": "a1b6918dfe3f2cfdfffde05ae4de3953d311f7ff769f7c89f65ef1e5363dcd4f",
+   "fetched_at": "2026-11-29T19:44:54+00:00"
+  },
+  "published_HB19SfU5p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19SfU5p1.html",
+   "params": {},
+   "bytes": 54774,
+   "sha256": "de75d05e37528fc8248e3978156c29d287ac4a9a5a634e468fbff582ae60174f",
+   "fetched_at": "2026-11-29T19:44:44+00:00"
+  },
+  "published_HB19SfU5p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19SfU5p2.html",
+   "params": {},
+   "bytes": 54778,
+   "sha256": "eae2db431685752196519622ff882e9a75a8d128f6e67eb9746a264ab87f56c3",
+   "fetched_at": "2026-11-29T19:44:43+00:00"
+  },
+  "published_HB19SoU25p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19SoU25p1.html",
+   "params": {},
+   "bytes": 54735,
+   "sha256": "8be7b42cbc30eff9ee1843bd53e6611c56b19801f5d6e3f7eef1c590ccd2a288",
+   "fetched_at": "2026-11-29T19:44:53+00:00"
+  },
+  "published_HB19SoU25p13.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19SoU25p13.html",
+   "params": {},
+   "bytes": 54809,
+   "sha256": "dde3fc1cae07f9d8267e2f4b544024363a2d9484a91106e1827d2834bab06de0",
+   "fetched_at": "2026-11-29T19:44:53+00:00"
+  },
+  "published_HB19SoU25p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19SoU25p3.html",
+   "params": {},
+   "bytes": 54857,
+   "sha256": "00a37097b386547981d61af0e104162ce8af5c23b54477475d1fc3c35a10fbd9",
+   "fetched_at": "2026-11-29T19:44:52+00:00"
+  },
+  "published_HB19UU9p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HB19UU9p1.html",
+   "params": {},
+   "bytes": 54969,
+   "sha256": "aaa0527ddca4381ee4a1e27185b7be6f450718334279da06ece2feafc708fb5d",
+   "fetched_at": "2026-11-29T19:44:58+00:00"
+  },
+  "totals.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2023/24",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 108804,
+   "sha256": "550c26f64a9286655cac73fb0733d25a705e13ca335c22fb4755dd669d8ee1f9",
+   "fetched_at": "2026-11-29T19:32:24+00:00"
+  },
+  "vote_01D45D5D-CF7E-4F48-992D-07DF6163674A.json.gz": {
+   "url": "https://data.riksdagen.se/votering/01D45D5D-CF7E-4F48-992D-07DF6163674A/json",
+   "params": {},
+   "bytes": 286121,
+   "sha256": "b2b664a720233d4ffb9d1fdd0df38f7b16d773c62a1f392306087ff8bf6fc171",
+   "fetched_at": "2026-11-29T19:32:35+00:00"
+  },
+  "vote_29566432-DDDF-4B5F-8CA7-2A262D4F38D8.json.gz": {
+   "url": "https://data.riksdagen.se/votering/29566432-DDDF-4B5F-8CA7-2A262D4F38D8/json",
+   "params": {},
+   "bytes": 286370,
+   "sha256": "81f1f88f3d15b447b9baa01abf66b64a0b10f96fa7d1ffdb1d5d3c7efe9843d4",
+   "fetched_at": "2026-11-29T19:32:36+00:00"
+  },
+  "vote_35B5E914-F3FD-45C4-AE5F-A9539273E361.json.gz": {
+   "url": "https://data.riksdagen.se/votering/35B5E914-F3FD-45C4-AE5F-A9539273E361/json",
+   "params": {},
+   "bytes": 285488,
+   "sha256": "01862e1ff516d76964f1a984ca8e1b4a602d7400f50c3e147473b7815e13d69d",
+   "fetched_at": "2026-11-29T19:32:37+00:00"
+  },
+  "vote_46B018B4-3F64-4613-883C-F160032658BE.json.gz": {
+   "url": "https://data.riksdagen.se/votering/46B018B4-3F64-4613-883C-F160032658BE/json",
+   "params": {},
+   "bytes": 285568,
+   "sha256": "d21590d389d1ff7799c51d6642c747593a2a07b435defe452d6425816326ae5e",
+   "fetched_at": "2026-11-29T19:32:38+00:00"
+  },
+  "vote_80A3897F-405B-49D8-BB93-166BF92E72BE.json.gz": {
+   "url": "https://data.riksdagen.se/votering/80A3897F-405B-49D8-BB93-166BF92E72BE/json",
+   "params": {},
+   "bytes": 286725,
+   "sha256": "14c45c9e601779bfc55a28f49347032f9f201ffc08d399e24b6cba1e52058e0a",
+   "fetched_at": "2026-11-29T19:32:40+00:00"
+  }
+ },
+ "2024/25": {
+  "documents_001.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2024/25",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 1,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 739189,
+   "sha256": "a964f544334c36777d2d01f4d1b7f08949823fc8bb62bf1f85171f216d688744",
+   "fetched_at": "2026-11-29T19:32:48+00:00"
+  },
+  "documents_002.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2024/25",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 2,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 734977,
+   "sha256": "7a6cdcc69935e49768411e558a9d967ff2bd446affb20c59f53b3ae15c1692ba",
+   "fetched_at": "2026-11-29T19:32:49+00:00"
+  },
+  "documents_003.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2024/25",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 3,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 737226,
+   "sha256": "994ee71c9eeb7b30e4632d42cdd90ae3f31bd118f41bb57dae1d45945dafec0a",
+   "fetched_at": "2026-11-29T19:32:50+00:00"
+  },
+  "documents_004.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2024/25",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 4,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 192595,
+   "sha256": "90cd966da0fe4dce312788f77d55329dc31f57bae981348b12770825fcdd128a",
+   "fetched_at": "2026-11-29T19:32:51+00:00"
+  },
+  "metadata.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2024/25",
+    "valkrets": "Gotlands län",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 1044060,
+   "sha256": "92bd1476012e482bb68c99dc96ddaa71f2f1b4ffbf3f1f469a2e86cf8aceb100",
+   "fetched_at": "2026-11-29T19:32:47+00:00"
+  },
+  "parties.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2024/25",
+    "gruppering": "parti",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 1633,
+   "sha256": "67aaf14445022551185f0ea1ac8dd209047fc175ba8b0c56e31030c00995fff5",
+   "fetched_at": "2026-11-29T19:32:41+00:00"
+  },
+  "party_C.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2024/25",
+    "parti": "C",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 115746,
+   "sha256": "b4dccd0d4ca737e85884e5d2716604cb69bdb5d9cc5c1bb240712115e7dbb6b2",
+   "fetched_at": "2026-11-29T19:32:42+00:00"
+  },
+  "party_KD.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2024/25",
+    "parti": "KD",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 115724,
+   "sha256": "c705b2cc331f111265802c8be8c4f5d849b57cadc1d035267df98dba2eedbc10",
+   "fetched_at": "2026-11-29T19:32:43+00:00"
+  },
+  "party_L.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2024/25",
+    "parti": "L",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 115713,
+   "sha256": "2ec3d6b6662fa98d99e2efb54637cf6f9e133439e0b2e1f11e01a4e712913e67",
+   "fetched_at": "2026-11-29T19:32:43+00:00"
+  },
+  "party_M.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2024/25",
+    "parti": "M",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 115902,
+   "sha256": "24a46d62dd09d3bddddba3ee831957133b950b89205e820bb113e528e5de7d12",
+   "fetched_at": "2026-11-29T19:32:44+00:00"
+  },
+  "party_MP.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2024/25",
+    "parti": "MP",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 115750,
+   "sha256": "8691384d0fdf3a608156c0662730df7245c965ba2970fcdb9104561c92fb58ae",
+   "fetched_at": "2026-11-29T19:32:45+00:00"
+  },
+  "party_S.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2024/25",
+    "parti": "S",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 116435,
+   "sha256": "014c2c4099127a433feb9f92a9b7c605f44304a58f5868ea08b938be0d71ae21",
+   "fetched_at": "2026-11-29T19:32:45+00:00"
+  },
+  "party_SD.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2024/25",
+    "parti": "SD",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 116120,
+   "sha256": "d4024786aed003a3a285eccd4c44f365bf979c1b101d76fc4e935f7bdc29227c",
+   "fetched_at": "2026-11-29T19:32:46+00:00"
+  },
+  "party_V.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2024/25",
+    "parti": "V",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 115750,
+   "sha256": "6810864d171a89c8a1b245d7ee1bc81ed8356331802a1f47510d1f6f8a6489a1",
+   "fetched_at": "2026-11-29T19:32:46+00:00"
+  },
+  "party_none.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2024/25",
+    "parti": "-",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 114901,
+   "sha256": "45b7d02a60d33eb72af4fc72555e9919a66a495c704926d20e109482dfd759e7",
+   "fetched_at": "2026-11-29T19:32:41+00:00"
+  },
+  "published_HC19AU3p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19AU3p2.html",
+   "params": {},
+   "bytes": 54798,
+   "sha256": "edcc963c598791baf4f300f9b35fd8223cf33e3d911d5879a2d0b7332dda51d0",
+   "fetched_at": "2026-11-29T19:45:01+00:00"
+  },
+  "published_HC19AU3p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19AU3p3.html",
+   "params": {},
+   "bytes": 54777,
+   "sha256": "72fe7f08e95594d4c7a28c201091927f25d8a9dd1d9adeb8934edf8b6da92ee7",
+   "fetched_at": "2026-11-29T19:45:00+00:00"
+  },
+  "published_HC19CU17p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19CU17p2.html",
+   "params": {},
+   "bytes": 54677,
+   "sha256": "697c30fa941862af51679db2136e0b775df898ab3e27d2239a83b32678b4c2ce",
+   "fetched_at": "2026-11-29T19:45:15+00:00"
+  },
+  "published_HC19CU17p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19CU17p3.html",
+   "params": {},
+   "bytes": 54668,
+   "sha256": "4589c5f52eba03481bca2a9f27abff74c2b58b93f699d8de54991f374d6f4f92",
+   "fetched_at": "2026-11-29T19:45:14+00:00"
+  },
+  "published_HC19JuU27p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19JuU27p1.html",
+   "params": {},
+   "bytes": 54660,
+   "sha256": "41f64e6f8156b902baa7f8d59b387fcb4a976f95af6d4d3ed2728deb02b3107e",
+   "fetched_at": "2026-11-29T19:45:07+00:00"
+  },
+  "published_HC19JuU27p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19JuU27p2.html",
+   "params": {},
+   "bytes": 54782,
+   "sha256": "88ef37a511a356c221a2a9d8ecf68d1429bd0bb02e836963e695916eb54513ea",
+   "fetched_at": "2026-11-29T19:45:06+00:00"
+  },
+  "published_HC19JuU27p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19JuU27p4.html",
+   "params": {},
+   "bytes": 54855,
+   "sha256": "a77d0ecd0c7f9cc9ee348f0d29089ab9394d02786da22d930ef53f63010e960f",
+   "fetched_at": "2026-11-29T19:45:06+00:00"
+  },
+  "published_HC19JuU30p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19JuU30p1.html",
+   "params": {},
+   "bytes": 54817,
+   "sha256": "d6c531ec9cc301ac15d824472889324c36c5e1502562f529f670a1e112958ff7",
+   "fetched_at": "2026-11-29T19:45:17+00:00"
+  },
+  "published_HC19JuU30p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19JuU30p3.html",
+   "params": {},
+   "bytes": 55191,
+   "sha256": "5e1f4a6cad0d1dc081f72f31533fd4fa48298ee5b030077455e92c4fa5cac89c",
+   "fetched_at": "2026-11-29T19:45:16+00:00"
+  },
+  "published_HC19JuU30p5.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19JuU30p5.html",
+   "params": {},
+   "bytes": 55406,
+   "sha256": "42d5e6fee98894c1e3883a9d342404f3c6046f7f7564b7894d3527cff7abf6a5",
+   "fetched_at": "2026-11-29T19:45:16+00:00"
+  },
+  "published_HC19KU19p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19KU19p1.html",
+   "params": {},
+   "bytes": 54618,
+   "sha256": "b76d6a32ea0bde1fcb5220c6ca16197e28356d2cbce4ea9f24685bd4ad8a3892",
+   "fetched_at": "2026-11-29T19:45:14+00:00"
+  },
+  "published_HC19KU19p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19KU19p3.html",
+   "params": {},
+   "bytes": 54643,
+   "sha256": "716e2ef9099d28fe505c8c853c6cacad3a7048b11ef0542e5403f3eb0d987c61",
+   "fetched_at": "2026-11-29T19:45:13+00:00"
+  },
+  "published_HC19NU14p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19NU14p1.html",
+   "params": {},
+   "bytes": 55014,
+   "sha256": "1f0dd8663451fb2094ed0ea1a6f68c5e127d688b6b1dcc510d9213f1c3f9b20d",
+   "fetched_at": "2026-11-29T19:45:10+00:00"
+  },
+  "published_HC19NU14p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19NU14p2.html",
+   "params": {},
+   "bytes": 54865,
+   "sha256": "75b155e1e7554704c088f88eb7ebbff194f3a03d9f4693e6e8d664fe917fafbc",
+   "fetched_at": "2026-11-29T19:45:10+00:00"
+  },
+  "published_HC19SfU17p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19SfU17p1.html",
+   "params": {},
+   "bytes": 54614,
+   "sha256": "4e122fa4b8f092b8f2f6ee1290e5606d8def6a27523ee84444c151fbfd242f48",
+   "fetched_at": "2026-11-29T19:45:09+00:00"
+  },
+  "published_HC19SfU17p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19SfU17p2.html",
+   "params": {},
+   "bytes": 54638,
+   "sha256": "3b19ab6497f35dfa7b0b1d3277b57aae48c38b0fa9fa5c473461be34d0b649dc",
+   "fetched_at": "2026-11-29T19:45:09+00:00"
+  },
+  "published_HC19SfU17p5.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19SfU17p5.html",
+   "params": {},
+   "bytes": 54638,
+   "sha256": "a4c969aed32a31cce5e8a5472dd992806b4bdff345a14e49b8fa6ff4086819b0",
+   "fetched_at": "2026-11-29T19:45:08+00:00"
+  },
+  "published_HC19SfU17p7.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19SfU17p7.html",
+   "params": {},
+   "bytes": 54636,
+   "sha256": "4f61e3b847a60952dba40b3179c9fff7380238a30c8784ec0d379164ac46df92",
+   "fetched_at": "2026-11-29T19:45:08+00:00"
+  },
+  "published_HC19SkU3p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19SkU3p1.html",
+   "params": {},
+   "bytes": 60248,
+   "sha256": "ddf24782b7434ceee04bcaa4abbf49c5bee47220dead3d2cc064cb356d565631",
+   "fetched_at": "2026-11-29T19:45:00+00:00"
+  },
+  "published_HC19SoU24p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19SoU24p1.html",
+   "params": {},
+   "bytes": 54811,
+   "sha256": "e4117eed8540cd7eb51300e113fc539171b6c985144cf1d58b3fb2b09dda2916",
+   "fetched_at": "2026-11-29T19:45:11+00:00"
+  },
+  "published_HC19SoU24p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19SoU24p2.html",
+   "params": {},
+   "bytes": 54868,
+   "sha256": "c7ecb7f23e2ecf877d5ca3ee7eae1af11778f8050971d59728845f429ca05319",
+   "fetched_at": "2026-11-29T19:45:12+00:00"
+  },
+  "published_HC19SoU24p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19SoU24p3.html",
+   "params": {},
+   "bytes": 55034,
+   "sha256": "8476e80a4ac7e53b7f57725d092a5c53ae1f8e3e715e0e823b7e62548e7db280",
+   "fetched_at": "2026-11-29T19:45:12+00:00"
+  },
+  "published_HC19SoU29p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19SoU29p1.html",
+   "params": {},
+   "bytes": 54731,
+   "sha256": "b514f110e3068f19874b14e7ee331cc9a46abf2bb00ee118b318591c991f7b9e",
+   "fetched_at": "2026-11-29T19:45:18+00:00"
+  },
+  "published_HC19SoU5p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19SoU5p1.html",
+   "params": {},
+   "bytes": 54720,
+   "sha256": "7234a520226c9954cd73c1c5dcb6ef3a5185878245fe7148fd6ade68e08233a5",
+   "fetched_at": "2026-11-29T19:45:04+00:00"
+  },
+  "published_HC19SoU5p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19SoU5p2.html",
+   "params": {},
+   "bytes": 54744,
+   "sha256": "4ccf7f59e497cc909c80d5355c57f0cd97d98408199b91a488822e7d2a69060a",
+   "fetched_at": "2026-11-29T19:45:04+00:00"
+  },
+  "published_HC19SoU5p7.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19SoU5p7.html",
+   "params": {},
+   "bytes": 54757,
+   "sha256": "0268e953eda707dba0bb3b523dda7e53c9a80f489d4017c29ebe00427da174f9",
+   "fetched_at": "2026-11-29T19:45:03+00:00"
+  },
+  "published_HC19SoU5p8.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19SoU5p8.html",
+   "params": {},
+   "bytes": 54854,
+   "sha256": "58c328cf277033a419f2698dc152c2340fe8481c0e88862de39bc1fcbe9e629f",
+   "fetched_at": "2026-11-29T19:45:02+00:00"
+  },
+  "published_HC19SoU5p9.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19SoU5p9.html",
+   "params": {},
+   "bytes": 54931,
+   "sha256": "58a815541dd00d078f953e5f53fd2b9ccd37d0ac55dd66261f7a239b1cb78c85",
+   "fetched_at": "2026-11-29T19:45:02+00:00"
+  },
+  "published_HC19SoU9p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19SoU9p1.html",
+   "params": {},
+   "bytes": 54536,
+   "sha256": "ea5eb87d7933d49aab4c823f7c57c4ef796c5be2784a44e43f174fc613844512",
+   "fetched_at": "2026-11-29T19:45:05+00:00"
+  },
+  "published_HC19TU8p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19TU8p1.html",
+   "params": {},
+   "bytes": 54797,
+   "sha256": "cc30f3c18b6bfe05f2d3070a27ada174dc9c41ddaad31d1f7839532c5b17700e",
+   "fetched_at": "2026-11-29T19:45:05+00:00"
+  },
+  "published_HC19UU4p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19UU4p1.html",
+   "params": {},
+   "bytes": 54744,
+   "sha256": "5ecb7eef1f9f0dc7efce55c24bb3e94d5cb73748b42bdcc7e3735d1e0b9aa6a5",
+   "fetched_at": "2026-11-29T19:45:01+00:00"
+  },
+  "published_HC19UU9p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HC19UU9p2.html",
+   "params": {},
+   "bytes": 54781,
+   "sha256": "a521a29a4432b144f7312fd86001f6e4f82c1f1bf14a601ddc742dbeab906ae2",
+   "fetched_at": "2026-11-29T19:45:17+00:00"
+  },
+  "totals.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2024/25",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 119278,
+   "sha256": "3edba85adf6ee2d8d9e1d9fbaf8f693763a2c9701c47dbcbd4584c9bb28d0aba",
+   "fetched_at": "2026-11-29T19:32:40+00:00"
+  },
+  "vote_3548F290-E6BF-43AF-86BD-27B56FC59B67.json.gz": {
+   "url": "https://data.riksdagen.se/votering/3548F290-E6BF-43AF-86BD-27B56FC59B67/json",
+   "params": {},
+   "bytes": 286359,
+   "sha256": "eddbcf56f7ab0cba1795322aac2260af97f6dcce6130e17a539df92b554a6655",
+   "fetched_at": "2026-11-29T19:32:52+00:00"
+  },
+  "vote_72285EE0-CBE3-4086-A3AF-63952E5193A5.json.gz": {
+   "url": "https://data.riksdagen.se/votering/72285EE0-CBE3-4086-A3AF-63952E5193A5/json",
+   "params": {},
+   "bytes": 285747,
+   "sha256": "f3d8a95fbd31a90abbc35003ef2b940cfdcf6c357b4119b8a3192c45d866ae50",
+   "fetched_at": "2026-11-29T19:32:53+00:00"
+  },
+  "vote_9237405C-BA67-4C0A-969A-443DD68B2229.json.gz": {
+   "url": "https://data.riksdagen.se/votering/9237405C-BA67-4C0A-969A-443DD68B2229/json",
+   "params": {},
+   "bytes": 285325,
+   "sha256": "d2e2dcc2d339b770effad9258744c7501579d4ca1bac062a239bd09a7a598dfc",
+   "fetched_at": "2026-11-29T19:32:54+00:00"
+  }
+ },
+ "2025/26": {
+  "documents_001.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2025/26",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 1,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 741081,
+   "sha256": "9d9bf58e6861ffaea192800f2b41fecbd65c001a7d495af7b323b2cb71816663",
+   "fetched_at": "2026-11-29T19:33:06+00:00"
+  },
+  "documents_002.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2025/26",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 2,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 730051,
+   "sha256": "ba13ba7bec9ec87e3fbdf7f85876b90d8aa97662344f23183c34f77ebad3831b",
+   "fetched_at": "2026-11-29T19:33:07+00:00"
+  },
+  "documents_003.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2025/26",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 3,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 742913,
+   "sha256": "569fbedd51f7f02e2727cacbba5b3d5b102d008ae7f997c61fb09ee4dce0cb27",
+   "fetched_at": "2026-11-29T19:33:08+00:00"
+  },
+  "documents_004.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2025/26",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 4,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 718715,
+   "sha256": "94f1dbd509db234250651e085578d2c492219bc45aeadda218c392faf7f4c055",
+   "fetched_at": "2026-11-29T19:33:09+00:00"
+  },
+  "metadata.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2025/26",
+    "valkrets": "Gotlands län",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 1276605,
+   "sha256": "82138df14049c95af141ca2a2b56fc77654be4b0db7f5993ac22c3a553771c4f",
+   "fetched_at": "2026-11-29T19:33:05+00:00"
+  },
+  "parties.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2025/26",
+    "gruppering": "parti",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 1630,
+   "sha256": "27e6ca92d3a79a3b9b3d75ec2c0ba783dd73d85cde59b667226e28a13f2d3313",
+   "fetched_at": "2026-11-29T19:32:56+00:00"
+  },
+  "party_C.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2025/26",
+    "parti": "C",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 141268,
+   "sha256": "43d0ae83b0e480985bd712d1063c2c1f5fc6310627b9d4f0a7dc97842b04480d",
+   "fetched_at": "2026-11-29T19:32:57+00:00"
+  },
+  "party_KD.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2025/26",
+    "parti": "KD",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 141181,
+   "sha256": "f9cd11cacaff3f83d1331d2e3cfdddcdb91f4cda09dd81bb0685de797b4938b6",
+   "fetched_at": "2026-11-29T19:32:58+00:00"
+  },
+  "party_L.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2025/26",
+    "parti": "L",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 141118,
+   "sha256": "ac291c66cab56c1886c3528060e29a7d6d01f7e03dd93f6fc7f8f988d6ab616d",
+   "fetched_at": "2026-11-29T19:32:58+00:00"
+  },
+  "party_M.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2025/26",
+    "parti": "M",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 141436,
+   "sha256": "6feeab2f0791690b9c03340f33caa8cd8daa7c8246763056dfdf29960b621b86",
+   "fetched_at": "2026-11-29T19:33:00+00:00"
+  },
+  "party_MP.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2025/26",
+    "parti": "MP",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 141186,
+   "sha256": "5d78081523bcaadd8ac2fdf36eac88a11183563630715596bed29925d87c08bb",
+   "fetched_at": "2026-11-29T19:33:02+00:00"
+  },
+  "party_S.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2025/26",
+    "parti": "S",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 142125,
+   "sha256": "218ed1a67fd3fd14ba12ac534a08ff410971ec391e42b8d5b37d67e8a7b5ba6e",
+   "fetched_at": "2026-11-29T19:33:03+00:00"
+  },
+  "party_SD.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2025/26",
+    "parti": "SD",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 141501,
+   "sha256": "06c3679b6de76bb4df479e1f2f18b84284467a2cc90e7008c3a85b9826ec00e9",
+   "fetched_at": "2026-11-29T19:33:04+00:00"
+  },
+  "party_V.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2025/26",
+    "parti": "V",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 141212,
+   "sha256": "c6d981ce2c8a5645d4a56d4f9098d397d82775b78e5ebc29ff2b03e87d3a847b",
+   "fetched_at": "2026-11-29T19:33:04+00:00"
+  },
+  "party_none.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2025/26",
+    "parti": "-",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 141147,
+   "sha256": "c882c7da540415a2642bb1063659f84f783a796473c78ca736e4ed680b3b8b89",
+   "fetched_at": "2026-11-29T19:32:57+00:00"
+  },
+  "published_HD190311-1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD190311-1.html",
+   "params": {},
+   "bytes": 53537,
+   "sha256": "5eebca583f460d853f913b20558828fa57ffd18c82de435b326b2b5a75804af5",
+   "fetched_at": "2026-11-29T19:45:24+00:00"
+  },
+  "published_HD190604-1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD190604-1.html",
+   "params": {},
+   "bytes": 52853,
+   "sha256": "c4626a1bce4abc436de0287d1b6a810bae2d37b4c77216d68d5e9973e35312a9",
+   "fetched_at": "2026-11-29T19:45:34+00:00"
+  },
+  "published_HD191021-1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD191021-1.html",
+   "params": {},
+   "bytes": 53318,
+   "sha256": "c94d48bbe05e4144515341ce7f181dcd94f962daf1a5ce343e9846f09757243f",
+   "fetched_at": "2026-11-29T19:45:19+00:00"
+  },
+  "published_HD19AU13p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19AU13p1.html",
+   "params": {},
+   "bytes": 54628,
+   "sha256": "81e8aac752326d73abdbbd52fd84ff49a585ff30e955dc219a63ab6d6714b276",
+   "fetched_at": "2026-11-29T19:45:45+00:00"
+  },
+  "published_HD19AU13p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19AU13p2.html",
+   "params": {},
+   "bytes": 54733,
+   "sha256": "2d67e56202992f956e559dde3c2ca36e9bd9ee4e0e4fd6c6dea7a6c223a41ded",
+   "fetched_at": "2026-11-29T19:45:44+00:00"
+  },
+  "published_HD19AU15p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19AU15p2.html",
+   "params": {},
+   "bytes": 54341,
+   "sha256": "bc320d27fcf7bd5ec2d2d03d18021349837fdbce2945961660c0a7d9d9c4358b",
+   "fetched_at": "2026-11-29T19:45:30+00:00"
+  },
+  "published_HD19AU6p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19AU6p1.html",
+   "params": {},
+   "bytes": 55224,
+   "sha256": "f02c8823f3577a80c4c9862f3f39bc0b636c4b1007cc519d0a35e357d0555227",
+   "fetched_at": "2026-11-29T19:45:26+00:00"
+  },
+  "published_HD19AU6p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19AU6p2.html",
+   "params": {},
+   "bytes": 54816,
+   "sha256": "a020f682a0cb108d7c5cd6ed14371c198f29ac5a6ee6ad6c368a575f27436d0d",
+   "fetched_at": "2026-11-29T19:45:25+00:00"
+  },
+  "published_HD19CU30p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19CU30p1.html",
+   "params": {},
+   "bytes": 54343,
+   "sha256": "8ec849b476c0f9456e37b0ffdce369e2fc0a7919468380bcf7eda7a077f43ff3",
+   "fetched_at": "2026-11-29T19:45:32+00:00"
+  },
+  "published_HD19CU30p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19CU30p3.html",
+   "params": {},
+   "bytes": 54343,
+   "sha256": "9e963498fe7235541b9d688d4394c4f8351f15c4c5c246902f9f1cf4b4adcf5f",
+   "fetched_at": "2026-11-29T19:45:31+00:00"
+  },
+  "published_HD19CU44p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19CU44p1.html",
+   "params": {},
+   "bytes": 54317,
+   "sha256": "fa44a465abc4c9bc7ce0739a1429ac1794014ade586955a7f620f6d05512d5c7",
+   "fetched_at": "2026-11-29T19:45:35+00:00"
+  },
+  "published_HD19FiU47p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19FiU47p1.html",
+   "params": {},
+   "bytes": 54264,
+   "sha256": "d881ffbe6d08e24fd123c2784c1455a3dc7123bdc541937414c807aa51b249da",
+   "fetched_at": "2026-11-29T19:45:47+00:00"
+  },
+  "published_HD19FiU47p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19FiU47p2.html",
+   "params": {},
+   "bytes": 54260,
+   "sha256": "86dfce1054332b7ec25721815e0b41502d6b2f4fc388c709ecc80f9dcbde7f20",
+   "fetched_at": "2026-11-29T19:45:47+00:00"
+  },
+  "published_HD19FöU19p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19FöU19p2.html",
+   "params": {},
+   "bytes": 54273,
+   "sha256": "e4faf3e6ba8672b3bb75504be308a3580d2c2adef4a4e06b6f9baf6db58f91c8",
+   "fetched_at": "2026-11-29T19:45:46+00:00"
+  },
+  "published_HD19FöU19p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19FöU19p3.html",
+   "params": {},
+   "bytes": 54246,
+   "sha256": "bf96cf8e335830b428149f9f30c85bfb5788df4e7eb5963bfd79a291f1d90e48",
+   "fetched_at": "2026-11-29T19:45:46+00:00"
+  },
+  "published_HD19FöU3p7.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19FöU3p7.html",
+   "params": {},
+   "bytes": 54715,
+   "sha256": "e745ada801af4e87d2753deba3db73ca75b4c8c0d57d819481e8d9da2a401696",
+   "fetched_at": "2026-11-29T19:45:19+00:00"
+  },
+  "published_HD19JuU37p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19JuU37p1.html",
+   "params": {},
+   "bytes": 54166,
+   "sha256": "99f51484548a37a5b33f6007fdbc9e4323f2252ffc09ff19fad129f0fc43bb28",
+   "fetched_at": "2026-11-29T19:45:33+00:00"
+  },
+  "published_HD19JuU6p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19JuU6p2.html",
+   "params": {},
+   "bytes": 54669,
+   "sha256": "d361bde0b6e63a15e906db6cc57b84a48740763595d9f236628bd8a7a240a892",
+   "fetched_at": "2026-11-29T19:45:21+00:00"
+  },
+  "published_HD19KU34p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19KU34p1.html",
+   "params": {},
+   "bytes": 54413,
+   "sha256": "266a3423e94b3867301e5eff69243b9b3a2d5624d3a40447c8b6d31d9b80f3a2",
+   "fetched_at": "2026-11-29T19:45:33+00:00"
+  },
+  "published_HD19KU34p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19KU34p3.html",
+   "params": {},
+   "bytes": 54313,
+   "sha256": "2112d959c94afdeb06f3fe517a2e01c9d9992bf8007d76ed12ed29b80074b1b8",
+   "fetched_at": "2026-11-29T19:45:32+00:00"
+  },
+  "published_HD19MJU17p10.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19MJU17p10.html",
+   "params": {},
+   "bytes": 54665,
+   "sha256": "fb4dc4aeb916b8896c3db8734bac8722a03a070ae4ee914e7dc7a95ea3620e3a",
+   "fetched_at": "2026-11-29T19:45:24+00:00"
+  },
+  "published_HD19MJU17p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19MJU17p3.html",
+   "params": {},
+   "bytes": 54692,
+   "sha256": "45f388974198df9f348a63d6e7aa7a5babdb2a25ee2cf926fe8503896665f773",
+   "fetched_at": "2026-11-29T19:45:23+00:00"
+  },
+  "published_HD19MJU17p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19MJU17p6.html",
+   "params": {},
+   "bytes": 54667,
+   "sha256": "ec4d3873090e720f661e5c1057930b432599bb61458125af868f70b3550ff7d2",
+   "fetched_at": "2026-11-29T19:45:23+00:00"
+  },
+  "published_HD19MJU17p9.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19MJU17p9.html",
+   "params": {},
+   "bytes": 54846,
+   "sha256": "19c6c3a8a9e30150646d6277690c29b841d64bd350e3e36fc65bd25b9570b067",
+   "fetched_at": "2026-11-29T19:45:22+00:00"
+  },
+  "published_HD19MJU20p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19MJU20p1.html",
+   "params": {},
+   "bytes": 54764,
+   "sha256": "bcfc05fe200c9aa1776d0f796bb6564c47e5bdaf67f15a89a923fdfde5d71a6e",
+   "fetched_at": "2026-11-29T19:45:29+00:00"
+  },
+  "published_HD19NU27p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19NU27p1.html",
+   "params": {},
+   "bytes": 54193,
+   "sha256": "dedbecab3ee81d407ed930056a0ff27a2d452d70b0fb3082efadd003610fc8b3",
+   "fetched_at": "2026-11-29T19:45:41+00:00"
+  },
+  "published_HD19NU27p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19NU27p2.html",
+   "params": {},
+   "bytes": 54303,
+   "sha256": "fae3651210f6b4b7017006158bc150cc47abc6f2d16774d27057feadd6751323",
+   "fetched_at": "2026-11-29T19:45:40+00:00"
+  },
+  "published_HD19NU27p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19NU27p4.html",
+   "params": {},
+   "bytes": 54177,
+   "sha256": "3c45c46155d8845192adca523e89b9eed2440f004a3e305aae39369173432f1a",
+   "fetched_at": "2026-11-29T19:45:40+00:00"
+  },
+  "published_HD19NU27p5.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19NU27p5.html",
+   "params": {},
+   "bytes": 57298,
+   "sha256": "f267c216a16ea125a80a03d33bd0fff926a50d970b452332c2c688fe4cf5df79",
+   "fetched_at": "2026-11-29T19:45:39+00:00"
+  },
+  "published_HD19NU27p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19NU27p6.html",
+   "params": {},
+   "bytes": 54304,
+   "sha256": "1616111109a1c32b5885815a141f1df73c809c2f64e2b66b5493590ad9742a16",
+   "fetched_at": "2026-11-29T19:45:39+00:00"
+  },
+  "published_HD19SfU22p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19SfU22p1.html",
+   "params": {},
+   "bytes": 54792,
+   "sha256": "dbcbcb76dcbd858981779afc54a7136d263955fa5a3c770117eeca67f4c3c7aa",
+   "fetched_at": "2026-11-29T19:45:28+00:00"
+  },
+  "published_HD19SfU22p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19SfU22p2.html",
+   "params": {},
+   "bytes": 54799,
+   "sha256": "638467e1cd4ca2e54cd439713547258e8ec366c003a57f29392e46ff09791fb8",
+   "fetched_at": "2026-11-29T19:45:27+00:00"
+  },
+  "published_HD19SfU22p4.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19SfU22p4.html",
+   "params": {},
+   "bytes": 54790,
+   "sha256": "efb6f821d99dc0cdcc2844ffcae1b2eba7457739da94b8024dc921b408853a6e",
+   "fetched_at": "2026-11-29T19:45:27+00:00"
+  },
+  "published_HD19SfU23p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19SfU23p2.html",
+   "params": {},
+   "bytes": 54814,
+   "sha256": "cbbd71696a4e50bc284fb6e8d33030e9cda81bfa88fdea9dab6bc7e7cc5c5fdd",
+   "fetched_at": "2026-11-29T19:45:30+00:00"
+  },
+  "published_HD19SfU30p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19SfU30p1.html",
+   "params": {},
+   "bytes": 54231,
+   "sha256": "61becd112f65fb282c07b0733b940d0513ff21d7af723aabdf900d432b8cd3f8",
+   "fetched_at": "2026-11-29T19:45:37+00:00"
+  },
+  "published_HD19SfU30p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19SfU30p2.html",
+   "params": {},
+   "bytes": 54529,
+   "sha256": "7bfca976d89c1124387cfc1cb005e79b0e7a7283ffce8b8f4e872e97e2868713",
+   "fetched_at": "2026-11-29T19:45:36+00:00"
+  },
+  "published_HD19SfU30p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19SfU30p3.html",
+   "params": {},
+   "bytes": 54367,
+   "sha256": "baea8e79322483589210d20c58d1b40592949ac73d0e380fe8598d3bc0b187af",
+   "fetched_at": "2026-11-29T19:45:36+00:00"
+  },
+  "published_HD19SfU31p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19SfU31p2.html",
+   "params": {},
+   "bytes": 53547,
+   "sha256": "6434e10715ea2def1786bd6abf11a57a30da4b8da6238d3d751e320bc9e87301",
+   "fetched_at": "2026-11-29T19:45:48+00:00"
+  },
+  "published_HD19SfU31p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19SfU31p3.html",
+   "params": {},
+   "bytes": 53619,
+   "sha256": "3702f8758018d414286370d40843fb35f1e324d70e812b5bbfe7362479af3d17",
+   "fetched_at": "2026-11-29T19:45:49+00:00"
+  },
+  "published_HD19SkU20p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19SkU20p2.html",
+   "params": {},
+   "bytes": 54870,
+   "sha256": "3f828f012519da4a4acd73076ce3a4137834222a4825c08824bf5ae946316fcd",
+   "fetched_at": "2026-11-29T19:45:26+00:00"
+  },
+  "published_HD19SkU23p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19SkU23p2.html",
+   "params": {},
+   "bytes": 54790,
+   "sha256": "ae0b01ad19f722b6817d0bf6438087dc6acd8a9875a3d804c963277287c624ed",
+   "fetched_at": "2026-11-29T19:45:29+00:00"
+  },
+  "published_HD19SkU5p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19SkU5p2.html",
+   "params": {},
+   "bytes": 54733,
+   "sha256": "58f9846780a7eb87802fe650bccd095cdb23e64a9b7a5c9202126ec4dd3d1817",
+   "fetched_at": "2026-11-29T19:45:22+00:00"
+  },
+  "published_HD19SoU34p11.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19SoU34p11.html",
+   "params": {},
+   "bytes": 54330,
+   "sha256": "af908293553873b0c21463d36809b95c615252816f9744f7f36123bbb2c1a152",
+   "fetched_at": "2026-11-29T19:45:44+00:00"
+  },
+  "published_HD19SoU34p6.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19SoU34p6.html",
+   "params": {},
+   "bytes": 54328,
+   "sha256": "026d7dc1bcd076a49649fe71ed7482cd023735c7e8117e88daf28bc33fba1faa",
+   "fetched_at": "2026-11-29T19:45:43+00:00"
+  },
+  "published_HD19SoU34p7.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19SoU34p7.html",
+   "params": {},
+   "bytes": 54328,
+   "sha256": "d63ede35aea03431dc902919e46316fc7dfb3de90416529be3bea863bca78fd4",
+   "fetched_at": "2026-11-29T19:45:41+00:00"
+  },
+  "published_HD19SoU34p8.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19SoU34p8.html",
+   "params": {},
+   "bytes": 54169,
+   "sha256": "4017999b818cc8d6560983bf7d37cf4a9de584667a79d03cbd7bfe9cd71b359c",
+   "fetched_at": "2026-11-29T19:45:43+00:00"
+  },
+  "published_HD19SoU34p9.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19SoU34p9.html",
+   "params": {},
+   "bytes": 54169,
+   "sha256": "6df0777b5c7c60d3f8bb4cb4b092fa0a5b15c3744a9c45db215c86b11ef55fc6",
+   "fetched_at": "2026-11-29T19:45:42+00:00"
+  },
+  "published_HD19SoU38p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19SoU38p2.html",
+   "params": {},
+   "bytes": 54321,
+   "sha256": "d371e5ed4ec5d4eeea14b9b67ff9e9b1ac954059711256cfd0ff532f7495c5da",
+   "fetched_at": "2026-11-29T19:45:50+00:00"
+  },
+  "published_HD19SoU38p5.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19SoU38p5.html",
+   "params": {},
+   "bytes": 54198,
+   "sha256": "2b0c6ffa3ac5ebe1ca8fcdfebb649a67d2ebea60642cbfb5b6e8764dfae6d790",
+   "fetched_at": "2026-11-29T19:45:49+00:00"
+  },
+  "published_HD19SoU39p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19SoU39p1.html",
+   "params": {},
+   "bytes": 54304,
+   "sha256": "a802b9a589f1c73ee085821e158822efc5d5bdcc171c29e2d203da8733cb9d5e",
+   "fetched_at": "2026-11-29T19:45:51+00:00"
+  },
+  "published_HD19SoU39p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19SoU39p2.html",
+   "params": {},
+   "bytes": 54385,
+   "sha256": "cdce6066b2d0b2ffd3df3d4fccb7baa956dd6902880096c6d27ee75ac52ea839",
+   "fetched_at": "2026-11-29T19:45:51+00:00"
+  },
+  "published_HD19SoU39p3.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19SoU39p3.html",
+   "params": {},
+   "bytes": 54285,
+   "sha256": "52601e93f0626ede1b6a4554567a7fba363a53d8bd0ee63043a835fb034afbb9",
+   "fetched_at": "2026-11-29T19:45:50+00:00"
+  },
+  "published_HD19UFöU1p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19UFöU1p1.html",
+   "params": {},
+   "bytes": 54675,
+   "sha256": "e9e333ba82e31518f2d3c5d3244fe154bdc1660af276e5b7c69fc2cd3588da30",
+   "fetched_at": "2026-11-29T19:45:20+00:00"
+  },
+  "published_HD19UFöU1p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19UFöU1p2.html",
+   "params": {},
+   "bytes": 54852,
+   "sha256": "5b9a53a0ea015326320827c1953acef0ad9648593a3edca19939b9b7fc3e9e04",
+   "fetched_at": "2026-11-29T19:45:20+00:00"
+  },
+  "published_HD19UU22p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19UU22p2.html",
+   "params": {},
+   "bytes": 54289,
+   "sha256": "621e6134c8b1a8a0ebec2d1452d88273de6f573173c88c5c1683906927259604",
+   "fetched_at": "2026-11-29T19:45:37+00:00"
+  },
+  "published_HD19UU23p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19UU23p1.html",
+   "params": {},
+   "bytes": 54271,
+   "sha256": "8236bc28b9fd3a8c1fe00640bee2d34abd58c2a10f482f89c0c5542063d7d712",
+   "fetched_at": "2026-11-29T19:45:38+00:00"
+  },
+  "published_HD19mot4194.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HD19mot4194.html",
+   "params": {},
+   "bytes": 770,
+   "sha256": "312c400ab119a5d7520ec4a805aea8ab6efe3f3f42488ed0779b8b02b40d4eda",
+   "fetched_at": "2026-11-29T19:45:34+00:00"
+  },
+  "totals.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2025/26",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 145412,
+   "sha256": "b0cdca2cbbd5ea6ec2c3f8ab4e9cd91853ec0f6e7f326e473210c7fffb349b5b",
+   "fetched_at": "2026-11-29T19:32:55+00:00"
+  },
+  "vote_1EF5A7BC-9995-4658-8977-BBDC90B87B91.json.gz": {
+   "url": "https://data.riksdagen.se/votering/1EF5A7BC-9995-4658-8977-BBDC90B87B91/json",
+   "params": {},
+   "bytes": 285672,
+   "sha256": "df5a36976fec6eaa9d4374a04c9df1ca3badd5c01789dfe599cb0c388a1b7f7c",
+   "fetched_at": "2026-11-29T19:33:10+00:00"
+  },
+  "vote_8CD179AD-7D7B-437E-9110-F0C6CAFD38E2.json.gz": {
+   "url": "https://data.riksdagen.se/votering/8CD179AD-7D7B-437E-9110-F0C6CAFD38E2/json",
+   "params": {},
+   "bytes": 286022,
+   "sha256": "1e7a1f58be8329ef8f028c1bbc899e0411bab27b27d2d7e81b55f993c371c3e4",
+   "fetched_at": "2026-11-29T19:33:11+00:00"
+  },
+  "vote_8F43AC92-21B1-47C5-89D4-02144A6D07AE.json.gz": {
+   "url": "https://data.riksdagen.se/votering/8F43AC92-21B1-47C5-89D4-02144A6D07AE/json",
+   "params": {},
+   "bytes": 286797,
+   "sha256": "52f7f564292e890deeaff3bce20361e8075a303d3bef7f8896b56ec1730754bc",
+   "fetched_at": "2026-11-29T19:33:12+00:00"
+  },
+  "vote_99C816D0-5524-4E7F-8282-3E6AD3EDB81E.json.gz": {
+   "url": "https://data.riksdagen.se/votering/99C816D0-5524-4E7F-8282-3E6AD3EDB81E/json",
+   "params": {},
+   "bytes": 285711,
+   "sha256": "62f4ac9caf022d83a63ead5a171dbdb9aa810ba89ecd4583eade492df3f1c7a1",
+   "fetched_at": "2026-11-29T19:33:14+00:00"
+  },
+  "vote_A5CA2579-F735-48F1-AC34-21B8AA0A2398.json.gz": {
+   "url": "https://data.riksdagen.se/votering/A5CA2579-F735-48F1-AC34-21B8AA0A2398/json",
+   "params": {},
+   "bytes": 285512,
+   "sha256": "37c401123bb91a822a34d9e63de337356900fb66db3229f0051e1d5266a6fdba",
+   "fetched_at": "2026-11-29T19:33:15+00:00"
+  },
+  "vote_BC113E76-6C3C-4AE0-B69C-028DF0EE4A70.json.gz": {
+   "url": "https://data.riksdagen.se/votering/BC113E76-6C3C-4AE0-B69C-028DF0EE4A70/json",
+   "params": {},
+   "bytes": 285735,
+   "sha256": "470e1a296edc9792646900a08e15d868f3978dcc766ae70a01e1d3df3106a906",
+   "fetched_at": "2026-11-29T19:33:16+00:00"
+  },
+  "vote_BD92BDCE-1D0F-4748-A5DF-B17F18A66DE7.json.gz": {
+   "url": "https://data.riksdagen.se/votering/BD92BDCE-1D0F-4748-A5DF-B17F18A66DE7/json",
+   "params": {},
+   "bytes": 285550,
+   "sha256": "4d5fbfb1075df5cde12eb8e5d059817273086be96aa642a3c16464a37f3e7c44",
+   "fetched_at": "2026-11-29T19:33:17+00:00"
+  },
+  "vote_E9C47D7E-1B34-40C9-9F4D-9C3C00352A7E.json.gz": {
+   "url": "https://data.riksdagen.se/votering/E9C47D7E-1B34-40C9-9F4D-9C3C00352A7E/json",
+   "params": {},
+   "bytes": 286802,
+   "sha256": "ff0bb18fe77c42c724186462b4c9befb763cb5b3409156d1ccccb4b5563a6e0d",
+   "fetched_at": "2026-11-29T19:33:18+00:00"
+  }
+ },
+ "2026/27": {
+  "documents_001.json.gz": {
+   "url": "https://data.riksdagen.se/dokumentlista/",
+   "params": {
+    "rm": "2026/27",
+    "doktyp": "votering",
+    "utformat": "json",
+    "sz": 200,
+    "p": 1,
+    "sort": "datum",
+    "sortorder": "asc"
+   },
+   "bytes": 60502,
+   "sha256": "3413e53c083a7313748d225d92f88e63aa0cabf6aa429246ca5b09403f3c3111",
+   "fetched_at": "2026-11-29T19:33:25+00:00"
+  },
+  "metadata.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2026/27",
+    "valkrets": "Gotlands län",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 26143,
+   "sha256": "3bf5269ec3ab50b8492725a570981aff437feccbf5a1f86cceff8ba1b3cf2952",
+   "fetched_at": "2026-11-29T19:33:25+00:00"
+  },
+  "parties.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2026/27",
+    "gruppering": "parti",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 1434,
+   "sha256": "96a504ba71da9c6fb819e97206e947689ff70a4b158802cefeb2d313b5bf6a70",
+   "fetched_at": "2026-11-29T19:33:19+00:00"
+  },
+  "party_C.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2026/27",
+    "parti": "C",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 3144,
+   "sha256": "829d6d15e1731d98febf465388ee2660a3e1fb05ed7189e937874f020fb11065",
+   "fetched_at": "2026-11-29T19:33:20+00:00"
+  },
+  "party_KD.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2026/27",
+    "parti": "KD",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 3147,
+   "sha256": "d58aa79d30888162d2010686f925b24c840549366fa2930461d2f60e91b91ee0",
+   "fetched_at": "2026-11-29T19:33:21+00:00"
+  },
+  "party_L.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2026/27",
+    "parti": "L",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 3141,
+   "sha256": "72430a01146e1455db83cdeb58bb5cbf8b15d150411ad0d3b5675a3cbcef2bb1",
+   "fetched_at": "2026-11-29T19:33:21+00:00"
+  },
+  "party_M.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2026/27",
+    "parti": "M",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 3145,
+   "sha256": "3aa9a0dea53aee711f52abad0e82cf4d1f029532c816cbeca69790a4d1622e54",
+   "fetched_at": "2026-11-29T19:33:22+00:00"
+  },
+  "party_MP.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2026/27",
+    "parti": "MP",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 3149,
+   "sha256": "056321478de2d9687193699961bb9e6c090e7140aecdd9ae92e17194d03cee31",
+   "fetched_at": "2026-11-29T19:33:22+00:00"
+  },
+  "party_S.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2026/27",
+    "parti": "S",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 3150,
+   "sha256": "129018da945cc91f42c18df1133c975f59866c55588ccc01fdc466a9766e9d2f",
+   "fetched_at": "2026-11-29T19:33:23+00:00"
+  },
+  "party_SD.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2026/27",
+    "parti": "SD",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 3149,
+   "sha256": "6a183dfc53ed34a54d995931954e074ca2cd0e39ebfa6ceb13b4806d84633003",
+   "fetched_at": "2026-11-29T19:33:24+00:00"
+  },
+  "party_V.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2026/27",
+    "parti": "V",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 3147,
+   "sha256": "841030b9a809fd35945832b1795cd82ecf4db3bf00ce19a7c181c1356a257c11",
+   "fetched_at": "2026-11-29T19:33:24+00:00"
+  },
+  "published_HE191015-1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HE191015-1.html",
+   "params": {},
+   "bytes": 52931,
+   "sha256": "aa7400f42132ca2d60dacf5f7e8621a3b258c719ddff2274af34ee3151086c57",
+   "fetched_at": "2026-11-29T19:45:52+00:00"
+  },
+  "published_HE191103-1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HE191103-1.html",
+   "params": {},
+   "bytes": 52975,
+   "sha256": "529d9711c322b270ddd5271222f9cd7dc4a1076f9ed26c381167daa2e857ec9f",
+   "fetched_at": "2026-11-29T19:45:53+00:00"
+  },
+  "published_HE19AU3p2.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HE19AU3p2.html",
+   "params": {},
+   "bytes": 54197,
+   "sha256": "d7178a484a7b1979771979a66f25b482af4dd6c3f5dd08acfea1f8b9ab7e41f3",
+   "fetched_at": "2026-11-29T19:45:54+00:00"
+  },
+  "published_HE19KU9p1.html.gz": {
+   "url": "https://data.riksdagen.se/dokument/HE19KU9p1.html",
+   "params": {},
+   "bytes": 54143,
+   "sha256": "40839d3689db0b773df38ab4616d368dcaa59fbdd71176e969c4f6ec5e323e82",
+   "fetched_at": "2026-11-29T19:45:53+00:00"
+  },
+  "totals.json.gz": {
+   "url": "https://data.riksdagen.se/voteringlista/",
+   "params": {
+    "rm": "2026/27",
+    "gruppering": "votering_id",
+    "utformat": "json",
+    "sz": 50000
+   },
+   "bytes": 3202,
+   "sha256": "7d1b4a65a391c928fdfb011a59b39f58857d2694cba5cacffbd513632ddb1da5",
+   "fetched_at": "2026-11-29T19:33:19+00:00"
+  }
+ }
+}

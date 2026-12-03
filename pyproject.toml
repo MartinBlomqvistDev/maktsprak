@@ -7,7 +7,7 @@ name = "maktsprak-pipeline"
 version = "0.2.0"
 description = "ETL pipeline and NLP analysis for Swedish parliamentary language"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { text = "MIT" }
 
 dependencies = [
@@ -27,11 +27,13 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Lightweight extras for CI — excludes torch and other heavy ML deps.
+# What CI installs on top of the main dependencies. `pip install -e ".[ci]"`
+# installs those too, torch and transformers among them, though no test imports
+# either. Ruff is pinned so that CI lints and formats as a local run does.
 ci = [
     "pytest>=7.4,<9.0",
     "pytest-mock>=3.12",
-    "ruff>=0.4",
+    "ruff==0.17.6",
     "requests>=2.31,<3.0",
     "pdfplumber>=0.11,<0.12",
     "tqdm>=4.66,<5.0",
@@ -51,7 +53,7 @@ ci = [
 dev = [
     "pytest>=7.4,<9.0",
     "pytest-mock>=3.12",
-    "ruff>=0.4",
+    "ruff==0.17.6",
 ]
 train = [
     "scikit-learn>=1.3,<2.0",
@@ -68,9 +70,10 @@ where = ["."]
 [tool.setuptools.package-data]
 "src.maktsprak_pipeline.nlp" = ["resources/*.txt"]
 "search" = ["*.yaml", "index/*.txt", "eval/*.html", "eval/prompts/*.md"]
+"votes" = ["*.yaml"]
 
 # ---------------------------------------------------------------------------
-# Ruff — linter + formatter
+# Ruff: linter and formatter
 # ---------------------------------------------------------------------------
 [tool.ruff]
 line-length = 100
@@ -80,16 +83,17 @@ target-version = "py310"
 select = ["E", "F", "I", "UP", "B", "SIM"]
 ignore = [
     "B008",   # function call in a default argument (FastAPI Depends, argparse defaults)
-    "SIM108", # ternary operator — sometimes less readable
+    "SIM108", # ternary operator: sometimes less readable
 ]
 
 [tool.ruff.lint.per-file-ignores]
 # The numbered pipeline scripts put the repository root on sys.path before
-# they import from search/, so those imports cannot be at the top of the file.
+# they import from search/ or votes/, so those imports cannot be at the top.
 "search/pipeline/*.py" = ["E402"]
+"votes/pipeline/*.py" = ["E402"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["src", "search"]
+known-first-party = ["src", "search", "votes"]
 
 # ---------------------------------------------------------------------------
 # Pytest
