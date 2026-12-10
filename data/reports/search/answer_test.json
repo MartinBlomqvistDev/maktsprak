@@ -1,0 +1,140 @@
+{
+  "split": "test",
+  "run_sha256": "3affdc9e9f44e3882fb806cd0b95857a4878f6ec850eb76543d983d417b086ee",
+  "draw_sha256": "e69fb726944cc39a6aef17f50be54812be8d4072f3a2e86aa570adff8437895f",
+  "grades_sha256": "3e11793c5e6023e3660a3b06ea222b067ef7195266da55f2c5e20dd42395a246",
+  "retrieval": {
+    "analyzer": "stem-nostop",
+    "k1": 1.2,
+    "b": 0.9,
+    "limit": 10,
+    "passages": 563909,
+    "passage_ids_sha256": "925e11aec2d9285aa3f596a5448d87234311a63bcc4b9ea76f4e96f2a9806bac",
+    "passages_sha256": "2f4247e5ab822fbe89d8881bb432807b3c47e3d585abf246b4fddbe812a200ae",
+    "speeches_sha256": "28ed1dd90dfa055148cc89ce5a46958418bb55ff7ca8ae69d6dc7e68be9e9584",
+    "sets_sha256": {
+      "natural": "a2dedbf93034594e1a24b733dd6f88d6352cad8814590e55127bb492530e2418",
+      "filtered": "2a65b555cac6c9f40ff40daecb03655f68d533f6577fd063b37a8b6b4e33fb92",
+      "stance": "75b1be3bc981b8527502f6408790fab2121eabf108326ce2146f3ef3ea0be934",
+      "unanswerable": "39d2ca9b16d0e5b22cc0c0f003f05f90cf2d06b0ada814a76b7bdc74c676ece1"
+    },
+    "questions": 360,
+    "created": "2026-11-24T20:40:29Z",
+    "embedding": "qwen3-8b",
+    "target_words": 200,
+    "rrf_k": 10.0,
+    "window": 1000,
+    "tuning_sha256": "2c0f2962dbd8388f52a631a77c76ac0abd1bb73d7e1bb01fda908c1a790251f1",
+    "vectors_sha256": "847f55a347fa4f530c765d4b403d41cb3e19243f901864477187635b1541e844",
+    "query_vectors_sha256": "831553fd4d67d6b316b4c6d5d6b32baf2490989b65bf2c65f3f9a35a0bd910af",
+    "bm25_alone": []
+  },
+  "threshold": 0.21485483586282447,
+  "drawn_questions": 100,
+  "graded_pairs": 291,
+  "grades": {
+    "0": 2,
+    "1": 22,
+    "2": 267
+  },
+  "selectors": [
+    {
+      "name": "baseline",
+      "abstention": {
+        "balanced_accuracy": 0.5833333333333333,
+        "abstains_unanswerable": 0.25555555555555554,
+        "answers_answerable": 0.9111111111111111,
+        "needless_abstention": 0.0888888888888889,
+        "answerable": 270,
+        "unanswerable": 90
+      },
+      "quote_precision": 0.833333,
+      "graded_quotes": 84,
+      "quotes": 246,
+      "quotes_unanswerable": 67,
+      "rejected": {},
+      "fallbacks": {},
+      "cost_usd": 0.0,
+      "cost_per_question_usd": 0.0,
+      "parties": {
+        "V": 0.11382113821138211,
+        "MP": 0.10975609756097561,
+        "S": 0.24796747967479674,
+        "C": 0.08130081300813008,
+        "L": 0.07723577235772358,
+        "KD": 0.07317073170731707,
+        "M": 0.21544715447154472,
+        "SD": 0.08130081300813008
+      },
+      "launch_rule": {
+        "abstains_on_90_percent_of_unanswerable": false,
+        "needless_abstention_at_most_15_percent": true,
+        "quote_precision_at_least_085": false
+      }
+    },
+    {
+      "name": "selector",
+      "abstention": {
+        "balanced_accuracy": 0.9592592592592593,
+        "abstains_unanswerable": 0.9666666666666667,
+        "answers_answerable": 0.9518518518518518,
+        "needless_abstention": 0.04814814814814816,
+        "answerable": 270,
+        "unanswerable": 90
+      },
+      "quote_precision": 0.952381,
+      "graded_quotes": 231,
+      "quotes": 626,
+      "quotes_unanswerable": 8,
+      "rejected": {
+        "unknown_passage": 5
+      },
+      "fallbacks": {},
+      "cost_usd": 5.396,
+      "cost_per_question_usd": 0.014989,
+      "parties": {
+        "V": 0.10543130990415335,
+        "MP": 0.11182108626198083,
+        "S": 0.2476038338658147,
+        "C": 0.07827476038338659,
+        "L": 0.08466453674121406,
+        "KD": 0.08626198083067092,
+        "M": 0.2268370607028754,
+        "SD": 0.05910543130990415
+      },
+      "launch_rule": {
+        "abstains_on_90_percent_of_unanswerable": true,
+        "needless_abstention_at_most_15_percent": true,
+        "quote_precision_at_least_085": true
+      }
+    }
+  ],
+  "comparison": {
+    "name": "selector",
+    "quote_precision": [
+      0.119048,
+      0.040504,
+      0.203922
+    ],
+    "balanced_accuracy": [
+      0.375926,
+      0.324074,
+      0.425926
+    ]
+  },
+  "beats_baseline": true,
+  "runs": "selector",
+  "launch": true,
+  "candidate_parties": {
+    "V": 0.11370370370370371,
+    "MP": 0.09814814814814815,
+    "S": 0.24666666666666667,
+    "C": 0.07518518518518519,
+    "L": 0.09407407407407407,
+    "KD": 0.08703703703703704,
+    "M": 0.2137037037037037,
+    "SD": 0.07148148148148148
+  },
+  "resamples": 10000,
+  "bootstrap_seed": 20261125
+}
