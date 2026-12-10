@@ -2,9 +2,11 @@
   "sources": {
     "anforanden_build.json": "f39f2bb7357ea67fc8c5554079a6d0cccca600ed86739189f0387e2fff353011",
     "answer_dev.json": "38fb740b99e574498f053feb43ace953b5998629cbb71e1268cf0ebbf0912b08",
+    "answer_test.json": "684926ccf8774c3180d26c40938929f28d5c276d5e892003271efe508d222fc2",
     "answer_test_hand_draw.json": "e69fb726944cc39a6aef17f50be54812be8d4072f3a2e86aa570adff8437895f",
     "answer_test_run.json": "d760c82eeca716cb309ded91800a69454f406052318fd1229a1626ed2b9b47ba",
     "answer_test_run_hybrid.json": "3affdc9e9f44e3882fb806cd0b95857a4878f6ec850eb76543d983d417b086ee",
+    "answer_test_sealed.json": "618cc01378e392b46647b9fb72599cf759d7c430bbf027a2d22904f6decc295f",
     "deep_links.json": "665578c5e32ef2088c14d1e6d4629f9ca7e52fa45fc402f644f14f456690ecba",
     "hybrid_tuning_dev.json": "2c0f2962dbd8388f52a631a77c76ac0abd1bb73d7e1bb01fda908c1a790251f1",
     "judge_agreement.json": "ed3e8a6160f252b542ecec92a192e466dea117c905a27ea9bda99262cea2519b",
@@ -321,8 +323,80 @@
       "needless_abstention": 0.15,
       "quote_precision": 0.85
     },
-    "report": null,
-    "sealed_balanced_accuracy": null
+    "report": {
+      "drawn_questions": 100,
+      "graded_pairs": 291,
+      "selectors": [
+        {
+          "name": "baseline",
+          "balanced_accuracy": 0.5833333333333333,
+          "abstains_unanswerable": 0.25555555555555554,
+          "needless_abstention": 0.0888888888888889,
+          "quote_precision": 0.833333,
+          "graded_quotes": 84,
+          "parties": {
+            "V": 0.11382113821138211,
+            "MP": 0.10975609756097561,
+            "S": 0.24796747967479674,
+            "C": 0.08130081300813008,
+            "L": 0.07723577235772358,
+            "KD": 0.07317073170731707,
+            "M": 0.21544715447154472,
+            "SD": 0.08130081300813008
+          }
+        },
+        {
+          "name": "selector",
+          "balanced_accuracy": 0.9592592592592593,
+          "abstains_unanswerable": 0.9666666666666667,
+          "needless_abstention": 0.04814814814814816,
+          "quote_precision": 0.952381,
+          "graded_quotes": 231,
+          "parties": {
+            "V": 0.10543130990415335,
+            "MP": 0.11182108626198083,
+            "S": 0.2476038338658147,
+            "C": 0.07827476038338659,
+            "L": 0.08466453674121406,
+            "KD": 0.08626198083067092,
+            "M": 0.2268370607028754,
+            "SD": 0.05910543130990415
+          }
+        }
+      ],
+      "precision_difference": [
+        0.119048,
+        0.040504,
+        0.203922
+      ],
+      "accuracy_difference": [
+        0.375926,
+        0.324074,
+        0.425926
+      ],
+      "beats_baseline": true,
+      "runs": "selector",
+      "launch": true,
+      "launch_rule": {
+        "abstains_on_90_percent_of_unanswerable": true,
+        "needless_abstention_at_most_15_percent": true,
+        "quote_precision_at_least_085": true
+      },
+      "candidate_parties": {
+        "V": 0.11370370370370371,
+        "MP": 0.09814814814814815,
+        "S": 0.24666666666666667,
+        "C": 0.07518518518518519,
+        "L": 0.09407407407407407,
+        "KD": 0.08703703703703704,
+        "M": 0.2137037037037037,
+        "SD": 0.07148148148148148
+      }
+    },
+    "sealed_balanced_accuracy": {
+      "baseline": 0.5796296296296296,
+      "selector": 0.8925925925925926
+    }
   },
   "operations": {
     "vector_questions": 855,
