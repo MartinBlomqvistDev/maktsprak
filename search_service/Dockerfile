@@ -29,8 +29,8 @@
 # The published package. A new package is a new revision and a new hash here,
 # and a new image.
 ARG INDEX_REPO=MartinBlomqvist/fraga-protokollet-index
-ARG INDEX_REVISION=168672620ca36e69a0f032fd48afed9f605324a4
-ARG INDEX_MANIFEST_SHA256=61af3617ff834bb148a8d81906e9c0e2e27413c5ea32915888561b58dbb862b4
+ARG INDEX_REVISION=0012ad92805eee58e750efef593d4fec851b473d
+ARG INDEX_MANIFEST_SHA256=68de3f5c8ff9b99d173d0795c1463917acde0be033159e73c46dfac6550f94fb
 
 # python:3.11-slim, as its index on Docker Hub stood on 2026-11-27.
 ARG PYTHON_IMAGE=python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c
