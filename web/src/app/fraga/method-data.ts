@@ -128,8 +128,10 @@ export interface MethodFigures {
         graded_quotes: number;
         parties: Record<string, number>;
       }[];
-      precision_difference: [number, number, number] | null;
-      accuracy_difference: [number, number, number];
+      // The difference and its interval's bounds. A JSON import types them as
+      // number[], so a tuple here makes the cast below fail once the report exists.
+      precision_difference: number[] | null;
+      accuracy_difference: number[];
       beats_baseline: boolean;
       runs: string;
       launch: boolean;
