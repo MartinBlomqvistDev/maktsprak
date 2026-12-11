@@ -244,8 +244,14 @@ vectors:
 # dataset named here, from which the service's image fetches it when the image
 # is built. vector_wait_s is fixed in the addendum of 2026-11-24 on the tuned
 # configuration: a question whose vector has not come by then is answered from
-# BM25 alone, and the answer says so. A question holds at most question_chars
-# characters once trimmed. In each window of rate_window_s seconds, one caller
+# BM25 alone, and the answer says so. When an ask for the vector has gone
+# unanswered for vector_ask_again_s seconds, the service sends another beside
+# it, up to vector_asks asks in all. The first vector to come is used. On the
+# morning of 2026-12-11 about one ask in three went unanswered; others in the
+# same minutes were answered within seconds. No ask is dropped for a newer
+# one. A failed ask ends the wait only once no other ask is out. A question
+# holds at most question_chars characters once trimmed. In each window of
+# rate_window_s seconds, one caller
 # may ask searches_per_window searches and answers_per_window answers; the
 # counts are kept in memory and never saved. The answers are few so that one
 # caller cannot spend the month's budget for the language model within hours.
@@ -255,6 +261,8 @@ service:
   package: full-200-qwen3-8b
   dataset: MartinBlomqvist/fraga-protokollet-index
   vector_wait_s: 30
+  vector_ask_again_s: 4
+  vector_asks: 3
   question_chars: 400
   rate_window_s: 3600
   searches_per_window: 60

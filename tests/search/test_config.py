@@ -88,6 +88,8 @@ VALID_YAML = (
     "  package: full-200-remote\n"
     "  dataset: someone/index\n"
     "  vector_wait_s: 30\n"
+    "  vector_ask_again_s: 4\n"
+    "  vector_asks: 3\n"
     "  question_chars: 400\n"
     "  rate_window_s: 3600\n"
     "  searches_per_window: 60\n"
@@ -774,7 +776,29 @@ class TestServiceSettings:
     def test_the_shipped_service_waits_30_seconds_for_a_vector(self):
         assert load_settings().service.vector_wait_s == 30
 
-    @pytest.mark.parametrize("line", ["  answers_per_window: 0\n", "  dataset: no-owner\n"])
+    def test_the_shipped_service_asks_again_after_4_seconds_up_to_3_asks(self):
+        service = load_settings().service
+        assert (service.vector_ask_again_s, service.vector_asks) == (4, 3)
+
+    def test_asking_again_must_come_before_the_wait_ends(self, data_root):
+        config = data_root / "config.yaml"
+        line = "  vector_ask_again_s: 30\n"
+        config.write_text(
+            with_line_replaced("vector_ask_again_s", line, "service"), encoding="utf-8"
+        )
+        with pytest.raises(ValidationError) as raised:
+            load_settings(config_file=config, data_root=data_root)
+        assert error_places(raised.value) == [(("service",), "value_error")]
+
+    @pytest.mark.parametrize(
+        "line",
+        [
+            "  answers_per_window: 0\n",
+            "  dataset: no-owner\n",
+            "  vector_asks: 0\n",
+            "  vector_ask_again_s: 0\n",
+        ],
+    )
     def test_a_service_value_out_of_range_raises(self, data_root, line):
         config = data_root / "config.yaml"
         key = line.split(":")[0].strip()

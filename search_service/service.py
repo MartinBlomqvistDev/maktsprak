@@ -3,7 +3,9 @@
 The service is the system the test split measured, so the page runs it. A
 question waits for its vector from the embedding API for as long as the package
 allows; when none has come by then, it is answered from BM25 alone and the
-answer says so. The hybrid ranks the passages as the check before the test
+answer says so. An ask the API leaves unanswered for a few seconds gets another
+beside it. Whichever ask first brings a vector decides; the rest are cancelled.
+The hybrid ranks the passages as the check before the test
 split built it, and its ten best are both the page's list of results and the
 answer step's candidates, each with its BM25 score, by which the baseline
 abstains. The selector picks paragraphs and the assembler quotes them; nothing
@@ -251,6 +253,9 @@ class SearchService:
         rates: The rate limit.
         question_chars: The most characters a question holds once trimmed.
         answer_deadline_s: The longest the answer step may take for one question.
+        vector_ask_again_s: How long one ask for a question's vector may go
+            unanswered before another is sent beside it; None asks once.
+        vector_asks: The most asks for one question's vector.
         counters: How many requests of each kind, and what became of them.
     """
 
@@ -264,7 +269,11 @@ class SearchService:
         rates: RateLimiter,
         question_chars: int,
         answer_deadline_s: float = ANSWER_DEADLINE_S,
+        vector_ask_again_s: float | None = None,
+        vector_asks: int = 1,
     ) -> None:
+        if vector_asks < 1 or (vector_asks > 1 and vector_ask_again_s is None):
+            raise ValueError("A vector is asked for at least once, and again only after a time.")
         self.manifest = manifest
         self.store = store
         self.speeches = speeches
@@ -275,6 +284,8 @@ class SearchService:
         self.rates = rates
         self.question_chars = question_chars
         self.answer_deadline_s = answer_deadline_s
+        self.vector_ask_again_s = vector_ask_again_s
+        self.vector_asks = vector_asks
         self.counters: Counter[str] = Counter()
         # One selector at a time, on threads of its own: a slow model holds
         # this thread, never one of the searches'.
@@ -340,7 +351,7 @@ class SearchService:
         started = time.perf_counter()
         try:
             vector = await asyncio.wait_for(
-                self._embed(text), timeout=self.manifest.retrieval.vector_wait_s
+                self._first_vector(text), timeout=self.manifest.retrieval.vector_wait_s
             )
         except TimeoutError:
             self.counters["vector_late"] += 1
@@ -354,6 +365,49 @@ class SearchService:
             self.counters["vector_failed"] += 1
             return None, None
         return vector, round((time.perf_counter() - started) * 1000)
+
+    async def _first_vector(self, text: str) -> np.ndarray:
+        """The first vector any of the question's asks brings.
+
+        When the asks out have gone ``vector_ask_again_s`` without an answer,
+        one more is sent beside them, up to ``vector_asks`` in all. No ask is
+        dropped for a newer one. A failed ask ends the wait only once no other
+        ask is out. Asking again can therefore only bring the vector sooner.
+        The asks still out are cancelled before this returns.
+
+        Raises:
+            Exception: What the last ask to fail raised, once no ask is out.
+        """
+        loop = asyncio.get_running_loop()
+        asks: list[asyncio.Future[np.ndarray]] = []
+        out: set[asyncio.Future[np.ndarray]] = set()
+        failure: BaseException | None = None
+        try:
+            while True:
+                if asks:
+                    self.counters["vector_asked_again"] += 1
+                asks.append(asyncio.ensure_future(self._embed(text)))
+                out.add(asks[-1])
+                again_at = None
+                if len(asks) < self.vector_asks:
+                    again_at = loop.time() + self.vector_ask_again_s
+                while out:
+                    wait_s = None if again_at is None else max(0.0, again_at - loop.time())
+                    done, out = await asyncio.wait(
+                        out, timeout=wait_s, return_when=asyncio.FIRST_COMPLETED
+                    )
+                    if not done:
+                        break  # the asks out have gone unanswered long enough: ask again
+                    for ask in done:
+                        failure = ask.exception()
+                        if failure is None:
+                            return ask.result()
+                if not out:
+                    raise failure
+        finally:
+            for ask in asks:
+                ask.cancel()
+            await asyncio.gather(*asks, return_exceptions=True)
 
     # The search ------------------------------------------------------------
 

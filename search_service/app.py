@@ -552,6 +552,8 @@ def create_app_from_environment() -> FastAPI:
             },
         ),
         service_settings.question_chars,
+        vector_ask_again_s=service_settings.vector_ask_again_s,
+        vector_asks=service_settings.vector_asks,
     )
     health = {
         "status": "ok",

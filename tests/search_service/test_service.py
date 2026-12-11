@@ -129,6 +129,162 @@ class TestVector:
         assert service.counters["vector_failed"] == 2
 
 
+class TestAskingAgain:
+    """An ask the API leaves unanswered gets another beside it; the first vector wins."""
+
+    def test_an_unanswered_ask_gets_another_beside_it(self, built):
+        directory, manifest, _, matrix, _ = built
+        asked = []
+
+        async def embed(text):
+            asked.append(text)
+            if len(asked) == 1:
+                await asyncio.sleep(60)
+            return matrix[4]
+
+        service = kit_service(
+            directory, manifest, {}, embed=embed, ask_again_s=0.05, asks=3, wait_s=5
+        )
+        started = time.perf_counter()
+        vector, waited = asyncio.run(service.vector(QUESTION))
+        np.testing.assert_array_equal(vector, matrix[4])
+        assert asked == [QUESTION, QUESTION]
+        assert service.counters["vector_asked_again"] == 1
+        assert isinstance(waited, int) and time.perf_counter() - started < 2
+
+    def test_a_vector_in_time_is_asked_for_once(self, built):
+        directory, manifest, _, matrix, _ = built
+        asked = []
+
+        async def embed(text):
+            asked.append(text)
+            return matrix[4]
+
+        service = kit_service(directory, manifest, {}, embed=embed, ask_again_s=1.0, asks=3)
+        vector, _ = asyncio.run(service.vector(QUESTION))
+        np.testing.assert_array_equal(vector, matrix[4])
+        assert len(asked) == 1 and service.counters["vector_asked_again"] == 0
+
+    def test_the_first_ask_is_kept_and_may_still_answer_first(self, built):
+        directory, manifest, _, matrix, _ = built
+        second_sent = asyncio.Event()
+        asked = []
+
+        async def embed(text):
+            asked.append(text)
+            if len(asked) == 1:
+                await second_sent.wait()
+                return matrix[4]
+            second_sent.set()
+            await asyncio.sleep(60)
+            return matrix[0]
+
+        service = kit_service(
+            directory, manifest, {}, embed=embed, ask_again_s=0.2, asks=3, wait_s=5
+        )
+        vector, _ = asyncio.run(service.vector(QUESTION))
+        np.testing.assert_array_equal(vector, matrix[4])
+        assert len(asked) == 2
+
+    def test_no_more_asks_than_allowed_and_bm25_after_the_wait(self, built):
+        directory, manifest, _, _, _ = built
+        asked = []
+
+        async def embed(text):
+            asked.append(text)
+            await asyncio.sleep(60)
+
+        service = kit_service(
+            directory, manifest, {}, embed=embed, ask_again_s=0.02, asks=3, wait_s=0.3
+        )
+        assert asyncio.run(service.vector(QUESTION)) == (None, None)
+        assert len(asked) == 3
+        assert (service.counters["vector_asked_again"], service.counters["vector_late"]) == (2, 1)
+
+    def test_a_failed_ask_ends_the_wait_without_asking_again(self, built):
+        directory, manifest, _, _, _ = built
+        service = kit_service(directory, manifest, {}, ask_again_s=0.05, asks=3)
+        assert asyncio.run(service.vector(QUESTION)) == (None, None)
+        assert service.counters["vector_failed"] == 1
+        assert service.counters["vector_asked_again"] == 0
+
+    def test_a_failed_ask_leaves_the_wait_to_the_asks_still_out(self, built):
+        directory, manifest, _, matrix, _ = built
+        second_failed = asyncio.Event()
+        asked = []
+
+        async def embed(text):
+            asked.append(text)
+            if len(asked) == 1:
+                await second_failed.wait()
+                await asyncio.sleep(0.05)
+                return matrix[4]
+            second_failed.set()
+            raise RuntimeError("the API answered with an error")
+
+        service = kit_service(
+            directory, manifest, {}, embed=embed, ask_again_s=0.05, asks=2, wait_s=5
+        )
+        vector, _ = asyncio.run(service.vector(QUESTION))
+        np.testing.assert_array_equal(vector, matrix[4])
+        assert len(asked) == 2 and service.counters["vector_failed"] == 0
+
+    def test_the_wait_ends_once_every_ask_out_has_failed(self, built):
+        directory, manifest, _, _, _ = built
+        second_failed = asyncio.Event()
+        asked = []
+
+        async def embed(text):
+            asked.append(text)
+            if len(asked) == 1:
+                await second_failed.wait()
+                await asyncio.sleep(0.05)
+            else:
+                second_failed.set()
+            raise RuntimeError("the API answered with an error")
+
+        service = kit_service(
+            directory, manifest, {}, embed=embed, ask_again_s=0.05, asks=2, wait_s=5
+        )
+        started = time.perf_counter()
+        assert asyncio.run(service.vector(QUESTION)) == (None, None)
+        assert len(asked) == 2 and service.counters["vector_failed"] == 1
+        assert time.perf_counter() - started < 2
+
+    def test_the_asks_left_are_cancelled_before_the_vector_is_returned(self, built):
+        directory, manifest, _, matrix, _ = built
+        cancelled = []
+        asked = []
+
+        async def embed(text):
+            asked.append(text)
+            if len(asked) == 1:
+                try:
+                    await asyncio.sleep(60)
+                except asyncio.CancelledError:
+                    cancelled.append(text)
+                    raise
+            return matrix[4]
+
+        service = kit_service(
+            directory, manifest, {}, embed=embed, ask_again_s=0.05, asks=3, wait_s=5
+        )
+
+        async def ask_and_look():
+            vector, _ = await service.vector(QUESTION)
+            return vector, list(cancelled)
+
+        vector, seen = asyncio.run(ask_and_look())
+        np.testing.assert_array_equal(vector, matrix[4])
+        assert seen == [QUESTION]
+
+    @pytest.mark.parametrize(("asks", "ask_again_s"), [(0, 1.0), (2, None)])
+    def test_asking_again_needs_a_count_and_a_time(self, built, asks, ask_again_s):
+        directory, manifest, _, _, _ = built
+        with pytest.raises(ValueError, match="asked for"):
+            kit_service(directory, manifest, {}, ask_again_s=ask_again_s, asks=asks)
+
+
 class TestFind:
     def test_the_hybrid_ranks_as_the_store_and_carries_bm25_scores(self, service, built):
         vector = built[3][4]

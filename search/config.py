@@ -482,6 +482,9 @@ class ServiceSettings(_Frozen):
         dataset: The dataset on Hugging Face the package is published as.
         vector_wait_s: How long a question waits for its vector before the
             service answers from BM25 alone.
+        vector_ask_again_s: How long one ask for a question's vector may go
+            unanswered before the service sends another beside it.
+        vector_asks: The most asks for one question's vector.
         question_chars: The most characters a question holds once trimmed.
         rate_window_s: The window of the rate limit, in seconds.
         searches_per_window: How many searches one caller may ask in a window.
@@ -492,11 +495,19 @@ class ServiceSettings(_Frozen):
     package: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
     dataset: str = Field(pattern=r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
     vector_wait_s: float = Field(gt=0)
+    vector_ask_again_s: float = Field(gt=0)
+    vector_asks: int = Field(ge=1)
     question_chars: int = Field(gt=0)
     rate_window_s: int = Field(gt=0)
     searches_per_window: int = Field(gt=0)
     answers_per_window: int = Field(gt=0)
     embedding_cap_usd: float = Field(gt=0)
+
+    @model_validator(mode="after")
+    def _asks_again_within_the_wait(self) -> ServiceSettings:
+        if self.vector_ask_again_s >= self.vector_wait_s:
+            raise ValueError("vector_ask_again_s must be shorter than vector_wait_s.")
+        return self
 
 
 class Settings(_Frozen):

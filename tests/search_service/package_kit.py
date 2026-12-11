@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import time
-from collections.abc import Sequence
+from collections.abc import Awaitable, Callable, Sequence
 from pathlib import Path
 
 import numpy as np
@@ -122,8 +122,15 @@ def kit_service(
     wait_s: float | None = None,
     limits: dict[str, int] | None = None,
     answer_deadline_s: float = 45.0,
+    embed: Callable[[str], Awaitable[np.ndarray]] | None = None,
+    ask_again_s: float | None = None,
+    asks: int = 1,
 ) -> SearchService:
-    """A service over a kit package whose embedder knows the vectors given, by question."""
+    """A service over a kit package whose embedder knows the vectors given, by question.
+
+    *embed*, when given, stands in for that embedder; *ask_again_s* and *asks*
+    set when and how often the service asks for a vector again.
+    """
     if wait_s is not None:
         manifest = manifest.model_copy(
             update={"retrieval": manifest.retrieval.model_copy(update={"vector_wait_s": wait_s})}
@@ -141,7 +148,7 @@ def kit_service(
         ),
     )
 
-    async def embed(text: str) -> np.ndarray:
+    async def known(text: str) -> np.ndarray:
         await asyncio.sleep(delay_s)
         if text not in vectors:
             raise RuntimeError("the API failed")
@@ -151,9 +158,11 @@ def kit_service(
         manifest,
         store,
         SpeechTable(directory, store.texts),
-        embed,
+        embed or known,
         selector or FakeSelector(),
         RateLimiter(3600, limits or {"search": 100, "answer": 100}),
         question_chars=400,
         answer_deadline_s=answer_deadline_s,
+        vector_ask_again_s=ask_again_s,
+        vector_asks=asks,
     )
