@@ -247,9 +247,10 @@ vectors:
 # BM25 alone, and the answer says so. A question holds at most question_chars
 # characters once trimmed. In each window of rate_window_s seconds, one caller
 # may ask searches_per_window searches and answers_per_window answers; the
-# counts are kept in memory and never saved. The embedding API may cost
-# embedding_cap_usd before an instance stops asking it, far above what its
-# questions cost.
+# counts are kept in memory and never saved. The answers are few so that one
+# caller cannot spend the month's budget for the language model within hours.
+# The embedding API may cost embedding_cap_usd before an instance stops asking
+# it, far above what its questions cost.
 service:
   package: full-200-qwen3-8b
   dataset: MartinBlomqvist/fraga-protokollet-index
@@ -257,5 +258,5 @@ service:
   question_chars: 400
   rate_window_s: 3600
   searches_per_window: 60
-  answers_per_window: 10
+  answers_per_window: 2
   embedding_cap_usd: 1.0

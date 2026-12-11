@@ -198,9 +198,11 @@ The answer step stays off until all of this holds:
    baseline run) and `ledger` `gcs`.
 4. **The switch in Vercel.** `FRAGA_ANSWER_STEP` is `on` for Production only,
    never in Preview, whose deployments are public.
-5. **What one caller may spend.** One caller may ask 10 answers an hour on
-   each instance (`answers_per_window` in `search/config.yaml`), and the month
-   holds roughly 50 answers. A lower limit is a change of the settings. A
+5. **What one caller may spend.** One caller may ask 2 answers an hour on
+   each instance (`answers_per_window` in `search/config.yaml`). Past that the
+   page shows the hits without quotations and says when an answer can be
+   asked again. The month holds roughly 50 answers. A lower limit is a change
+   of the settings. A
    daily share of the budget would change the registered rule that the
    baseline answers once the month's budget is spent, so it needs an addendum
    first. So would a lower ceiling than 8 000 output tokens, or no retry of a
