@@ -552,7 +552,10 @@ export function Method({ answerState }: { answerState: AnswerStepState }) {
             Ett svar med Opus 5.5 kostar ungefär {dec(ops.cost_per_question_usd, 2)} dollar. Sidans
             budget är {dec(ops.monthly_budget_usd, 0)} dollar i månaden, så den räcker till
             ungefär {int(ops.questions_per_month)} frågor. Resten av månaden väljer baslinjen
-            citaten, med en rad om det ovanför dem.
+            citaten, med en rad om det ovanför dem. Varje besökare får{" "}
+            {words(ops.answers_per_hour)} svar med citat i timmen. Annars skulle en enda person
+            kunna förbruka månadens budget på kort tid. Ställer du fler frågor än så visar sidan
+            bara träffarna och säger när det går att få citat igen.
           </p>
         )}
         <p>

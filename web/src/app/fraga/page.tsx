@@ -87,6 +87,7 @@ export default function FragaPage() {
           answerState={answerState}
           vectorLimitS={figures.operations.vector_limit_s}
           coldStartS={figures.operations.proxy_cold_first_line_s}
+          answersPerHour={figures.operations.answers_per_hour}
         />
       </div>
 

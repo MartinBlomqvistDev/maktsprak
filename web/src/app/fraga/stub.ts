@@ -29,6 +29,7 @@ export const SCENARIOS = [
   "natverk",
   "ej-ansluten",
   "hastighet",
+  "kvot",
   "ogiltig",
 ] as const;
 
@@ -80,6 +81,9 @@ export async function stubAsk(
   }
   if (scenario === "ej-ansluten") throw new FragaHttpError(501, "search_not_connected", null);
   if (scenario === "hastighet") throw new FragaHttpError(429, "rate_limited", 60);
+  if (scenario === "kvot" && request.mode === "answer") {
+    throw new FragaHttpError(429, "rate_limited", 1440);
+  }
   if (scenario === "ogiltig") throw new FragaHttpError(400, "invalid_request", null);
 
   const cold = scenario === "kallstart";

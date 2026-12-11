@@ -166,6 +166,7 @@ export interface MethodFigures {
     cost_per_question_usd: number;
     questions_per_month: number;
     party_views_per_month: number;
+    answers_per_hour: number;
   };
   links: {
     speeches: number;

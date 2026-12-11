@@ -75,6 +75,10 @@ VECTOR_LIMIT_S = 30.0
 #: The shorter wait the addendum on the tuned configuration compares the limit with.
 SHORT_WAIT_S = 3
 
+#: The page states how many answers one visitor may ask in an hour, so the
+#: service's rate window has to be an hour.
+RATE_WINDOW_S = 3600
+
 #: How the system is built, as the pre-registration and its addenda fix it: the
 #: passages each question gets, the most quotations an answer holds, the prompt
 #: rounds the answer step was allowed, the search service's processors, and the
@@ -369,6 +373,7 @@ class Operations(_Frozen):
     cost_per_question_usd: float
     questions_per_month: int
     party_views_per_month: int
+    answers_per_hour: int
 
 
 class MethodFigures(_Frozen):
@@ -667,6 +672,9 @@ def _operations(
     questions = hybrid_run["retrieval"]["questions"]
     per_question = hybrid_run["cost_usd"] / questions / (1 - discount)
     budget = settings.answer.monthly_budget_usd
+    rates = settings.service
+    if rates.rate_window_s != RATE_WINDOW_S:
+        raise ValueError(f"The page counts answers an hour; the window is {rates.rate_window_s} s.")
     return Operations(
         vector_questions=check["queries"]["questions"],
         vector_wait_p50_s=waiting["quantiles_s"]["p50"],
@@ -693,6 +701,7 @@ def _operations(
         cost_per_question_usd=round(per_question, 4),
         questions_per_month=round(budget / per_question),
         party_views_per_month=round(budget / (len(PARTY_ORDER) * per_question)),
+        answers_per_hour=rates.answers_per_window,
     )
 
 

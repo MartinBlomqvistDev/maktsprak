@@ -80,6 +80,12 @@ export function words(count: number): string {
     : int(count);
 }
 
+/** A wait in seconds as whole minutes, rounded up: 30 -> "en minut", 1440 -> "24 minuter". */
+export function minutes(waitS: number): string {
+  const count = Math.max(1, Math.ceil(waitS / 60));
+  return count === 1 ? "en minut" : `${words(count)} minuter`;
+}
+
 /** Fold case and diacritics, for matching a typed name against the speaker list. */
 export function fold(text: string): string {
   return text

@@ -423,7 +423,8 @@
     "monthly_budget_usd": 2.0,
     "cost_per_question_usd": 0.03,
     "questions_per_month": 67,
-    "party_views_per_month": 8
+    "party_views_per_month": 8,
+    "answers_per_hour": 2
   },
   "links": {
     "speeches": 256,

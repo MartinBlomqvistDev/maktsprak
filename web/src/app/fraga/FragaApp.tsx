@@ -14,7 +14,7 @@ import {
   type SearchLine,
 } from "@/lib/fraga";
 import type { AnswerStepState } from "@/lib/answer-step";
-import { int, longDate, seconds, words } from "./format";
+import { int, longDate, minutes, seconds, words } from "./format";
 import { AnswerView, HitList, PartyGrid } from "./Results";
 import { SpeakerPicker, type Speaker } from "./SpeakerPicker";
 import { loadExample, type Example, type ExampleEntry } from "./types";
@@ -47,6 +47,11 @@ interface Shown {
   search?: SearchLine;
   answer?: AnswerLine;
   parties?: PartiesLine;
+  /**
+   * Set when the visitor's answers for the hour were used, so the search ran
+   * alone; the seconds until quotations can be had again, when the service said.
+   */
+  allowance?: { retryAfterS: number | null };
   /** Milliseconds from the question to its last line, for a live answer. */
   tookMs?: number;
 }
@@ -101,7 +106,7 @@ function FailureNotice({ failure }: { failure: Failure }) {
   }[failure.kind];
   const detail =
     failure.kind === "rate" && failure.retryAfterS
-      ? ` Det går igen om ${failure.retryAfterS} sekunder.`
+      ? ` Det går igen om ${minutes(failure.retryAfterS)}.`
       : "";
   return (
     <p
@@ -110,6 +115,18 @@ function FailureNotice({ failure }: { failure: Failure }) {
     >
       {text}
       {detail}
+    </p>
+  );
+}
+
+/** Why a live answer has no quotations: the visitor's answers for the hour were used. */
+function AllowanceNote({ perHour, retryAfterS }: { perHour: number; retryAfterS: number | null }) {
+  return (
+    <p className="text-sm text-ink-2" role="status">
+      Varje besökare får {words(perHour)} svar med citat i timmen, så att månadens budget för
+      språkmodellen räcker till fler.
+      {retryAfterS ? <> Om {minutes(retryAfterS)} går det att få citat igen.</> : null} Träffarna
+      nedan visas som vanligt.
     </p>
   );
 }
@@ -160,6 +177,7 @@ export function FragaApp({
   answerState,
   vectorLimitS,
   coldStartS,
+  answersPerHour,
 }: {
   entries: ExampleEntry[];
   /** The first example, shown before anything is asked. */
@@ -173,6 +191,8 @@ export function FragaApp({
   vectorLimitS: number;
   /** How long the first question after an idle spell waited, measured through the proxy. */
   coldStartS: number;
+  /** How many answers with quotations one visitor may ask in an hour. */
+  answersPerHour: number;
 }) {
   const [question, setQuestion] = useState(initial.question);
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
@@ -274,6 +294,14 @@ export function FragaApp({
       }
     } catch (error) {
       const found = failureOf(error);
+      // An answer refused for the hour falls back to the search, which has a
+      // larger allowance of its own. The page says when quotations return.
+      if (found?.kind === "rate" && mode === "answer") {
+        if (!abort.signal.aborted) {
+          void ask("search", { ...base, allowance: { retryAfterS: found.retryAfterS } });
+        }
+        return;
+      }
       if (found) {
         setFailure(found);
         setPhase("error");
@@ -556,6 +584,11 @@ export function FragaApp({
                   <p className="text-sm text-ink-2">
                     Väljer citat ur de {words(shown.search.hits.length)} träffarna…
                   </p>
+                ) : shown.allowance ? (
+                  <AllowanceNote
+                    perHour={answersPerHour}
+                    retryAfterS={shown.allowance.retryAfterS}
+                  />
                 ) : null}
               </section>
             )}
