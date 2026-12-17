@@ -1,5 +1,6 @@
 import { ProtokollMarker } from "@/components/ProtokollMarker";
 import type { AnswerStepState } from "@/lib/answer-step";
+import type { LiveIndex } from "@/lib/live-index";
 import { SPEECH, STUDY_META } from "@/lib/llm-study";
 import { PARTY_ORDER, partyByCode } from "@/lib/parties";
 import { dec, int, interval, longDate, pct, signed, words } from "./format";
@@ -223,8 +224,16 @@ function AnswerResults({ state }: { state: AnswerStepState }) {
   );
 }
 
-export function Method({ answerState }: { answerState: AnswerStepState }) {
+export function Method({
+  answerState,
+  index,
+}: {
+  answerState: AnswerStepState;
+  index: LiveIndex;
+}) {
   const answerStep = answerState === "on";
+  const measuredOnIndex =
+    index.speeches === figures.corpus.speeches && index.last_date === figures.corpus.last_date;
   const design = figures.design;
   const corpus = figures.corpus;
   const retrieval = figures.retrieval;
@@ -297,13 +306,21 @@ export function Method({ answerState }: { answerState: AnswerStepState }) {
         <p>
           Korpusen är riksdagens egna öppna data, där varje anförande publiceras för sig. Ett
           anförande är det någon säger varje gång den får ordet i kammaren. Också en replik är ett
-          anförande. Mätningarna för den här sidan gjorde jag på korpusens första version. Den
-          rymmer <strong>{int(corpus.speeches)}</strong> anföranden från den{" "}
-          {longDate(corpus.first_date)} till den {longDate(corpus.last_date)}, av ledamöter och
-          statsråd från de {words(PARTY_ORDER.length)} partierna. Talmannen och ledamöter utan
+          anförande. Sökningen går i dag igenom <strong>{int(index.speeches)}</strong> anföranden
+          från den {longDate(index.first_date)} till den {longDate(index.last_date)}, av ledamöter
+          och statsråd från de {words(PARTY_ORDER.length)} partierna. Talmannen och ledamöter utan
           parti är inte med. Folkpartiet bytte namn till Liberalerna i november 2015. Partiets
           anföranden från åren innan står också under L.
         </p>
+        {measuredOnIndex ? (
+          <p>Mätningarna för den här sidan gjorde jag på samma version av korpusen.</p>
+        ) : (
+          <p>
+            Mätningarna för den här sidan gjorde jag på korpusens första version, med{" "}
+            {int(corpus.speeches)} anföranden till och med den {longDate(corpus.last_date)}.
+            Siffrorna nedan gäller den versionen.
+          </p>
+        )}
         <p>Källa: Sveriges riksdag. Riksdagen står inte bakom Maktspråk eller sökningen.</p>
         <p>
           Riksmötet {corpus.left_out_session}, med {int(corpus.left_out_hard_wrapped)} anföranden,
@@ -370,8 +387,8 @@ export function Method({ answerState }: { answerState: AnswerStepState }) {
           . Ett citat ur de åren kan alltså skilja sig från riksdagens sida i just det tecknet.
         </p>
         <p>
-          Indexet bakom sökningen fylls på med anföranden som hållits efter den{" "}
-          {longDate(corpus.last_date)}. Ett anförande ur snabbprotokollet kan också få ny
+          Indexet bakom sökningen fylls på med nya anföranden. Antalet och datumen i första stycket
+          gäller alltid den version som sökningen använder. Ett anförande ur snabbprotokollet kan också få ny
           ordalydelse när det slutliga protokollet publiceras. Varje sökning visar hur långt indexet
           går.
         </p>
