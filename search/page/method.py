@@ -513,6 +513,8 @@ def _retrieval(
     settings: Settings, vectors: Any, tuning: Any, test: Any, interpellations: dict[str, float]
 ) -> Retrieval:
     candidate = settings.vectors.candidate(test["candidate"])
+    # The provider the comparison measured, which the settings may have replaced since.
+    measured = vectors["candidates"][test["candidate"]]["embedder"]
     by_name = {entry["name"]: entry for entry in vectors["scores"]}
     order = [entry.name for entry in settings.vectors.candidates]
     natural = test["sets"]["hybrid"]["natural"]
@@ -520,8 +522,8 @@ def _retrieval(
     return Retrieval(
         embedding=test["candidate"],
         embedding_model=candidate.model,
-        provider=str(candidate.provider),
-        precision=str(candidate.quantization),
+        provider=str(measured["provider"]),
+        precision=str(measured["quantization"]),
         dimensions=candidate.dimension,
         subset_passages=vectors["subset_passages"],
         embedding_scores=tuple(

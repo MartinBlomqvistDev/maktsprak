@@ -439,7 +439,13 @@ def package(settings: Settings) -> Path:
     if index_dir.exists():
         shutil.rmtree(index_dir)
     assembled = assemble_vector_index(
-        base, base_index, paths, run, index_dir, target_words=retrieval.target_words
+        base,
+        base_index,
+        paths,
+        run,
+        index_dir,
+        target_words=retrieval.target_words,
+        providers=candidate.providers,
     )
     logger.info("%d vectors set in the order of the live passages", assembled.rows)
     out = live / step.PACKAGES_DIR / settings.service.package

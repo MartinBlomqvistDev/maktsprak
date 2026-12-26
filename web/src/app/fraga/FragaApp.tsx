@@ -502,8 +502,8 @@ export function FragaApp({
           </div>
           <p className="mt-3 text-xs text-ink-3">
             {answerStep
-              ? "Sajten sparar inte frågan. Den skickas via OpenRouter till Nebius för vektorn och till Anthropic när Opus väljer citat."
-              : "Sajten sparar inte frågan. Den skickas via OpenRouter till Nebius för vektorn."}
+              ? "Sajten sparar inte frågan. Den skickas via OpenRouter till PrimeIntellect för vektorn och till Anthropic när Opus väljer citat."
+              : "Sajten sparar inte frågan. Den skickas via OpenRouter till PrimeIntellect för vektorn."}
           </p>
           {view === "partier" && (
             <p className="mt-2 text-xs text-ink-3">

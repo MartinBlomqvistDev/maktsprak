@@ -379,6 +379,9 @@ class CandidateSettings(_Frozen):
         max_tokens: The most tokens of a passage a local model reads.
         provider: The provider OpenRouter is told to use, for an API model.
         quantization: The precision that provider serves the model in.
+        same_vectors_as: Earlier providers of the same model and precision whose
+            vectors a check found to be the same as the provider's. An index
+            embedded by one of them is taken as embedded by this model.
         price_per_million_usd: The listed price of a million input tokens, for
             an API model.
         licensed: Whether the model's licence allows it to run on the site.
@@ -394,6 +397,7 @@ class CandidateSettings(_Frozen):
     max_tokens: int | None = Field(default=None, gt=0)
     provider: str | None = None
     quantization: str | None = None
+    same_vectors_as: tuple[str, ...] = ()
     price_per_million_usd: float | None = Field(default=None, ge=0)
     licensed: bool
 
@@ -411,7 +415,19 @@ class CandidateSettings(_Frozen):
                 f"{self.name}: a local model needs a token limit, and no provider, "
                 "quantization or price."
             )
+        if self.provider in self.same_vectors_as or (
+            self.same_vectors_as and self.kind != "openrouter"
+        ):
+            raise ValueError(
+                f"{self.name}: only an API model has earlier providers, and its own "
+                "provider is not one of them."
+            )
         return self
+
+    @property
+    def providers(self) -> frozenset[str]:
+        """The providers whose vectors count as this model's: its own and the earlier ones."""
+        return frozenset(filter(None, (self.provider, *self.same_vectors_as)))
 
 
 class VectorSettings(_Frozen):

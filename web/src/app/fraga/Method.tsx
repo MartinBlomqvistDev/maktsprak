@@ -536,8 +536,10 @@ export function Method({ answerState }: { answerState: AnswerStepState }) {
           medan den startade.
         </p>
         <p>
-          Frågans vektor räknas ut av Qwen3-Embedding-8B, som jag når via OpenRouter och som körs
-          hos Nebius. Sökningen hänger alltså på två tjänster utanför sajten. När jag mätte{" "}
+          Frågans vektor räknas ut av Qwen3-Embedding-8B, som jag når via OpenRouter. Alla mätningar
+          gjordes med modellen hos Nebius. Sedan Nebius slutade erbjuda den via OpenRouter i december
+          2026 körs den hos PrimeIntellect, som gav i praktiken samma vektorer när jag jämförde.
+          Sökningen hänger alltså på två tjänster utanför sajten. När jag mätte{" "}
           {int(ops.vector_questions)} frågor väntade en fråga i median{" "}
           {dec(ops.vector_wait_p50_s, 1)} s på sin vektor, {dec(ops.vector_wait_p95_s, 1)} s vid
           95:e percentilen och som längst {dec(ops.vector_wait_max_s, 1)} s. Tjänsten väntar i upp

@@ -339,6 +339,20 @@ class TestRefusals:
         with pytest.raises(SystemExit, match="question's model"):
             create_app_from_environment()
 
+    def test_a_package_embedded_at_an_earlier_provider_is_served(self, monkeypatch, built):
+        environment(monkeypatch, built)
+        candidate = api_candidate(load_settings())
+        moved = settings_with(provider="successor", same_vectors_as=(str(candidate.provider),))
+        monkeypatch.setattr(app_module, "load_settings", lambda: moved)
+        assert create_app_from_environment() is not None
+
+    def test_a_package_embedded_at_an_unknown_provider_is_refused(self, monkeypatch, built):
+        environment(monkeypatch, built)
+        moved = settings_with(provider="successor", same_vectors_as=())
+        monkeypatch.setattr(app_module, "load_settings", lambda: moved)
+        with pytest.raises(SystemExit, match="question's model"):
+            create_app_from_environment()
+
     def test_a_question_model_without_a_price_is_refused(self, monkeypatch, built):
         environment(monkeypatch, built)
         no_price = settings_with(price_per_million_usd=None)

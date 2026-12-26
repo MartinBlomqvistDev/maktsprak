@@ -476,13 +476,12 @@ def create_app_from_environment() -> FastAPI:
     candidate = settings.vectors.candidate(manifest.embedding.name)
     spec = EmbedderSpec.from_candidate(candidate)
     recorded = manifest.embedding
-    if (spec.model, spec.revision, spec.provider, spec.quantization, spec.dimension) != (
-        recorded.model,
-        recorded.revision,
-        recorded.provider,
-        recorded.quantization,
-        recorded.dimension,
-    ) or spec.query_prompt != recorded.query_prompt:
+    if (
+        (spec.model, spec.revision, spec.quantization, spec.dimension)
+        != (recorded.model, recorded.revision, recorded.quantization, recorded.dimension)
+        or recorded.provider not in candidate.providers
+        or spec.query_prompt != recorded.query_prompt
+    ):
         _refuse("the question's model in the settings is not the one the package was built for")
     secret = os.environ.get("SEARCH_SHARED_SECRET", "")
     key = os.environ.get(OPENROUTER_KEY, "")

@@ -535,6 +535,7 @@ def assemble_vector_index(
     out_dir: Path,
     *,
     target_words: int,
+    providers: frozenset[str] = frozenset(),
     chunk_rows: int = 16384,
 ) -> VectorIndexManifest:
     """Give every passage of the live corpus a vector, in the order of its passages file.
@@ -556,6 +557,8 @@ def assemble_vector_index(
             when no passage needed a vector.
         out_dir: Where to write the index; created if missing.
         target_words: The size the passages were packed towards.
+        providers: The providers whose vectors count as the same model's, so a
+            run at one of them may join a base embedded at another.
         chunk_rows: How many rows to copy at a time.
 
     Returns:
@@ -590,7 +593,7 @@ def assemble_vector_index(
             or run_manifest.inputs.passage_ids_sha256 != inputs.manifest.passage_ids_sha256
         ):
             raise ValueError(f"{run_dir} is not a whole run over {inputs_dir}.")
-        if run_manifest.embedder != base_manifest.embedder:
+        if not base_manifest.embedder.same_vectors(run_manifest.embedder, providers):
             raise ValueError(f"{run_dir} was embedded with another model than {base_index}.")
         new_vectors = read_shards(run_dir, run_manifest)
         for row, text in enumerate(inputs.texts):

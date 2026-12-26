@@ -316,8 +316,9 @@ def candidate_vectors(
     if not (directory / "index.json").is_file():
         return None
     index, manifest = load_vector_index(directory, table.passage_ids)
-    expected = EmbedderSpec.from_candidate(settings.vectors.candidate(name))
-    if manifest.embedder != expected:
+    candidate = settings.vectors.candidate(name)
+    expected = EmbedderSpec.from_candidate(candidate)
+    if not manifest.embedder.same_vectors(expected, candidate.providers):
         raise SystemExit(f"The index of {name} over {inputs} was made with another setup.")
     run_dir = run_path(settings.data.search, inputs, name)
     run = read_run_manifest(run_dir)
@@ -394,7 +395,7 @@ def run_compare(settings: Settings) -> None:
             for name, qs in questions.items()
         }
         reports[candidate.name] = CandidateReport(
-            embedder=EmbedderSpec.from_candidate(candidate),
+            embedder=run.embedder,
             run=run_usage(run),
             sets=summarise(candidate.name, results),
         )

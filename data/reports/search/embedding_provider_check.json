@@ -1,0 +1,29 @@
+{
+  "model": "qwen/qwen3-embedding-8b",
+  "quantization": "bf16",
+  "stored_provider": "nebius",
+  "provider": "primeintellect",
+  "answered_by": [
+    "PrimeIntellect"
+  ],
+  "inputs": "full-200",
+  "seed": 20261226,
+  "passages": {
+    "texts": 200,
+    "min": 0.999762,
+    "p01": 0.999862,
+    "median": 0.999925
+  },
+  "questions": {
+    "texts": 855,
+    "min": 0.99936,
+    "p01": 0.999783,
+    "median": 0.999914
+  },
+  "nearest": 10,
+  "nearest_overlap_mean": 0.991345,
+  "nearest_overlap_min": 0.9,
+  "same_first": 0.991813,
+  "cost_usd": 0.001093,
+  "checked": "2026-12-26T23:06:19.385741+01:00"
+}

@@ -731,6 +731,31 @@ class TestVectorSettings:
             load_settings(config_file=config, data_root=data_root)
         assert "a local model needs" in str(raised.value)
 
+    def test_an_api_model_counts_its_earlier_providers_as_its_own(self, data_root):
+        config = data_root / "config.yaml"
+        text = with_candidate_line(
+            "remote", "provider", "      provider: someone\n      same_vectors_as: [earlier]\n"
+        )
+        config.write_text(text, encoding="utf-8")
+        remote = load_settings(config_file=config, data_root=data_root).vectors.candidate("remote")
+        assert remote.providers == {"someone", "earlier"}
+
+    @pytest.mark.parametrize(
+        ("name", "key", "line"),
+        [
+            ("remote", "provider", "      provider: someone\n      same_vectors_as: [someone]\n"),
+            ("small", "max_tokens", "      max_tokens: 64\n      same_vectors_as: [earlier]\n"),
+        ],
+    )
+    def test_earlier_providers_belong_to_an_api_model_and_exclude_its_own(
+        self, data_root, name, key, line
+    ):
+        config = data_root / "config.yaml"
+        config.write_text(with_candidate_line(name, key, line), encoding="utf-8")
+        with pytest.raises(ValidationError) as raised:
+            load_settings(config_file=config, data_root=data_root)
+        assert "earlier providers" in str(raised.value)
+
     def test_a_candidate_named_twice_raises(self, data_root):
         config = data_root / "config.yaml"
         text = with_candidate_line("remote", "name", "    - name: small\n")

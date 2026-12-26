@@ -223,7 +223,12 @@ vectors:
       dimension: 1024
       query_prompt: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
       document_prompt: ""
-      provider: nebius
+      # Nebius embedded the index and served every measurement. It stopped
+      # serving the model on OpenRouter in December 2026; PrimeIntellect serves
+      # it in the same precision and gave the same vectors. The check is the
+      # addendum of 2026-12-26 in docs/search/PREREGISTRATION.md.
+      provider: primeintellect
+      same_vectors_as: [nebius]
       quantization: bf16
       price_per_million_usd: 0.01
       licensed: true

@@ -130,6 +130,19 @@ class EmbedderSpec(_Frozen):
         """The text put before a text of *role*."""
         return self.query_prompt if role == "query" else self.document_prompt
 
+    def same_vectors(self, other: EmbedderSpec, providers: frozenset[str]) -> bool:
+        """Whether *other* gives this spec's vectors: the same spec, or one that
+        differs only in a provider that, like this one, is among *providers*.
+        """
+        if self == other:
+            return True
+        without = {"provider": None}
+        return (
+            self.model_copy(update=without) == other.model_copy(update=without)
+            and self.provider in providers
+            and other.provider in providers
+        )
+
 
 class Usage(_Frozen):
     """What a run has used so far.

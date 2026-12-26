@@ -347,6 +347,33 @@ class TestAssembly:
         with pytest.raises(ValueError, match="another model"):
             assemble_vector_index(base, base_index, live, run, tmp_path / "out", target_words=200)
 
+    @staticmethod
+    def at(provider: str) -> HashEmbedder:
+        embedder = HashEmbedder(16)
+        embedder.spec = embedder.spec.model_copy(update={"provider": provider})
+        return embedder
+
+    def test_a_run_at_an_earlier_providers_successor_joins_the_base(self, tmp_path):
+        base, base_index, live, run = self.setup(tmp_path, self.at("later"))
+        record = json.loads((base_index / INDEX_MANIFEST).read_text(encoding="utf-8"))
+        record["embedder"]["provider"] = "earlier"
+        (base_index / INDEX_MANIFEST).write_text(json.dumps(record), encoding="utf-8")
+        out = tmp_path / "index" / "live"
+
+        with pytest.raises(ValueError, match="another model"):
+            assemble_vector_index(base, base_index, live, run, out, target_words=200)
+        manifest = assemble_vector_index(
+            base,
+            base_index,
+            live,
+            run,
+            out,
+            target_words=200,
+            providers=frozenset({"earlier", "later"}),
+        )
+
+        assert manifest.rows == 3
+
     def test_the_live_corpus_becomes_the_base(self, tmp_path):
         base, base_index, live, run = self.setup(tmp_path)
         out = tmp_path / "live" / "index"

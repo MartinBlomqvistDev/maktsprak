@@ -1229,3 +1229,41 @@ off, so each later package waits for a decision of mine. This addendum is
 pushed before any of it is carried out. It is still open whether the job may
 publish and deploy each week's package by itself. If I decide that it may, an
 addendum says so before the first such package is published.
+
+### 2026-12-26: the question's vector moves from Nebius to PrimeIntellect
+
+Every vector in the index came from Qwen3-Embedding-8B, served by Nebius in
+bf16 with no fallback to another provider. The question vectors used for the
+figures on the /fraga page came from the same model and provider. Nebius
+stopped serving the model through OpenRouter in late December 2026. The daily
+check of the search passed on 24 December and failed on 25 December. From then
+on each request for a question's vector was answered with a 404. As designed,
+the service fell back to keyword search with BM25 only. Each answer on the page
+said that only BM25 had searched. The weekly top-up of 26 December failed on
+the same 404.
+
+OpenRouter still lists three providers of the model: PrimeIntellect in bf16,
+DeepInfra without a stated precision, and SiliconFlow in fp8. The index holds
+passages of about 200 words (the input set called full-200). Before changing
+anything, I drew 200 of them at random. I asked PrimeIntellect for the vectors
+of those passages, and of the 855 questions used earlier to compare embedding
+models. The requests used bf16 with no fallback. I compared the new vectors
+with Nebius's stored vectors
+(`data/reports/search/embedding_provider_check.json`, written by
+`search/pipeline/check_embedding_provider.py`). For the same text, the two
+providers' vectors had a cosine similarity of at least 0.99976 for the passages
+and at least 0.99936 for the questions. Then I ran every question against the
+whole full-200 index twice, once with each provider's vector. On average, 99.1
+% of the ten nearest passages were the same in both searches. For every
+question, the two searches shared at least nine of the ten. The top passage
+matched for 99.2 % of the questions. The check cost 0.001 USD.
+
+**What is decided.** The service asks PrimeIntellect for the question's vector,
+in bf16 with no fallback. The settings list Nebius as an earlier provider, so
+its vectors still count as Qwen3-Embedding-8B vectors. The service can
+therefore keep using its current package, the index with Nebius's vectors. The
+weekly top-up may add new passages to that package, with PrimeIntellect's
+vectors for them. I have not re-measured any figure for this change. All
+figures on the page that depend on vectors were measured with Nebius's vectors,
+as the page's description of the method says. I will run the same check before
+changing provider again.
