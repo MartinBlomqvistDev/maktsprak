@@ -4,13 +4,12 @@ import type { Metadata } from "next";
 import examplesRaw from "@/data/fraga/examples.json";
 import { answerStepState, answerStepSwitch } from "@/lib/answer-step";
 import { FragaApp } from "./FragaApp";
+import { liveIndex } from "./index-data";
 import { Method } from "./Method";
 import { figures } from "./method-data";
 import type { Example, ExamplesFile } from "./types";
 
 const examples = examplesRaw as ExamplesFile;
-const firstYear = Number(figures.corpus.first_date.slice(0, 4));
-const lastYear = Number(figures.corpus.last_date.slice(0, 4));
 
 // Read when the page is built, as the switch is: a change takes effect with the
 // next deployment.
@@ -19,29 +18,42 @@ const answerState = answerStepState(answerStepSwitch(), report === null ? null :
 const answerStep = answerState === "on";
 
 const TITLE = "Fråga protokollet · Maktspråk / Protokollet";
-const DESCRIPTION = answerStep
-  ? `Ställ en fråga och få svar med ordagranna citat ur riksdagens anföranden ${firstYear}-${lastYear}, alltid med talare, parti och länk till anförandet.`
-  : `Ställ en fråga och få de passager ur riksdagens anföranden ${firstYear}-${lastYear} som sökningen rankar högst, ordagrant och alltid med talare, parti och länk till anförandet.`;
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  openGraph: {
+/** The first and last year of the index the service runs. */
+async function years(): Promise<{ firstYear: number; lastYear: number }> {
+  const index = await liveIndex();
+  return {
+    firstYear: Number(index.first_date.slice(0, 4)),
+    lastYear: Number(index.last_date.slice(0, 4)),
+  };
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { firstYear, lastYear } = await years();
+  const description = answerStep
+    ? `Ställ en fråga och få svar med ordagranna citat ur riksdagens anföranden ${firstYear}-${lastYear}, alltid med talare, parti och länk till anförandet.`
+    : `Ställ en fråga och få de passager ur riksdagens anföranden ${firstYear}-${lastYear} som sökningen rankar högst, ordagrant och alltid med talare, parti och länk till anförandet.`;
+
+  return {
     title: TITLE,
-    description: DESCRIPTION,
-    url: "https://maktsprak.se/fraga",
-    siteName: "Maktspråk",
-    locale: "sv_SE",
-    type: "article",
-    images: [{ url: "/og.png?v=3", width: 2400, height: 1260, alt: "Maktspråk" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["/og.png?v=3"],
-  },
-};
+    description,
+    openGraph: {
+      title: TITLE,
+      description,
+      url: "https://maktsprak.se/fraga",
+      siteName: "Maktspråk",
+      locale: "sv_SE",
+      type: "article",
+      images: [{ url: "/og.png?v=3", width: 2400, height: 1260, alt: "Maktspråk" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: TITLE,
+      description,
+      images: ["/og.png?v=3"],
+    },
+  };
+}
 
 /**
  * The first example, read from the static files at build time so the page
@@ -56,7 +68,9 @@ function firstExample(): Example {
   return answerStep ? example : { id: example.id, question: example.question, search: example.search };
 }
 
-export default function FragaPage() {
+export default async function FragaPage() {
+  const index = await liveIndex();
+  const { firstYear, lastYear } = await years();
   return (
     <main className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
       <h1 className="font-display text-4xl leading-tight tracking-tight sm:text-5xl">
@@ -91,7 +105,7 @@ export default function FragaPage() {
         />
       </div>
 
-      <Method answerState={answerState} />
+      <Method answerState={answerState} index={index} />
     </main>
   );
 }
