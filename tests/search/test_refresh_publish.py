@@ -141,6 +141,19 @@ def test_a_package_that_holds_nothing_new_is_not_published(tmp_path):
     assert not (live / "reports" / "published.json").exists()
 
 
+def test_a_record_from_an_earlier_run_is_cleared_when_nothing_is_published(tmp_path):
+    live, package = top_up(tmp_path, manifest("s1"))
+    stale = {"repo": "owner/index", "revision": "o" * 40, "manifest_sha256": "o" * 64}
+    (live / "reports" / "published.json").write_text(json.dumps(stale), encoding="utf-8")
+
+    published = publish_script.release(
+        FakeApi(), live, package, "owner/index", lambda *_: manifest("s1")
+    )
+
+    assert published is None
+    assert not (live / "reports" / "published.json").exists()
+
+
 @pytest.mark.parametrize(
     ("changed", "named"),
     [

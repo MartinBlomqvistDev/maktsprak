@@ -7,7 +7,8 @@ publishes nothing and fails, so that the change waits for a person. If the
 speeches, the passages and the vectors are the same, there is nothing new, and
 it publishes nothing. Otherwise it uploads the package to the dataset the
 service's image is built from, in one commit, and writes the revision and the
-hash of the package's manifest to ``published.json``. Those two values pin
+hash of the package's manifest to ``published.json``, which holds nothing from
+an earlier run. Those two values pin
 the next image of the service (``search/refresh_job/deploy.py``).
 huggingface_hub reads the token from ``HF_TOKEN`` or from a login, and never
 prints it.
@@ -145,6 +146,9 @@ def release(
             differs from it.
     """
     deployed_path = live / REPORTS_DIR / DEPLOYED_NAME
+    published_path = live / REPORTS_DIR / PUBLISHED_NAME
+    # A record from an earlier run must not pass for this run's.
+    published_path.unlink(missing_ok=True)
     if not deployed_path.is_file():
         raise SystemExit(f"{deployed_path} does not say which package the service runs.")
     deployed = json.loads(deployed_path.read_text(encoding="utf-8"))
@@ -162,7 +166,7 @@ def release(
         return None
     message = f"Top-up: speeches to {manifest['last_date']}"
     published = publish(api, package_dir, repo, message)
-    (live / REPORTS_DIR / PUBLISHED_NAME).write_text(
+    published_path.write_text(
         json.dumps(published, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     return published

@@ -52,11 +52,19 @@ NEW_DIGEST = "n" * 64
 class FakeCloud:
     """Cloud Build, Cloud Run and the service's ``/health``, as far as the script uses them."""
 
-    def __init__(self, build_status: str = "SUCCESS", ready: bool = True, serves_new: bool = True):
+    def __init__(
+        self,
+        build_status: str = "SUCCESS",
+        ready: bool = True,
+        serves_new: bool = True,
+        settles: bool = True,
+    ):
         self.build_status = build_status
         self.ready = ready
         self.serves_new = serves_new
+        self.settles = settles
         self.build_looks = 0
+        self.unsettled_looks = 0
         self.requests: list[tuple[str, str, Any]] = []
         self.service: dict[str, Any] = {
             "name": "projects/proj/locations/reg/services/search",
@@ -66,6 +74,9 @@ class FakeCloud:
             "traffic": [{"type": "TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST", "percent": 100}],
             "latestReadyRevision": REVISIONS + "search-00009-old",
             "latestCreatedRevision": REVISIONS + "search-00009-old",
+            "generation": "9",
+            "observedGeneration": "9",
+            "reconciling": False,
         }
 
     def handle(self, request: httpx.Request) -> httpx.Response:
@@ -88,18 +99,25 @@ class FakeCloud:
                 },
             )
         if url == SERVICE_URL and request.method == "GET":
+            if self.service["reconciling"]:
+                # Cloud Run applies a change over a look or two.
+                self.unsettled_looks += 1
+                if self.settles and self.unsettled_looks >= 2:
+                    self.service["observedGeneration"] = self.service["generation"]
+                    self.service["reconciling"] = False
             return httpx.Response(200, json=self.service)
         if url.startswith(SERVICE_URL + "?updateMask=") and request.method == "PATCH":
             masked = url.split("=", 1)[1].split(",")
             assert set(body) == set(masked)
             self.service = {**self.service, **body}
+            self.service["generation"] = str(int(self.service["generation"]) + 1)
+            self.service["reconciling"] = True
+            self.unsettled_looks = 0
             if body["traffic"][0]["type"].endswith("LATEST"):
                 self.service["latestCreatedRevision"] = REVISIONS + "search-00010-new"
                 if self.ready:
                     self.service["latestReadyRevision"] = REVISIONS + "search-00010-new"
             return httpx.Response(200, json={"name": "operations/o1", "done": False})
-        if url.endswith("/v2/operations/o1"):
-            return httpx.Response(200, json={"name": "operations/o1", "done": True})
         if url == "https://search.run.app/health":
             digest = NEW_DIGEST if self.serves_new else "o" * 64
             return httpx.Response(200, json={"status": "ok", "manifest_sha256": digest})
@@ -118,8 +136,8 @@ def reports(tmp_path: Path, published: str | None = "p" * 40) -> Path:
     return directory
 
 
-def run(fake: FakeCloud, directory: Path) -> dict[str, Any] | None:
-    """One release against *fake*, without waiting."""
+def run(fake: FakeCloud, directory: Path, built: str = NEW_DIGEST) -> dict[str, Any] | None:
+    """One release against *fake*, without waiting, of a run that built *built*."""
     client = httpx.Client(transport=httpx.MockTransport(fake.handle))
     cloud = deploy_script.Cloud(client, "token")
     return deploy_script.release_package(
@@ -127,6 +145,7 @@ def run(fake: FakeCloud, directory: Path) -> dict[str, Any] | None:
         cloud,
         RELEASE,
         directory,
+        built,
         CONFIG,
         datetime.date(2027, 1, 2),
         sleep=lambda _: None,
@@ -164,6 +183,49 @@ def test_nothing_is_built_when_the_service_runs_the_published_package(tmp_path):
 
     assert run(fake, reports(tmp_path, published="r" * 40)) is None
     assert fake.requests == []
+
+
+def test_a_package_published_by_an_earlier_run_is_not_deployed(tmp_path):
+    fake = FakeCloud()
+
+    assert run(fake, reports(tmp_path), built="e" * 64) is None
+    assert fake.requests == []
+
+
+def test_the_deploy_never_asks_for_an_operation(tmp_path):
+    fake = FakeCloud()
+
+    run(fake, reports(tmp_path))
+
+    assert not any("/operations/" in url for _, url, _ in fake.requests)
+
+
+def test_a_change_cloud_run_does_not_apply_stops_the_run(tmp_path):
+    fake = FakeCloud(settles=False)
+    directory = reports(tmp_path)
+
+    with pytest.raises(SystemExit, match="did not apply"):
+        run(fake, directory)
+    assert json.loads((directory / "deployed.json").read_text())["revision"] == "r" * 40
+
+
+def test_the_rollback_goes_to_the_revision_that_held_the_traffic(tmp_path):
+    fake = FakeCloud(serves_new=False)
+    # A rollback by hand left the traffic on an older revision than the newest ready one.
+    fake.service["latestReadyRevision"] = REVISIONS + "search-00010-bad"
+    fake.service["latestCreatedRevision"] = REVISIONS + "search-00010-bad"
+    fake.service["trafficStatuses"] = [
+        {
+            "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_REVISION",
+            "revision": "search-00009-old",
+            "percent": 100,
+        }
+    ]
+
+    with pytest.raises(SystemExit, match="search-00009-old"):
+        run(fake, reports(tmp_path))
+    patches = [body for method, _, body in fake.requests if method == "PATCH"]
+    assert patches[-1]["traffic"][0]["revision"] == "search-00009-old"
 
 
 def test_nothing_is_built_before_anything_is_published(tmp_path):

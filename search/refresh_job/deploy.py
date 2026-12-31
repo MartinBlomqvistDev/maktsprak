@@ -2,12 +2,16 @@
 
 Run by the top-up's job after ``publish.py`` when ``REFRESH_DEPLOY`` is
 ``on``. ``published.json`` beside the top-up's reports names the package that
-was published last, and ``deployed.json`` the one the service runs. When they
-are the same there is nothing to deploy. Otherwise Cloud Build builds the
+was published last, and ``deployed.json`` the one the service runs. Only the
+package this run built is deployed: when ``published.json`` names another, or
+the package the service runs already, there is nothing to deploy. Otherwise Cloud Build builds the
 image from the newest commit of the branch in the settings
 (``refresh.release``), looked up on GitHub first, with the steps of
 ``search_service/cloudbuild.yaml`` and the published revision and manifest
-hash, and Cloud Run gets a revision with that image. A revision that does not
+hash, and Cloud Run gets a revision with that image. The script waits on the
+service itself until Cloud Run has applied each change, since the job's
+account may deploy to the service but not read the project's operations. A
+revision that does not
 start never takes traffic. A revision that starts but does not report the new
 manifest on ``/health`` loses its traffic to the revision before, and the run
 fails. Only a deploy that holds is written to ``deployed.json``.
@@ -26,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import hashlib
 import json
 import logging
 import os
@@ -48,6 +53,9 @@ logger = logging.getLogger("deploy")
 
 #: The build's steps, shared with a build by hand.
 BUILD_CONFIG = Path(__file__).resolve().parents[2] / "search_service" / "cloudbuild.yaml"
+#: The package step 09 built, below the live directory, and its manifest.
+PACKAGES_DIR = "package"
+MANIFEST_NAME = "package.json"
 #: What was published, and what the service runs, beside the top-up's reports.
 PUBLISHED_NAME = "published.json"
 DEPLOYED_NAME = "deployed.json"
@@ -62,8 +70,10 @@ GITHUB_API = "https://api.github.com"
 RUN_API = "https://run.googleapis.com/v2"
 #: The states a build ends in.
 BUILD_DONE = frozenset({"SUCCESS", "FAILURE", "INTERNAL_ERROR", "TIMEOUT", "CANCELLED", "EXPIRED"})
-#: Seconds between two looks at a build, an operation or ``/health``.
+#: Seconds between two looks at a build, the service or ``/health``.
 POLL_S = 15.0
+#: How many looks at the service before a change counts as stuck.
+SETTLE_LOOKS = 80
 
 
 class Cloud:
@@ -170,15 +180,23 @@ def build(
     return f"{release.image}@{state['results']['images'][0]['digest']}"
 
 
-def wait_for(
-    cloud: Cloud, operation: dict[str, Any], sleep: Callable[[float], None] = time.sleep
-) -> None:
-    """Wait for a Cloud Run operation, failing if it ends in an error."""
-    while not operation.get("done"):
-        sleep(POLL_S)
-        operation = cloud.call("GET", f"{RUN_API}/{operation['name']}")
-    if "error" in operation:
-        raise SystemExit(f"Cloud Run: {operation['error'].get('message', operation['error'])}")
+def settle(cloud: Cloud, url: str, sleep: Callable[[float], None] = time.sleep) -> dict[str, Any]:
+    """Wait until Cloud Run has applied the service's latest change.
+
+    Returns:
+        The service as it stands then.
+
+    Raises:
+        SystemExit: If the change is not applied within ``SETTLE_LOOKS`` looks.
+    """
+    for look in range(SETTLE_LOOKS):
+        if look:
+            sleep(POLL_S)
+        service = cloud.call("GET", url)
+        applied = str(service.get("observedGeneration")) == str(service.get("generation"))
+        if applied and not service.get("reconciling"):
+            return service
+    raise SystemExit(f"Cloud Run did not apply the change to {url} in time.")
 
 
 def service_url(release: ReleaseSettings) -> str:
@@ -192,6 +210,18 @@ def short_name(revision: str) -> str:
     return revision.rsplit("/", 1)[-1]
 
 
+def serving(service: dict[str, Any]) -> str:
+    """The revision that holds most of the service's traffic now.
+
+    The newest ready revision need not be it: after a rollback by hand, the
+    traffic sits on an older one.
+    """
+    statuses = [status for status in service.get("trafficStatuses", []) if status.get("revision")]
+    if not statuses:
+        return service["latestReadyRevision"]
+    return max(statuses, key=lambda status: status.get("percent", 0))["revision"]
+
+
 def deploy(
     cloud: Cloud,
     release: ReleaseSettings,
@@ -201,14 +231,15 @@ def deploy(
     """Give the service a revision with *image*, with all traffic on the newest revision.
 
     Returns:
-        The revision that served before, the new revision, and the service's URL.
+        The revision that held the traffic before, the new revision, and the
+        service's URL.
 
     Raises:
         SystemExit: If the new revision is not the newest one ready.
     """
     url = service_url(release)
     service = cloud.call("GET", url)
-    previous = service["latestReadyRevision"]
+    previous = serving(service)
     template = dict(service["template"])
     # A name of the revision before would clash; Cloud Run names the new one.
     template.pop("revision", None)
@@ -220,8 +251,8 @@ def deploy(
         "traffic": [{"type": "TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST", "percent": 100}],
     }
     # The mask keeps every other setting of the service as it is.
-    wait_for(cloud, cloud.call("PATCH", f"{url}?updateMask=template,traffic", body), sleep)
-    service = cloud.call("GET", url)
+    cloud.call("PATCH", f"{url}?updateMask=template,traffic", body)
+    service = settle(cloud, url, sleep)
     if service["latestReadyRevision"] != service["latestCreatedRevision"]:
         raise SystemExit(
             f"{short_name(service['latestCreatedRevision'])} is not ready; "
@@ -267,7 +298,8 @@ def roll_back(
             }
         ],
     }
-    wait_for(cloud, cloud.call("PATCH", f"{url}?updateMask=traffic", body), sleep)
+    cloud.call("PATCH", f"{url}?updateMask=traffic", body)
+    settle(cloud, url, sleep)
 
 
 def release_package(
@@ -275,17 +307,19 @@ def release_package(
     cloud: Cloud,
     release: ReleaseSettings,
     reports: Path,
+    built: str,
     config: dict[str, Any],
     today: datetime.date,
     sleep: Callable[[float], None] = time.sleep,
 ) -> dict[str, Any] | None:
-    """Build and deploy the published package if the service does not run it.
+    """Build and deploy the package this run built, once published, if the service does not run it.
 
     Args:
         client: Asks ``/health``.
         cloud: Calls Cloud Build and Cloud Run.
         release: Where to build and deploy.
         reports: The top-up's reports, with ``published.json`` and ``deployed.json``.
+        built: The SHA-256 of the manifest of the package this run built.
         config: ``search_service/cloudbuild.yaml``.
         today: Dates the image's tag.
         sleep: Waits between two looks.
@@ -308,6 +342,13 @@ def release_package(
     published = json.loads(published_path.read_text(encoding="utf-8"))
     if published["revision"] == deployed["revision"]:
         logger.info("The service runs revision %s already.", published["revision"])
+        return None
+    if published["manifest_sha256"] != built:
+        logger.info(
+            "%s names revision %s, not the package this run built; nothing to deploy.",
+            PUBLISHED_NAME,
+            published["revision"],
+        )
         return None
 
     tag = f"refresh-{today:%Y%m%d}-{published['revision'][:8]}"
@@ -345,6 +386,8 @@ def main() -> None:
     if settings.refresh is None or settings.refresh.release is None:
         raise SystemExit("The settings have no refresh.release section.")
     config = yaml.safe_load(BUILD_CONFIG.read_text(encoding="utf-8"))
+    manifest = settings.refresh.dir / PACKAGES_DIR / settings.service.package / MANIFEST_NAME
+    built = hashlib.sha256(manifest.read_bytes()).hexdigest()
     with httpx.Client(timeout=60.0) as client:
         cloud = Cloud(client, access_token(client))
         release_package(
@@ -352,6 +395,7 @@ def main() -> None:
             cloud,
             settings.refresh.release,
             settings.refresh.dir / REPORTS_DIR,
+            built,
             config,
             datetime.datetime.now(datetime.UTC).date(),
         )
