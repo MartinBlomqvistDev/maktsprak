@@ -8,14 +8,24 @@ directory runs it once a week as a Cloud Run job, and publishes and deploys
 its package.
 
 - `Dockerfile`, `requirements.txt` and `requirements.lock`: the job's image.
-- `run_job.sh`: one run, `run`, `balance`, `embed --paid` and `package`, and
-  `publish.py` when `REFRESH_PUBLISH` is `on`. Any failure ends the job with a
-  non-zero code.
-- `publish.py`: uploads the package as a new revision of the dataset and
-  writes the revision and the manifest's hash to `published.json`.
+- `run_job.sh`: runs the steps `run`, `balance`, `embed --paid` and `package` once, then
+  `publish.py` when `REFRESH_PUBLISH` is `on` and `deploy.py` when
+  `REFRESH_DEPLOY` is `on`. Any failure ends the job with a non-zero code.
+- `publish.py`: compares the new package with the one the service runs,
+  which `deployed.json` names. If a setting differs between the two, it stops
+  with an error. A package that holds nothing new is not published. Otherwise
+  it uploads
+  the package as a new revision of the Hugging Face dataset
+  `MartinBlomqvist/fraga-protokollet-index` and writes the revision and the
+  manifest's hash to `published.json`.
+- `deploy.py`: builds the search service's image with
+  `search_service/cloudbuild.yaml`, from the newest commit on the branch the
+  settings name (main) and with the published package. It deploys the image
+  and checks that `/health` reports the new manifest. If `/health` reports
+  another manifest, all traffic goes back to the previous Cloud Run revision.
+  After a successful deploy, `deploy.py` records it in `deployed.json`. If the
+  service already runs the published package, it does nothing.
 - `cloudbuild.yaml` and `gcloudignore`: build the job's image.
-- `cloudbuild-search.yaml`: builds the search service's image with a published
-  package, in place of the one `search_service/Dockerfile` pins.
 - `alert-policy.json`: the alert that mails when an execution fails.
 
 The daily check of the outcome is `scripts/check_search_freshness.py`, run by
@@ -56,7 +66,7 @@ gcloud services enable run.googleapis.com cloudbuild.googleapis.com cloudschedul
 
 # 2. The bucket, and the state of the last local run: the datasets with their
 #    manifest, the reports and the base. Each folder is copied on its own,
-#    since an --exclude pattern did not hold in PowerShell on Windows.
+#    since an --exclude pattern did not work in PowerShell on Windows.
 gcloud storage buckets create "gs://$bucket" --project $project --location $region --uniform-bucket-level-access --enable-hierarchical-namespace
 foreach ($dir in "raw", "reports", "base") {
   gcloud storage rsync --recursive "$dataRoot\data\search\live\$dir" "gs://$bucket/data/search/live/$dir" --project $project
@@ -96,49 +106,68 @@ $policy.notificationChannels = @($channel.name)
 Invoke-RestMethod -Method Post -Uri "https://monitoring.googleapis.com/v3/projects/$project/alertPolicies" -Headers $headers -ContentType "application/json" -Body ($policy | ConvertTo-Json -Depth 10)
 ```
 
-Step 6 holds when the execution succeeds and `refresh.json` names the day of
+Step 6 has worked when the execution succeeds and `refresh.json` names the day of
 the run.
 
-## Publishing from the job
+## Publishing and deploying from the job
 
-With publishing on, every run ends with a new revision of the dataset. The
-job then needs a Hugging Face token with write access to the dataset, as a
-secret of its own:
+With `REFRESH_PUBLISH` and `REFRESH_DEPLOY` both on, a run that finds
+something new ends with a new revision of the Hugging Face dataset and a new
+Cloud Run revision of the service. To publish, the job reads the Hugging Face
+token `hf-write-token` from Secret Manager. It is a fine-grained token with write access to this
+dataset only. To deploy, the job builds the service's image under the job's
+service account and deploys that image. For this, the account needs the
+following IAM roles:
 
 ```powershell
-# The token is read from the clipboard, written to a temporary file without a
-# line end, and never shown; a line end would become part of the token.
+$searcher = "maktsprak-search@$project.iam.gserviceaccount.com"
+gcloud secrets add-iam-policy-binding hf-write-token --member="serviceAccount:$refresher" --role="roles/secretmanager.secretAccessor" --project $project
+# Let the account start builds that run as the account itself, write logs to
+# Cloud Logging and push the image to the service's repository.
+gcloud projects add-iam-policy-binding $project --member="serviceAccount:$refresher" --role="roles/cloudbuild.builds.editor" --condition=None
+gcloud projects add-iam-policy-binding $project --member="serviceAccount:$refresher" --role="roles/logging.logWriter" --condition=None
+gcloud iam service-accounts add-iam-policy-binding $refresher --member="serviceAccount:$refresher" --role="roles/iam.serviceAccountUser" --project $project
+gcloud artifacts repositories add-iam-policy-binding cloud-run-source-deploy --location $region --member="serviceAccount:$refresher" --role="roles/artifactregistry.writer" --project $project
+# Allow deploys to the search service and no other. Its revisions run as $searcher, so the
+# job's account must be allowed to act as that account.
+gcloud run services add-iam-policy-binding maktsprak-search --region $region --member="serviceAccount:$refresher" --role="roles/run.developer" --project $project
+gcloud iam service-accounts add-iam-policy-binding $searcher --member="serviceAccount:$refresher" --role="roles/iam.serviceAccountUser" --project $project
+```
+
+Before the job publishes for the first time, it needs a record of the package
+the service runs. The record holds the dataset revision and the manifest hash
+that the running image was built with: put them in place of REVISION and
+SHA256 below. If the image was built before the job started deploying, take
+them from `INDEX_REVISION` and `INDEX_MANIFEST_SHA256` in
+`search_service/Dockerfile`, at the commit named in the image's tag. The commands check the hash against `/health` and write the
+record. Then they update the job's image and turn publishing and deploying on:
+
+```powershell
+$record = [ordered]@{ repo = "MartinBlomqvist/fraga-protokollet-index"; revision = "REVISION"; manifest_sha256 = "SHA256" }
+$url = gcloud run services describe maktsprak-search --region $region --project $project --format "value(status.url)"
+if ((Invoke-RestMethod "$url/health").manifest_sha256 -ne $record.manifest_sha256) { throw "The service runs another package" }
 $file = New-TemporaryFile
-[IO.File]::WriteAllText($file, (Get-Clipboard).Trim())
-gcloud secrets create hf-token --data-file=$file --project $project
+[IO.File]::WriteAllText($file, ($record | ConvertTo-Json) + "`n")
+gcloud storage cp $file "gs://$bucket/data/search/live/reports/deployed.json" --project $project
 Remove-Item $file
-gcloud secrets add-iam-policy-binding hf-token --member="serviceAccount:$refresher" --role="roles/secretmanager.secretAccessor" --project $project
-gcloud run jobs update maktsprak-refresh --project $project --region $region --update-env-vars "REFRESH_PUBLISH=on" --update-secrets "HF_TOKEN=hf-token:latest"
+gcloud run jobs update maktsprak-refresh --project $project --region $region --image "${jobImage}:$tag" --update-env-vars "REFRESH_PUBLISH=on,REFRESH_DEPLOY=on" --update-secrets "HF_TOKEN=hf-write-token:latest"
 ```
 
-## Deploying a published package
-
-The image of the search service bakes its package in, so a new package needs a
-new image. `published.json` gives the two values the image is pinned to: in
-the bucket after a run with publishing on, or in
-`data\search\live\reports` after `python search/refresh_job/publish.py` on the
-machine.
-
-```powershell
-$published = gcloud storage cat "gs://$bucket/data/search/live/reports/published.json" | ConvertFrom-Json
-$tag = "refresh-" + (Get-Date -Format "yyyyMMdd")
-gcloud builds submit --project $project --region $region --config search/refresh_job/cloudbuild-search.yaml --substitutions "_TAG=$tag,_INDEX_REVISION=$($published.revision),_INDEX_MANIFEST_SHA256=$($published.manifest_sha256)" .
-gcloud run deploy maktsprak-search --image "${image}:$tag" --region $region --project $project
-```
-
-The deploy holds when `/health`, asked with the key, gives the new
-`manifest_sha256` and `last_date`, and the next run of `fraga-check.yml`
-passes. If it does not, the traffic goes back to the revision before:
+After a deploy from the job, `deployed.json` names the dataset, the dataset
+revision the service runs and its manifest hash, the image by its digest, the
+commit the image was built from, the service's Cloud Run revision and the day
+of the deploy. A build of the service by hand takes
+its package from `deployed.json`, as `search_service/DEPLOY.md` describes. A
+deploy can be undone by hand: the commands below send all traffic back to the
+previous Cloud Run revision. After that, write `deployed.json` again as above,
+with the package that revision runs.
 
 ```powershell
 gcloud run revisions list --service maktsprak-search --region $region --project $project --limit 3
 gcloud run services update-traffic maktsprak-search --to-revisions "PREVIOUS_REVISION=100" --region $region --project $project
 ```
+
+The next deploy from the job sends all traffic to the newest revision again.
 
 The cleanup policy of the service's images keeps the two latest
 `maktsprak-search` images. The job's own image changes only with its code;
@@ -154,9 +183,10 @@ mounted bucket are staged in memory. Its first run in the cloud, on
 26 minutes. At Cloud Run's listed price for jobs in us-central1, 0.000018 USD
 a vCPU-second and 0.000002 USD a GiB-second, that comes to about 0.16 USD, and
 four runs a month to about 0.64 USD, before any free tier. A run of 45 minutes
-would cost about 0.28 USD. The vectors of a week's new passages cost 0.003 USD
-at the median since 2022 and at most 0.008 USD. The scheduler's job is the
-second of the three free on a billing account. After a run the bucket holds
+would cost about 0.28 USD. Over the weeks since 2022, the vectors of one
+week's new passages cost 0.003 USD at the median and at most 0.008 USD. A
+billing account gets three Cloud Scheduler jobs free. This job's schedule uses
+the second of the three. After a run the bucket holds
 about 7.2 GB: the 3.1 GB the next run needs, and the live corpus, its BM25
 index and the package the run built. The image of the service and its build
 cost the same as any deploy (`search_service/DEPLOY.md`).

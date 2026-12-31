@@ -45,6 +45,18 @@ refresh:
   dir: data/search/live
   min_interval_s: 2.0
   cap_usd: 0.5
+  # Where the job builds the search service's image with a newly published
+  # package, and deploys it (search/refresh_job/deploy.py).
+  release:
+    project: maktsprak-inference
+    region: us-central1
+    service: maktsprak-search
+    image: us-central1-docker.pkg.dev/maktsprak-inference/cloud-run-source-deploy/maktsprak-search
+    source: https://github.com/MartinBlomqvistDev/maktsprak.git
+    branch: main
+    build_account: maktsprak-refresh@maktsprak-inference.iam.gserviceaccount.com
+    build_timeout_s: 1800
+    health_attempts: 10
 
 # Bulk data, gitignored. These paths resolve against the data root: the
 # repository root, or MAKTSPRAK_DATA_ROOT when it is set. In a git worktree,

@@ -11,7 +11,8 @@ FROM ${PYTHON_IMAGE}
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     MAKTSPRAK_DATA_ROOT=/data \
-    REFRESH_PUBLISH=off
+    REFRESH_PUBLISH=off \
+    REFRESH_DEPLOY=off
 
 WORKDIR /app
 COPY search/refresh_job/requirements.lock /tmp/requirements.lock

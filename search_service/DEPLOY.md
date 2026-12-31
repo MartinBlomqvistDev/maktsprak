@@ -73,7 +73,8 @@ Remove-Item $file
 
 # 4. The image.
 $tag = git rev-parse --short HEAD
-gcloud builds submit --project $project --region $region --config search_service/cloudbuild.yaml --substitutions "_TAG=$tag" .
+$running = gcloud storage cat "gs://maktsprak-refresh-state/data/search/live/reports/deployed.json" --project $project | ConvertFrom-Json
+gcloud builds submit --project $project --region $region --config search_service/cloudbuild.yaml --substitutions "_TAG=$tag,_INDEX_REVISION=$($running.revision),_INDEX_MANIFEST_SHA256=$($running.manifest_sha256)" .
 
 # 5. The search alone, with the new version of the secret, under its own account.
 gcloud run deploy maktsprak-search `
@@ -151,12 +152,21 @@ them.
 
 ## A later deploy of a new image
 
-The service keeps its account, secrets and settings when only the image
-changes:
+The weekly refresh job builds and deploys a new image each time it publishes a
+package (`search/refresh_job/DEPLOY.md`). New code can also be deployed by
+hand, keeping the package the service already runs: the search index at one
+revision of the dataset, baked into the image. A deploy that changes only the
+image leaves the service's account, secrets and other settings as they
+are. The
+build stops with an error unless it is told which package to use. The
+commands below read the running package's revision and manifest hash from
+`deployed.json` in the refresh job's bucket, pass them to the build and deploy
+the new image:
 
 ```powershell
 $tag = git rev-parse --short HEAD
-gcloud builds submit --project $project --region $region --config search_service/cloudbuild.yaml --substitutions "_TAG=$tag" .
+$running = gcloud storage cat "gs://maktsprak-refresh-state/data/search/live/reports/deployed.json" --project $project | ConvertFrom-Json
+gcloud builds submit --project $project --region $region --config search_service/cloudbuild.yaml --substitutions "_TAG=$tag,_INDEX_REVISION=$($running.revision),_INDEX_MANIFEST_SHA256=$($running.manifest_sha256)" .
 gcloud run deploy maktsprak-search --image "${image}:$tag" --region $region --project $project
 ```
 

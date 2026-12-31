@@ -1,12 +1,13 @@
 # The search service (search_service/app.py), built from the repository root:
 #
-#   docker build -f search_service/Dockerfile --target service .
+#   docker build -f search_service/Dockerfile --target service \
+#     --build-arg INDEX_REVISION=REVISION --build-arg INDEX_MANIFEST_SHA256=SHA256 .
 #
 # The package is baked into the image instead of fetched at start, as
 # inference_service bakes its model: with scale-to-zero every cold start would
 # otherwise depend on the Hub answering, and a deployment would serve whatever
-# the dataset holds that day. The fetch stage downloads the package at one
-# pinned revision and installs it only if its manifest has the pinned hash and
+# the dataset holds that day. The fetch stage downloads the package at the
+# revision given and installs it only if its manifest has the pinned hash and
 # every file its hash (bake_index.py); the service checks it again at start.
 #
 # Every library is installed from a lock with the hash of each file
@@ -26,11 +27,14 @@
 # Cloud Run runs it with one vCPU and 4 GiB in the second generation of its
 # execution environment, as docs/search/adr-001-index-store.md has it.
 
-# The published package. A new package is a new revision and a new hash here,
-# and a new image.
+# The published package, given to every build: a new package is a new revision
+# and a new hash, and a new image. The package the service runs is named in
+# deployed.json in the top-up's bucket (search_service/cloudbuild.yaml). A
+# build that is not given both values stops, so that no build falls back on an
+# older package.
 ARG INDEX_REPO=MartinBlomqvist/fraga-protokollet-index
-ARG INDEX_REVISION=1dc07708815f7f9fefe76801b12c7c386d6d6d47
-ARG INDEX_MANIFEST_SHA256=e48f45588823b01bc984e04b33f33c4f61972121c8081c7edadc19b2190fa019
+ARG INDEX_REVISION=unpublished
+ARG INDEX_MANIFEST_SHA256=unpublished
 
 # python:3.11-slim, as its index on Docker Hub stood on 2026-11-27.
 ARG PYTHON_IMAGE=python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c

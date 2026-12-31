@@ -88,6 +88,33 @@ class FinalProtocolSettings(_Frozen):
     sample_size: int = Field(gt=0)
 
 
+class ReleaseSettings(_Frozen):
+    """Where the top-up's job builds and deploys the search service's image.
+
+    Attributes:
+        project: The Google Cloud project of the build and the service.
+        region: The region of both.
+        service: The Cloud Run service that runs the search.
+        image: The image's repository in Artifact Registry, without a tag.
+        source: The Git repository the image is built from.
+        branch: The branch of *source* that is built.
+        build_account: The service account the build runs as.
+        build_timeout_s: How long the build may take.
+        health_attempts: How many times ``/health`` is asked for the new
+            package before the deploy counts as failed.
+    """
+
+    project: str
+    region: str
+    service: str
+    image: str
+    source: str
+    branch: str
+    build_account: str
+    build_timeout_s: int = Field(gt=0)
+    health_attempts: int = Field(gt=0)
+
+
 class RefreshSettings(_Frozen):
     """The weekly top-up of the search corpus, step 09.
 
@@ -97,11 +124,14 @@ class RefreshSettings(_Frozen):
             the reports. It resolves against the data root.
         min_interval_s: The least time between two requests to the host.
         cap_usd: The most that one run of vectors for new passages may cost.
+        release: Where the job builds and deploys the service's image once it
+            has published a package.
     """
 
     dir: Path
     min_interval_s: float = Field(ge=1.0)
     cap_usd: float = Field(gt=0)
+    release: ReleaseSettings | None = None
 
 
 class DataPaths(_Frozen):

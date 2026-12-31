@@ -1267,3 +1267,51 @@ vectors for them. I have not re-measured any figure for this change. All
 figures on the page that depend on vectors were measured with Nebius's vectors,
 as the page's description of the method says. I will run the same check before
 changing provider again.
+
+### 2026-12-31: the job now publishes and deploys the weekly package
+
+The addendum of 2026-12-03 left open whether the weekly job may publish and
+deploy a package by itself. It also said I would write a new addendum before
+letting the job do so. Until now I have published and deployed each package by
+hand: on 2026-12-03, 2026-12-14 and 2026-12-28. In between, the search index
+the service answers from fell behind what the Riksdag had published. A daily
+check of the latest date in the index failed from 12 to 14 December and again
+on 26 and 27 December. Both times, the check kept failing until I published a
+new package.
+
+**What the job does.** After the weekly top-up of the index, the job compares
+the new package with the one the service runs. It publishes the package only
+if both have the same settings in three places: the search, the answer step,
+and the model that turns the question into a vector. The provider that serves
+that model must match too. The settings for the search, the answer step and
+the model were each chosen in one of this test's reports. The provider was set
+in the addendum of 2026-12-26. The two packages must also point to the same reports, and the job
+checks this by comparing the reports' hashes. If any setting or hash differs,
+the job publishes nothing, fails and sends me an email alert. The package then
+waits for my decision.
+
+If the new package holds the same speeches, passages and vectors as the
+running one, the job publishes nothing and ends without an error. Otherwise it
+publishes the package to Hugging Face, where every published package is kept
+as its own revision of the dataset. Then it builds a new image of the service
+from the code on the main branch at the time, with the package inside, as I do
+when I deploy by hand. A deploy can therefore also carry code merged since the
+last deploy. Traffic moves to the new Cloud Run revision of the service once
+that revision starts. The job then asks the new revision for its manifest, the file that lists the
+package's contents and their hashes. Traffic stays on the new revision only if
+the answer is the new package's manifest. If the answer is anything else, the
+traffic returns to the previous Cloud Run revision, and the job fails and
+sends me an email alert.
+The job records which revision of the dataset the service runs, along with the
+commit and the image the service was built from.
+
+**What stays fixed.** The limits set in the addendum of 2026-12-03 still
+apply. A top-up adds to what the index holds. It changes none of the index's
+settings. No figure is measured again after a top-up. Every figure so far was
+measured on v1, one snapshot of the corpus. I do not claim that any of them
+holds for a later snapshot.
+
+**What is decided.** From the first run after this addendum is pushed, the job
+publishes and deploys new packages by itself, under the conditions above. I
+still decide what happens to a package whose settings or report hashes differ
+from those of the running one.
